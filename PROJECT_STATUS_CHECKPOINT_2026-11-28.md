@@ -48,3 +48,17 @@ Date: 2026-11-28
 
 ## User interaction
 User is Arabic-speaking and uses Android. User explicitly asked to preserve progress across session expiry. Do not promise background work; perform work during active turns. Clearly distinguish verified, pending and blocked items. Never claim complete or reuse old APK/QR as final.
+
+
+## Follow-up verification (2026-11-28 07:46Z)
+- Latest Android workflow run 46122365329 completed successfully; commit fdb9cde0f506ae2726fb1e3aeb563fafda069515.
+- Artifact ID 15253929616, archive size 3,767,295 bytes; downloaded and extracted successfully.
+- APK extracted as app-debug.apk, size 4,127,834 bytes.
+- APK SHA-256: 82c417d3587611477bdbf60732927dde39e53e9c1f848b587bf042048954c7f0
+- APK internal Capacitor config: appId com.radwan.marinestoresfinder; appName RADWAN MARINE STORES FINDER.
+- Inspected APK archive: assets/public/index.html, manifest.webmanifest and sw.js are present. No IMPA CSV/JSON/SQLite asset exists in APK.
+- Verified embedded index.html contains print flow (window.print / print CSS), CSV export, localStorage persistence for requisition header, language data attributes and impa-candidates import-related logic. Node syntax check passed on embedded inline JavaScript.
+- Important: APK is a successful DEBUG build, not a signed production release; no installation/runtime test on a physical Android device has been performed. PDF is browser print-to-PDF, not a native generated PDF file.
+- Latest APK currently extracted in working container: /mnt/data/radwan_latest_apk/app-debug.apk
+- Latest artifact ZIP: /mnt/data/RADWAN-Android-latest-build.zip
+- Do not call this the final complete catalogue app: IMPA database is still absent; iPhone is PWA only, no IPA.
