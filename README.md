@@ -1,15 +1,28 @@
 # RADWAN MARINE STORES FINDER
 
-Bilingual marine stores finder project.
+Bilingual marine stores finder for shipboard procurement.
 
-## Scope
-- IMPA Edition 5 catalogue search by item name or IMPA code.
-- Ship stores requisitions with quantities and vessel/port details.
-- Export and print requisitions as PDF.
-- Offline-capable Progressive Web App (PWA).
+## Features
+- Search by IMPA code or words found in extracted catalogue-page text.
+- Build ship requisitions with vessel, port, department, requisition number, quantities and units.
+- Export requisitions to CSV and print / save as PDF.
+- Progressive Web App with local IndexedDB storage and offline shell caching.
 
-## Status
-Repository access is configured. Application source and catalogue data are to be added and tested before deployment.
+## Catalogue import
+The public app does **not** contain the licensed IMPA book text or a redistributed catalogue database. Import an authorized CSV copy on the device from the **Catalogue** tab.
 
-## Catalogue data
-Use only catalogue data you are authorized to use. Extracted page text and code candidates are not a verified item master.
+Expected CSV columns:
+- `impa_code`
+- `context`
+- `source_file`
+- `catalogue_page_estimate`
+
+The extraction is OCR-derived candidate data. A six-digit match is not proof that the entry is a valid current IMPA item or description. Check the original licensed guide before ordering.
+
+After import, the catalogue is stored in the browser's IndexedDB on that device. The user only needs to import it once per browser/device unless site data is cleared.
+
+## Deployment and status
+GitHub Pages deploys the application shell from the `main` branch using GitHub Actions. A successful deployment confirms the web app shell is published; it does not certify the imported catalogue contents or every search result.
+
+## Privacy
+Keep licensed catalogue files in private storage or on the user's device. Do not commit the book's extracted text or private catalogue CSV to this public repository.
