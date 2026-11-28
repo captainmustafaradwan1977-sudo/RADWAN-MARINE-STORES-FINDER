@@ -62,3 +62,10 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Latest APK currently extracted in working container: /mnt/data/radwan_latest_apk/app-debug.apk
 - Latest artifact ZIP: /mnt/data/RADWAN-Android-latest-build.zip
 - Do not call this the final complete catalogue app: IMPA database is still absent; iPhone is PWA only, no IPA.
+
+
+## Data-quality investigation (continued 2026-11-28)
+- Inspected SQLite directly: pages table has 1,476 rows; code_hits has 31,963 rows and 25,197 distinct six-digit tokens. This includes category index pages and OCR noise; not an item catalogue.
+- Inspected RADWAN_IMPA_PRIVATE_CATALOGUE_IMPORT.csv: 24,312 distinct candidates, 107 source-file labels, estimated catalogue pages 3–1471. Most candidates have contextual text but some are clearly weak/noisy (24 contexts under 15 chars, and some context consists only of code + dimensions/measurements). This is still a candidate extraction, not fully validated.
+- Confirmed some item pages contain usable code/description records (e.g. category 17 item pages); however the code index pages themselves should not be treated as item descriptions.
+- Next data-processing improvement: map each candidate code to item-page occurrence(s), prioritize direct item-page context, exclude index-only occurrences and retain catalogue page references; flag ambiguous/weak matches for manual review. Do not label result "complete/verified" until tested against source page images/text.
