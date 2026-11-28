@@ -3,7 +3,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'RADWAN_MARINE_STORES_FINDER_PWA_v3.zip'
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -22,18 +24,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Prepare Pages files
-        run: |
-          mkdir -p site
-          unzip -q RADWAN_MARINE_STORES_FINDER_PWA_v3.zip -d site
-          test -f site/radwan_marine_app/index.html
-          test -f site/radwan_marine_app/catalogue-data.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site/radwan_marine_app
+          path: .
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
