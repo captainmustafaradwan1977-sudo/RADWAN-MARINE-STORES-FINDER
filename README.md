@@ -3,21 +3,20 @@
 Bilingual marine stores finder for shipboard procurement.
 
 ## Features
-- Search by IMPA code or words found in extracted catalogue-page text.
+- Search by IMPA code or words found in imported catalogue-page text.
+- Search results distinguish visually checked sample entries from unverified OCR/text candidates.
 - Build ship requisitions with vessel, port, department, requisition number, quantities and units.
 - Export requisitions to CSV and print / save as PDF.
 - Progressive Web App with local IndexedDB storage and offline shell caching.
 
 ## Catalogue import
-The public app does **not** contain the licensed IMPA book text or a redistributed catalogue database. Import an authorized CSV copy on the device from the **Catalogue** tab.
+The public app does **not** contain the licensed IMPA book text or a redistributed catalogue database. Import an authorized private CSV copy on the device from the **Catalogue** tab. The public repository does not contain either private CSV.
 
-Expected CSV columns:
-- `impa_code`
-- `context`
-- `source_file`
-- `catalogue_page_estimate`
+Supported private CSV files:
+- Candidate import: `impa_code`, `context`, `source_file`, `catalogue_page_estimate`.
+- Visually checked sample: `impa_code`, `item_name`, `context`, `source_file`, `catalogue_page_estimate`, `pdf_page`, `verification_status`.
 
-The extraction is OCR-derived candidate data. A six-digit match is not proof that the entry is a valid current IMPA item or description. Check the original licensed guide before ordering.
+The large extraction is OCR-derived candidate data. A six-digit match is not proof that the entry is a valid current IMPA item or description. Only rows explicitly marked `VISUALLY_CHECKED_AGAINST_SOURCE_PAGE` are labelled as visually checked in the app; all other entries remain visibly marked as unverified candidates. Check the original guide before ordering.
 
 After import, the catalogue is stored in the browser's IndexedDB on that device. The user only needs to import it once per browser/device unless site data is cleared.
 
