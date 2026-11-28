@@ -1,0 +1,9 @@
+{
+  "name": "radwan-marine-stores-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RADWAN Marine Stores Finder",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html manifest.webmanifest sw.js icon.svg www/"
+  }
+}
