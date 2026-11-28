@@ -1,0 +1,8 @@
+{
+  "appId": "com.radwan.marinestoresfinder",
+  "appName": "RADWAN MARINE STORES FINDER",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
