@@ -26,3 +26,16 @@ GitHub Pages deploys the application shell from the `main` branch using GitHub A
 
 ## Privacy
 Keep licensed catalogue files in private storage or on the user's device. Do not commit the book's extracted text or private catalogue CSV to this public repository.
+
+
+## Install on a phone
+- **Android (web app):** open the Pages link in Chrome, open the browser menu, and choose **Install app** or **Add to Home screen**.
+- **iPhone:** open the Pages link in Safari, tap **Share**, then **Add to Home Screen**.
+- The Android APK build is available from the repository's **Actions → Build Android APK** run as a downloadable workflow artifact after a successful build.
+
+## QR code
+Open the deployed Pages URL:
+https://captainmustafaradwan1977-sudo.github.io/RADWAN-MARINE-STORES-FINDER/
+
+## Important data note
+The app shell can be installed and used offline, but the private IMPA candidate CSV is intentionally not published in this public repository. Import the supplied private CSV once on each browser/device. Browser storage is device-specific; clearing site data removes the imported catalogue.
