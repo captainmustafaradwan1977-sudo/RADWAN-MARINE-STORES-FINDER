@@ -83,3 +83,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - The previous reply mentioned `RADWAN_IMPA_1439_1455_VISUAL_VERIFICATION_WORKSHEET.csv` and related report/QA files in `/mnt/data/radwan_resume/`. Audit of the active runtime found that directory and those exact files are not present in this session. Treat those paths as unverified, do not provide download links, and do not claim the worksheet is available. The durable page-level review plan and its filenames/hashes remain recorded in the prior session summary.
 - Active runtime `/mnt/data` is empty in this session; no local project working tree is mounted. The GitHub checkpoint and Library files are the recovery sources. No app source, catalogue, APK or deployment was modified in this audit.
 - Safe next step: continue only with work supported by the Library text/inventory, or resume visual verification when the two original PDFs are accessible. Keep all unverified candidates separate from the app's production CSV. Do not repeat completed extraction or SQLite integrity checks.
+
+
+## New source-page visual verification batch — 2026-11-29
+- Source PDF recovered from Library: `IMPA Edition 5-301-350.pdf` (50 pages; Library file id `file_00000000842c8207bd3a30e813625560`).
+- Visually inspected original PDF pages 2–5, printed catalogue pages 31-1 through 31-4.
+- Verified legible product-table code/description entries across these four pages, approximately 66 code variants. This batch includes safety helmets and helmet accessories, face-shield frames/visors, fire-fighter helmets, protective eyewear/goggles, and harness variants.
+- Page mapping confirmed directly from rendered PDF page images: PDF p2=31-1, p3=31-2, p4=31-3, p5=31-4.
+- This is a separate verified page batch; it does not resolve the inaccessible late-volume PDFs for pages 1439–1455. It does not imply the remaining pages in 301–350 were reviewed.
+- No catalogue CSV or app production data was changed. No IMPA product descriptions/codes were added to the public repository because the catalogue data is licensed.
+- Next page to review in this source PDF is PDF page 6 (printed catalogue page 31-5), continuing sequentially without revisiting pages 2–5.
