@@ -269,3 +269,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Page 51 divider/index (599): Brushes & Mats chapter divider and index only.
 - Page 51-1 (600): flat paint brushes, flat varnish brushes, round paint brushes, Japanese angle brushes, radiator/dog-leg brushes and long-handle round angle brushes. Code families 5101xx.
 - No production CSV, app source, APK, deployment or public product data changed. No OCR candidates promoted. Next sequential catalogue page is 601 (printed 51-2).
+
+## Continued text-only triage — IMPA Edition 5-601-650 — 2026-11-29 (through catalogue page 610)
+- Original PDF 601-650 was not found in the accessible PDF Library listing; this review uses the extracted master text only, not page-image verification.
+- Pages 51-2 to 51-4 (601-603): flat pencil/stencil/round/oval/tar/cement/file brushes; paint rollers, spare and replaceable roller covers, mini/cushion rollers, extension poles, paint mittens, roller trays/buckets and paint pails. Code families 5101xx–5105xx.
+- Pages 51-5 to 51-7 (604-606): coir/nylon/soft/wire/non-spark deck brushes, cabin brushes, handles/counter brushes, hand scrub/brass/wire/non-spark brushes, window brushes and condenser-tube brushes in steel/brass/nylon. Wire cup/wheel brushes and maximum/recommended RPM safety tables also appear. Code families 5106xx–5107xx. Rotational-speed safety limits are specification data and should be preserved exactly if later transcribed.
+- Pages 51-8 to 51-10 (607-609): long/short brooms, manual floor sweepers, carpet cleaners, dusters, dish/tumbler/bottle/percolator/toilet brushes, yacht/spring-clamp/sponge mops, wringer buckets, floor wipers, rubber squeegees/refill blades, Vikan brush heads and floor scrubbers. Some extracted codes appear as 17xxxx rather than 51xxxx and require source verification.
+- Page 51-11 (610): bath/shower safety mats, checkmats, coir and combination door mats, chamois leather, yellow dusters and cotton floor cloths. Code families 5110xx.
+- No production CSV, app source, APK, deployment or public product data changed. No candidates promoted. Next sequential page is catalogue page 611 (printed 51-12).
