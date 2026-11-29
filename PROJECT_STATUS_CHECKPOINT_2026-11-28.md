@@ -616,3 +616,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Commits: index guidance 98e8665960ab2a2b22443a849586bf36156be7e0; service-worker cache bump a05522e24195c7abd534d9c350c7e17474472dee; README schema clarification 565c69dae6b94da657a8529da3428d55ab7bdba8.
 - Current main source contains the three changes. Android build run 19 (46261706021) and Pages deploy run 26 (46261705980) were triggered for the app-source commit and were still in progress/queued at the time of this checkpoint. Run 18/Pages run 25 correspond to the earlier index-only commit and may be superseded by run 19/26.
 - The APK run-17 artifact remains available and verified as a fallback; replace the user-facing APK with the new run-19 artifact only after its successful completion and inspection.
+
+## Final Android build and Pages deployment after import-guidance update — 2026-11-29
+- Latest Android build run 19: run ID 46261706021, commit a05522e24195c7abd534d9c350c7e17474472dee, completed successfully. Artifact ID 15310142153, ZIP digest 9fb709fe9d1b677452a68768394746864895f084b0d322dee38f74f3d3732f07.
+- Extracted APK: /mnt/data/RADWAN-MARINE-STORES-FINDER-Android-APK-run19.apk; size 4,128,646 bytes; SHA256 a0f1f4676c25194bd77194f6e0a7d9918f7b1818f61ae0a3cc6aa589d1878df3.
+- Compared Git blob hashes of APK-embedded web assets against current source commit: index.html 36e00c5eb2c7aa267a9356592972da8fcb9cc4cc; sw.js 26a703d3a4f7b2a2667e69aa086ac20ba0646877; manifest.webmanifest a65fda6084fbc026ef26842be6767303516b2035. All match exactly.
+- Latest GitHub Pages deployment run 26: ID 46261705980, commit a05522e24195c7abd534d9c350c7e17474472dee, completed successfully. The PWA now includes the enriched CSV import guidance and service-worker cache v7.
+- Rebuilt install kit at /mnt/data/RADWAN-MARINE-STORES-FINDER-INSTALL-KIT-2026-11-29.zip. It now contains only run-19 APK, the 24,474-row enriched private CSV, the PWA QR PNG and Arabic instructions. ZIP SHA256 7052819ffcd1d0579ce4af64f9d2d31e8daf54aa1037477564889b58e770e4b6.
+- APK remains a debug build; no real Android device install test was performed. No permanent GitHub Release asset exists; workflow artifact expires 2027-02-27. The private catalogue CSV remains outside public GitHub.
