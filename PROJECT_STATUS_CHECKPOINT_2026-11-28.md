@@ -93,3 +93,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - This is a separate verified page batch; it does not resolve the inaccessible late-volume PDFs for pages 1439–1455. It does not imply the remaining pages in 301–350 were reviewed.
 - No catalogue CSV or app production data was changed. No IMPA product descriptions/codes were added to the public repository because the catalogue data is licensed.
 - Next page to review in this source PDF is PDF page 6 (printed catalogue page 31-5), continuing sequentially without revisiting pages 2–5.
+
+
+## Continued visual source review — IMPA Edition 5-301-350 — 2026-11-29
+- Continued from the previously recorded PDF p2–p5; did not repeat those pages.
+- Inspected PDF p6–p25 as page images. Product catalogue pages reviewed: printed 31-5 and 31-6 (PDF p6), and printed 33-1 through 33-15 (PDF p11–p25).
+- PDF p7 is the chapter 33 section divider; PDF p8–p10 are code-index/reference pages, not product item pages. These were identified and kept out of product extraction.
+- Visually reviewed product tables and code/description associations on 31-5/31-6 (harnesses, antistatic footwear and industrial wellington boots); 33-1–33-7 (liferafts, lifeboats, lifejackets, lifebuoys, survival/rescue equipment and accessories); 33-8 (liferaft/lifeboat accessory lists); and 33-9–33-15 (photoluminescent IMO/safety/fire-control symbols, tapes, lighting and sign-fixing components).
+- Pages 33-9–33-15 contain extensive symbol/graphic product tables. The codes are visually legible at page level; individual small labels should be transcribed only with a careful table-level pass, not inferred from index pages.
+- No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidates were promoted.
+- Next sequential source page: PDF p26 (printed catalogue page 33-16).
