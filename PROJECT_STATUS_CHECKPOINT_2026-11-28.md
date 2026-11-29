@@ -187,3 +187,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - The extracted text has alignment/OCR errors in several multi-column tables, so the code ranges above are navigational review notes only, not validated row-by-row code-description associations. No candidate promoted.
 - No visual verification is claimed; no production catalogue CSV, app source, APK, deployment or public product data was changed.
 - Next sequential page: catalogue page 431 (printed 37-15), continuing navigation-light tables and related navigation equipment.
+
+## Continued text-only triage — IMPA Edition 5-401-450 — 2026-11-29
+- Continued from printed page 37-15; did not repeat prior pages 37-1 through 37-14. Source is the existing extracted master text only; original PDF images remain unavailable, so no visual verification is claimed.
+- Reviewed catalogue pages 431–441 (printed 37-15 through 37-25).
+- 37-15 and 37-16: navigation lamps and spare lamps, red/green flashing signal lights, marine searchlights, xenon searchlights and related lamp variants. Text references include 370461–370475, 370481–370492, 370501–370513, 370521–370533; 790401/790411 appear in a separate lamp table and require checking against source. No row-level associations promoted.
+- 37-17: Suez Canal searchlights and replacement incandescent/halogen lamps; code families 370501–370513 and 370521–370533 appear in extracted table. These are candidates only.
+- 37-18: ISPS-compliant camera monitoring system (reference 370541), day shapes (370581–370585), nautical publications begin. The system specification and ISPS explanatory note are not individual spare parts.
+- 37-19 through 37-25: nautical publications and references, including British, American, Japanese, NIMA, ITU and IMO publications; sailing directions, tide tables, lists of lights, radio signal publications and chart/navigation reference books. Many entries carry IMPA publication ordering references (e.g. 370601 onward, 371601 onward), but these are publications, not physical marine stores. They should be kept in a distinct publication category and not confused with equipment codes.
+- Important caution: extracted text has OCR split digits, e.g. spaces in codes such as 3717 43; do not normalize or repair these without source-image confirmation.
+- No production CSV, app source, APK, deployment or public product data changed. No candidates were merged. Next sequential page is catalogue page 442 (printed 37-26).
