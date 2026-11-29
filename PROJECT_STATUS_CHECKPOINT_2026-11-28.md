@@ -284,3 +284,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Page 51-15 (614): explanatory reference diagrams for load-line marking, compass card, radio frequency bands and lamp components; not a normal product table.
 - Page 53 chapter divider/index (615): Lavatory Equipment chapter overview only.
 - No production CSV, app source, APK, deployment or public product data changed. No OCR candidates promoted. Next sequential catalogue page is 616 (printed 53-1).
+
+## Continued text-only triage — IMPA Edition 5-601-650 — 2026-11-29 (through catalogue page 625)
+- Continued through pages 616-625 using the extracted master text only; original PDF 601-650 not found in Library for image verification.
+- Pages 53-1 to 53-4 (616-619): faucet fitting threads and standards, self-closing/wall/long-shank/hose-end/sill/lavatory faucets, swivel-spout and aerator variants, mixing faucets, right-handle wall faucets and corner hand basins. Codes 5301xx and 5302xx; preserve thread sizes, connection type, pressure limits and maker/model data.
+- Pages 53-5 to 53-6 (620-621): wall-hung hand basins (small/large), wash-down/siphon-jet/siphonic toilets, flush valves, inlet spuds, seats, traps, floor flanges and water supply sets. Includes a note that a specific flush valve model can be supplied for seawater use on request; verify exact model compatibility before procurement.
+- Pages 53-9 to 53-11 (622-624): emergency drench showers/eyewashes/combination units, shower controls, soap trays, bathroom shelves, towel bars, mirrors, medicine cabinets and bathroom equipment. Some page numbering skips 53-7/53-8 in the OCR stream; retain source pagination caution.
+- Page 53-12 (625): TOTO maker/model cross-reference table for faucets, basins, toilets, seats, fittings and flush valves. These are manufacturer model identifiers, not IMPA codes.
+- Page 55 divider/index (626) begins Cleaning Material & Chemicals; not product rows.
+- No production CSV, app source, APK, deployment or public product data changed. No candidates promoted. Next sequential catalogue page is 627 (printed 55-1).
