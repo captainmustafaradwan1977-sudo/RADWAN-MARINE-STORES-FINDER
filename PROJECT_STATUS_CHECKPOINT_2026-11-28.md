@@ -111,3 +111,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - These pages contain dense pictogram/code grids. Visual inspection confirms page-level code-label layout and categories; exact row-level transcriptions from small labels still require a dedicated legibility/transcription pass before any app catalogue import.
 - No production CSV, app source, APK, or public catalogue data was changed. No OCR candidate was promoted.
 - Next sequential page: PDF p34 (printed catalogue page 33-24).
+
+
+## Visual review continuation — IMPA Edition 5-301-350 — 2026-11-29
+- Inspected PDF pages 34–41 (printed catalogue pages 33-24 through 33-31) as source page images.
+- Reviewed galley and accommodation signs, miscellaneous signs, temporary tie tags, passenger-vessel/terminal signs, hazard diamonds, training/safety/environmental posters, pipe identification tapes under ISO 14726 and BS 1710, and poster/mandatory placards.
+- Page 33-28 includes a reference/title listing for poster products; page 33-31 shows selected placard examples. Codes and visual categories were recorded as page-level review, not bulk-transcribed into the app.
+- These symbol/tape tables have compact labels and cross-reference sequences; exact product row transcription remains a separate quality-control task before catalogue import.
+- No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
+- Next sequential source page: PDF p42 (printed catalogue page 33-32).
