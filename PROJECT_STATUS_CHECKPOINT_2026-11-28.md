@@ -600,3 +600,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Generated a QR PNG at /mnt/data/RADWAN-MARINE-STORES-FINDER-PWA-QR.png; it encodes the live PWA URL (not the APK).
 - GitHub Releases endpoint currently returns an empty list. No permanent GitHub Release APK asset exists; the workflow artifact expires 2027-02-26. The extracted APK copy is preserved in the current ChatGPT file workspace.
 - No app source files changed during this verification. No catalogue data changed.
+
+## Verified catalogue import enrichment — 2026-11-29
+- Retrieved the existing private base import (24,312 unique codes) and two previously created visually verified datasets: 59 visually checked general sample rows and 163 visually verified pipe/fitting rows from the 1001-1050 PDF.
+- Merged them into a new private device-import CSV without changing the original Library file or uploading catalogue data to the public GitHub repository: /mnt/data/RADWAN_IMPA_PRIVATE_CATALOGUE_IMPORT_VERIFIED_2026-11-29.csv.
+- QA: 24,474 unique six-digit IMPA codes; 222 visually verified codes; 24,252 unverified OCR/context candidates; 162 additional verified codes added beyond the existing base; 0 duplicate codes; 0 invalid codes. SHA256 a7646ddba5b0eff8662e6f8d8f664e4c82c19b2132a87db39e622b783a8a637f; size 6,616,292 bytes.
+- Simulated the exact current app CSV parser and import grouping logic with Node against the new file: 24,474 rows parsed, 24,474 distinct codes grouped, 222 flagged verified, and test codes 730301 (pipe fitting) and 150301 (general sample) were recognized; schema passed.
+- Created a user install bundle at /mnt/data/RADWAN-MARINE-STORES-FINDER-INSTALL-KIT-2026-11-29.zip containing the run-17 debug APK, the enriched private CSV, the PWA QR PNG and Arabic install instructions. ZIP SHA256 909dcad82fd8d69cf2c231f13811afb045ba5ac07cd2003a3a47ed18c89b72bb.
+- These files remain in the ChatGPT workspace only; the private CSV was not committed to public GitHub. App source, APK workflow and live PWA were not modified by this data-preparation step.
