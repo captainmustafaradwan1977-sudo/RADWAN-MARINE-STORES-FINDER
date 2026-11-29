@@ -120,3 +120,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - These symbol/tape tables have compact labels and cross-reference sequences; exact product row transcription remains a separate quality-control task before catalogue import.
 - No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
 - Next sequential source page: PDF p42 (printed catalogue page 33-32).
+
+
+## Completion of source PDF 301–350 — visual review status — 2026-11-29
+- Inspected PDF p42 (printed catalogue page 33-32): Training Manuals and Log Books. This is a product page with visible reference numbers and descriptions.
+- Inspected PDF p43–p50 (printed pages 33-33 through 33-40): these are Safety Signs / Maritime Progress / JALITE cross-reference index pages and related index/reference material, not new product catalogue tables. They were classified as index/reference pages and not treated as new product rows.
+- This completes the sequential page-image pass of the 50-page source file IMPA Edition 5-301-350.pdf. Previously inspected PDF p2–p5, p6–p25, p26–p33, and p34–p41; PDF p1 is the volume opening/cover and not a product table.
+- No catalogue CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
+- Next step: select the next available IMPA source volume not yet reviewed, or perform a dedicated row-by-row transcription/QA pass on the visually reviewed product pages before any private catalogue import.
