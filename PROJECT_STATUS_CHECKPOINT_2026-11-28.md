@@ -277,3 +277,10 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Pages 51-8 to 51-10 (607-609): long/short brooms, manual floor sweepers, carpet cleaners, dusters, dish/tumbler/bottle/percolator/toilet brushes, yacht/spring-clamp/sponge mops, wringer buckets, floor wipers, rubber squeegees/refill blades, Vikan brush heads and floor scrubbers. Some extracted codes appear as 17xxxx rather than 51xxxx and require source verification.
 - Page 51-11 (610): bath/shower safety mats, checkmats, coir and combination door mats, chamois leather, yellow dusters and cotton floor cloths. Code families 5110xx.
 - No production CSV, app source, APK, deployment or public product data changed. No candidates promoted. Next sequential page is catalogue page 611 (printed 51-12).
+
+## Continued text-only triage — IMPA Edition 5-601-650 — 2026-11-29 (through catalogue page 615)
+- Continued sequentially through catalogue page 615 using extracted master text only; original PDF 601-650 not found in Library for image verification.
+- Pages 51-12 to 51-14 (611-613): vinyl/EVA/PVC/rubber jointed door mats, lawn-step mats, deck rubber mats and connectors, corrugated plastic/rubber matting, palm and sisal matting, 3M Nomad and oil-trap floor mats, and plastic floor tiles. Code families 5110xx–5111xx. Sizes, roll lengths and sheet/connector units need careful QA.
+- Page 51-15 (614): explanatory reference diagrams for load-line marking, compass card, radio frequency bands and lamp components; not a normal product table.
+- Page 53 chapter divider/index (615): Lavatory Equipment chapter overview only.
+- No production CSV, app source, APK, deployment or public product data changed. No OCR candidates promoted. Next sequential catalogue page is 616 (printed 53-1).
