@@ -128,3 +128,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - This completes the sequential page-image pass of the 50-page source file IMPA Edition 5-301-350.pdf. Previously inspected PDF p2–p5, p6–p25, p26–p33, and p34–p41; PDF p1 is the volume opening/cover and not a product table.
 - No catalogue CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
 - Next step: select the next available IMPA source volume not yet reviewed, or perform a dedicated row-by-row transcription/QA pass on the visually reviewed product pages before any private catalogue import.
+
+
+## New source volume started — IMPA Edition 5-351-400 — 2026-11-29
+- Found the next sequential source PDF in the user's Library: `IMPA Edition 5-351-400.pdf` (50 pages; Library file id `file_0000000042248207979395f3f160639d`). This follows the completed 301–350 volume.
+- Visually inspected PDF pages 2–17, printed catalogue pages 33-42 through 33-57, in sequential batches. The cover/opening page was not treated as a product page.
+- Product topics reviewed: line-throwing apparatus and spare kits; rocket parachute flares, hand flares, rocket signals and smoke signals; lifebuoy lights and distress kits; pneumatic line thrower; self-contained breathing apparatus, spare cylinders and emergency escape breathing devices; SCBA communications; breathing-air compressors; universal airline systems; oxygen/gas detectors and monitors (single, combination, multi-gas, tube type and sampling systems).
+- Important cross-reference for ship procurement: printed page 33-47 shows breathing-air compressor models and their charging rates/working pressures; product codes visible in the table include 33 04 67, 33 04 68 and 33 04 69. This is a visual reference only; no recommendation or catalogue import has been made from it.
+- Pages reviewed contain detailed specification tables. Small table entries must be transcribed and independently checked before import; this page-image pass is not a row-by-row validated dataset.
+- No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
+- Next sequential page: PDF p18 (printed catalogue page 33-58).
