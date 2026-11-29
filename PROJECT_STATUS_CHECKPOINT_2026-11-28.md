@@ -589,3 +589,14 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - The 1001-1050 PDF (file_id file_00000000c2e481f495f139ba1077db18) was visually inspected page-by-page across all 50 pages. Its printed catalogue sequence is 73-1 through 73-40; it covers the piping/fitting/flange/coupling material, not the 701-750 volume. This corrects the earlier mislabeled visual-review note.
 - Text review now reaches catalogue page 1450; the prior checkpoint already records the text-only review through 1456-1476 and the completed page-level review queues for 1439-1455. No claim is made that every code-description association in the full 1-1476 catalogue has been visually transcribed or double-entry verified.
 - No production CSV, app source, APK, deployment or public catalogue data changed during these review batches.
+
+## APK and PWA delivery verification — 2026-11-29
+- Current main commit after checkpoint-only updates: 13d102b9fbf3638cd7857c2f741147712574ad32.
+- Compared app source blob SHAs in current main with the successful Android build commit e7ff81ed3c38983fe235cff58b7e71d28619d2fa: index.html, capacitor.config.json, manifest.webmanifest, sw.js, package.json and android-apk.yml are identical. Therefore run 17 builds the same app source as current main; subsequent commits only append this checkpoint.
+- Latest Android workflow run: 46191873988, run 17, completed successfully on 2026-11-28 21:29:55Z. Artifact ID 15281458803, name RADWAN-MARINE-STORES-FINDER-Android-APK, ZIP SHA256 3e8039dd99846faa895657a5df8886eba73321ba4d1df611af6bac00429beb98.
+- Downloaded and extracted artifact to /mnt/data/radwan_apk_run17/app-debug.apk; copied user-facing APK to /mnt/data/RADWAN-MARINE-STORES-FINDER-Android-APK-run17.apk. APK size 4,128,610 bytes; SHA256 8f5f311f35fd3014c7485cbbae425f5165c294648c98eb38e9aa7d70c1bc15b3. Artifact contains app-debug.apk.
+- Inspected APK archive: appId com.radwan.marinestoresfinder; web assets include assets/public/index.html (17,361 bytes), manifest.webmanifest, sw.js, icon.svg. No catalogue CSV, SQLite or DB file is embedded; user must import the private IMPA CSV locally on each device. APK is a debug build, not a Play Store production release. No real-device installation test was performed.
+- Latest GitHub Pages workflow run: 46191873993, run 24, completed successfully on commit e7ff81ed3c38983fe235cff58b7e71d28619d2fa. Live PWA URL remains https://captainmustafaradwan1977-sudo.github.io/RADWAN-MARINE-STORES-FINDER/.
+- Generated a QR PNG at /mnt/data/RADWAN-MARINE-STORES-FINDER-PWA-QR.png; it encodes the live PWA URL (not the APK).
+- GitHub Releases endpoint currently returns an empty list. No permanent GitHub Release APK asset exists; the workflow artifact expires 2027-02-26. The extracted APK copy is preserved in the current ChatGPT file workspace.
+- No app source files changed during this verification. No catalogue data changed.
