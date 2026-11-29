@@ -12,11 +12,12 @@ Bilingual marine stores finder for shipboard procurement.
 ## Catalogue import
 The public app does **not** contain the licensed IMPA book text or a redistributed catalogue database. Import an authorized private CSV copy on the device from the **Catalogue** tab. The public repository does not contain either private CSV.
 
-Supported private CSV files:
-- Candidate import: `impa_code`, `context`, `source_file`, `catalogue_page_estimate`.
-- Visually checked sample: `impa_code`, `item_name`, `context`, `source_file`, `catalogue_page_estimate`, `pdf_page`, `verification_status`.
+Supported private CSV schema:
+- Required: `impa_code` plus at least one of `context` or `item_name`.
+- Optional metadata: `source_file`, `catalogue_page_estimate` (or `catalogue_page` / `printed_page`), `pdf_page`, and `verification_status`.
+- Rows marked `VISUALLY_CHECKED_AGAINST_SOURCE_PAGE` or `VISUALLY_VERIFIED` are labelled as visually checked; all other rows remain unverified candidates.
 
-The large extraction is OCR-derived candidate data. A six-digit match is not proof that the entry is a valid current IMPA item or description. Only rows explicitly marked `VISUALLY_CHECKED_AGAINST_SOURCE_PAGE` are labelled as visually checked in the app; all other entries remain visibly marked as unverified candidates. Check the original guide before ordering.
+The large extraction is OCR-derived candidate data. A six-digit match is not proof that the entry is a valid current IMPA item or description. Only rows explicitly marked `VISUALLY_CHECKED_AGAINST_SOURCE_PAGE` or `VISUALLY_VERIFIED` are labelled as visually checked in the app; all other entries remain visibly marked as unverified candidates. Check the original guide before ordering.
 
 After import, the catalogue is stored in the browser's IndexedDB on that device. The user only needs to import it once per browser/device unless site data is cleared.
 
