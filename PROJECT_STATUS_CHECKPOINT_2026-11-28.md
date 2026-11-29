@@ -138,3 +138,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Pages reviewed contain detailed specification tables. Small table entries must be transcribed and independently checked before import; this page-image pass is not a row-by-row validated dataset.
 - No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
 - Next sequential page: PDF p18 (printed catalogue page 33-58).
+
+
+## Continued visual review — IMPA Edition 5-351-400 — 2026-11-29
+- Continued sequentially from PDF p18 (printed 33-58); visually inspected PDF p18–p29, printed pages 33-58 through 33-69. No previously reviewed page was repeated.
+- Product groups reviewed: combustible-gas detectors; calibration/test gases, span-gas mixtures, regulators, sample bags and accessories; personal gas monitors and sampling systems; Cyalume lights, safety handlamps, rechargeable and intrinsically safe head torches, chargers; compressed-air/electric safety lights; daylight signalling lamps; fire hoses, hose boxes, hydrant spanners, hydrant couplings, fire-hose nozzles, international shore connections, hose couplings, rubber packings and reducing couplings.
+- Printed page 33-65 specifically shows compressed air/electric safety lights intended for tank-cleaning operations; visible IMPA references include 33 06 21 and 33 06 23 for the pictured models, with a separate accessories/model table. This is recorded as a visual page reference only, not an approved purchasing specification.
+- Printed pages 33-66–33-69 contain fire hose tables with nominal sizes, lengths, working pressures and coupling variants. These specifications must be transcribed carefully before catalogue import.
+- No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
+- Next sequential page: PDF p30 (printed catalogue page 33-70).
