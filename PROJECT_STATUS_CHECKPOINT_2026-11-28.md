@@ -240,3 +240,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Page 45-15 (catalogue page 531): miscellaneous oil reference descriptions (colza/rape-seed, fish, linseed raw/boiled, storm oil); explanatory text, not an item code table.
 - Pages 47 divider and 47 code index (catalogue pages 532-535): stationery chapter divider and code-index pages; index maps stationery item codes to chapter page numbers, not descriptions and must not be ingested as item rows.
 - No production CSV, app source, APK, deployment or public product data changed. No OCR candidates promoted. Next sequential catalogue page is 536 (chapter 47 stationery products).
+
+## Continued text-only triage — IMPA Edition 5-501-550 — 2026-11-29 (through catalogue page 550)
+- Continued sequentially from page 536; original 501-550 PDF remains unavailable in Library, so all findings are from extracted master text only.
+- Pages 47-1 to 47-4 (catalogue pages 537-540): stationery items including standard paper sizes, hard/spiral/pocket notebooks, report and memo pads, scratch/typewriting/airmail/sectioned paper, duplicate books, tracing/carbon paper, letter files, folders, trays, cabinets, envelopes and laminators. Code families 4701xx–4704xx; product descriptions/dimensions are present but OCR may merge suffix codes.
+- Pages 47-5 to 47-8 (541-544): laminating pouches, plastic document holders/covers, clipboards, display books, letter cabinets/trays, padded/Kraft envelopes, mechanical pencils/leads, pencils, coloured/dermatograph pencils, sharpeners, pens, ink, stamp pads, blotters. Code families 4702xx–4705xx.
+- Pages 47-9 to 47-14 (545-550): blotting paper, ballpoint and felt marker pens, sign pens, rubber stamps/stamp boxes, technical pens and nibs, erasers, correction fluids/tapes/paper, stationery scissors, paper knives, cutters, punches, reinforcing washers, mounted cutters, glues, staplers, staples, paper pins/push pins/map pins and related accessories. Code families 4706xx–4711xx.
+- This is text-only triage; no source-page image verification or full row-by-row code transcription was performed. Split code suffixes and table-column associations require original PDF review.
+- No production CSV, app source, APK, deployment or public product data changed. No candidates promoted. Next sequential catalogue page is 551 (chapter 47 stationery continues).
