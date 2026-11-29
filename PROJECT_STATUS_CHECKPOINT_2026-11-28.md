@@ -330,3 +330,9 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Page 59-49 (704): air distributors, tank-style air manifolds, cordless drill drivers and start of electric hand tools. Codes 590891, 590901/590905 and manufacturer/model details.
 - Page 59-50 (705): cordless impact wrenches, portable electric drills and electric angle grinders with 110/220 V variants. Code families 5909xx and 5910xx. Model/specification tables are text-extracted and not visually validated.
 - No production CSV, app source, APK, deployment or public product data changed. No candidates promoted. Next sequential catalogue page is 706 (printed 59-51).
+
+## Continued text-only triage — IMPA Edition 5-701-750 — 2026-11-29 (through catalogue page 710)
+- Original PDF 701-750 is not available in the accessible PDF Library listing; this review is extracted master text only.
+- Pages 59-51 to 59-55 (706-710): electric straight/bench/die grinders and accessories; electric nibblers and punches/dies; electric sheet/orbital sanders, shears, planers, circular saws, rod cutters, jig saws, spare blades/wheels and electric blowers. Code families 5910xx–5911xx. These tables list 110 V and 220 V single-phase variants and must preserve voltage/phase when transcribed.
+- Manufacturer-specific comparison references are separate from IMPA item codes; replacement pads, nuts, blades and dies often require the exact manufacturer/model to ensure fit.
+- No production CSV, app source, APK, deployment or public product data changed. No candidates promoted. Next sequential catalogue page is 711 (printed 59-56).
