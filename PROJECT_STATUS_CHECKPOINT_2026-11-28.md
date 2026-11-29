@@ -608,3 +608,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Simulated the exact current app CSV parser and import grouping logic with Node against the new file: 24,474 rows parsed, 24,474 distinct codes grouped, 222 flagged verified, and test codes 730301 (pipe fitting) and 150301 (general sample) were recognized; schema passed.
 - Created a user install bundle at /mnt/data/RADWAN-MARINE-STORES-FINDER-INSTALL-KIT-2026-11-29.zip containing the run-17 debug APK, the enriched private CSV, the PWA QR PNG and Arabic install instructions. ZIP SHA256 909dcad82fd8d69cf2c231f13811afb045ba5ac07cd2003a3a47ed18c89b72bb.
 - These files remain in the ChatGPT workspace only; the private CSV was not committed to public GitHub. App source, APK workflow and live PWA were not modified by this data-preparation step.
+
+## App import-guidance refinement — 2026-11-29
+- Updated the import screen copy in index.html to describe the enriched IMPA CSV correctly: it can contain both unverified OCR/text candidates and source-page-verified entries, which the app labels separately.
+- Bumped the service-worker cache from radwan-marine-v6 to radwan-marine-v7 so existing installed PWA users receive the updated shell.
+- Updated README supported CSV schema: requires impa_code and at least one of context/item_name; optional metadata fields are listed; both VISUALLY_CHECKED_AGAINST_SOURCE_PAGE and VISUALLY_VERIFIED are recognized.
+- Commits: index guidance 98e8665960ab2a2b22443a849586bf36156be7e0; service-worker cache bump a05522e24195c7abd534d9c350c7e17474472dee; README schema clarification 565c69dae6b94da657a8529da3428d55ab7bdba8.
+- Current main source contains the three changes. Android build run 19 (46261706021) and Pages deploy run 26 (46261705980) were triggered for the app-source commit and were still in progress/queued at the time of this checkpoint. Run 18/Pages run 25 correspond to the earlier index-only commit and may be superseded by run 19/26.
+- The APK run-17 artifact remains available and verified as a fallback; replace the user-facing APK with the new run-19 artifact only after its successful completion and inspection.
