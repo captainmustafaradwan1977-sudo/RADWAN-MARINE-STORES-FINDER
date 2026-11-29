@@ -168,3 +168,22 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Catalogue page 412 (printed 35-18) is a conversion table (length, mass, volume, pressure, stress, force), not product entries. Page 413 is the chapter 37 Nautical Equipment divider. Pages 414–415 are chapter 37 code-index pages, not product descriptions; index codes must not be treated as catalogue item rows.
 - This remains text-only triage. No source images were available; no visual verification is claimed. No app catalogue, production CSV, app source, APK, deployment or public product data was changed. No candidate codes were promoted.
 - Next step: continue with catalogue page 416 and chapter 37 product pages using the extracted text, keeping code-index pages separate; seek original PDF 401-450 for image verification before row-level approval.
+
+## Continued text-only review — IMPA Edition 5-401-450 — 2026-11-29
+- Continued after page 415; no earlier pages repeated. Source used: existing Library master extracted text, not original page images. The original PDF 401-450 is still unavailable for visual verification.
+- Catalogue page 416 is an index/reference listing for chapter 37, not a product page; excluded from item extraction.
+- Reviewed product pages 417–430 (printed 37-1 through 37-14):
+  - 37-1: signal bells, air horns, handheld marine VHF/UHF radios, intrinsically safe handheld radios and battery chargers. Visible codes include 370101–370103 (signal bells), 370115/370116 (handheld radio models), 370120/370124/370125 (charger models), and air-horn series around 370185–370197. OCR spacing/continuation is uncertain; no import.
+  - 37-2: GMDSS two-way VHF radiotelephone, chargers and intrinsically safe handheld radios. Extracted references include 370133 and 370135; table contains technical specifications and charger details.
+  - 37-3: radio accessories and MSA L'Com / Osteo headband communication systems; visible product references 370145 and 370146. Ear-muff communication products follow.
+  - 37-4: communication headsets, marine automatic telephones, wall/desk telephone sets, telephone system variants. Some code series 370147–370148 and 372101 onward; suffix mapping is layout-dependent.
+  - 37-5 through 37-8: marine automatic telephones, common-battery direct telephones, 1:1, 1:2, 1:3 and multi-link communication sets, radio-room clocks, marine clocks, quartz chronometers and waterproof microphones. Multiple code series 372105–372175 and 370201/370204/370207.
+  - 37-9: stopwatches (analogue/digital), digital stopwatch printer and paper rolls; astro-navigation calculator. References visible include 370211–370219 and 370227.
+  - 37-10: digital planimeters, automatic chart plotters, clinometers. Visible codes include 370231, 370232, 370236, 370241 and 370242.
+  - 37-11: wet/dry bulb hygrometers, dial thermo-hygrometers, sling psychrometers, hair hygrometers, marine aneroid barometers and azimuth circles. Visible codes include 370251, 370256, 370261, 370266, 370246/370247 and 370321–370323. OCR may have split code columns.
+  - 37-12: hand anemometers, barographs and recording paper, sounding leads, sounding rods, nautical sextants. Visible references include 370271, 370286–370288 and 370301–370310.
+  - 37-13: binoculars, all-weather stand binoculars and internally gyro-stabilized binoculars. Visible families include 370331–370334, 370341–370348 and 370351/370352.
+  - 37-14: navigation lights, beginning of navigation light tables. The visible table starts at code 370421 and includes masthead, side, stern, towing and anchor/not-under-command lights; continue next page for remaining rows and variants.
+- The extracted text has alignment/OCR errors in several multi-column tables, so the code ranges above are navigational review notes only, not validated row-by-row code-description associations. No candidate promoted.
+- No visual verification is claimed; no production catalogue CSV, app source, APK, deployment or public product data was changed.
+- Next sequential page: catalogue page 431 (printed 37-15), continuing navigation-light tables and related navigation equipment.
