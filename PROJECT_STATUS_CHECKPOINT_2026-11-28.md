@@ -431,3 +431,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Pages 65-45 to 65-46 (934-935): engine indicators, peak pressure indicators, planimeters for engine indicator diagrams, indicator paper and cords, crankshaft distortion dial gauges, Sigma meters. Code families 6526xx. Preserve speed, pressure range, diagram/paper type and measurement graduations.
 - OCR hazards: product tables include long composite manufacturer ordering codes and IMPA codes side-by-side; split characters and mounting diagrams can corrupt critical dimensions. No candidates promoted to production.
 - No production CSV, app source, APK, deployment or public product data changed. Next sequential catalogue page is 936 (inspection mirrors/engine inspection tools).
+
+## Continued text-only triage — IMPA Edition 5-901-950 — 2026-11-29 (through catalogue page 950)
+- Original PDF 901-950 was not found in the accessible PDF Library listing. Continued from extracted master text only; no page-image verification is claimed.
+- Page 65-52 (941): sound level meter, model 1051 (code 652901) with 30-130 dB range, A/C/flat weighting and IEC/JIS reference; rest of page is kgf-to-newton conversion table, not product rows.
+- Page 67 divider/index (942): Metal Sheets, Bars, etc. chapter overview and index only.
+- Pages 67-1 to 67-3 (943-945): cold-finished steel rounds, hexagons and squares; hot-rolled rounds, hexagons, half-rounds, squares, flats, I-beams and channels. Code families 6701xx–6705xx. Preserve diameter/across-flats, width/depth/thickness, kg per metre and standard lengths.
+- Pages 67-4 to 67-5 (946-947): hot-rolled equal/unequal angles, hot-rolled steel plates (galvanized/ungalvanized), checker plates and expanded/diamond mesh plates. Code families 6706xx–6708xx. Plate dimensions, thickness, sheet sizes and mesh SW/LW are order-critical.
+- Pages 67-6 to 67-7 (948-949): SK3/SK5 carbon tool-steel rounds, galvanized/ungalvanized iron wire, steel piano wire, hot-rolled stainless steel rounds/hexagons (SUS430/SUS304), stainless steel plates. Code families 6709xx–6716xx. Preserve alloy grade and wire/round dimensions.
+- Page 67-8 (950): copper rounds, copper sheets and copper wire; code families 6718xx and 6719xx. Copper sheet size/thickness and round diameter/length determine ordering.
+- No production CSV, app source, APK, deployment or public product data changed. No candidates promoted. Next sequential catalogue page is 951 (next volume).
