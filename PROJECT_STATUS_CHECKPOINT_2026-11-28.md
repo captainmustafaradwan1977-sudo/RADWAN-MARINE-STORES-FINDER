@@ -197,3 +197,14 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - 37-19 through 37-25: nautical publications and references, including British, American, Japanese, NIMA, ITU and IMO publications; sailing directions, tide tables, lists of lights, radio signal publications and chart/navigation reference books. Many entries carry IMPA publication ordering references (e.g. 370601 onward, 371601 onward), but these are publications, not physical marine stores. They should be kept in a distinct publication category and not confused with equipment codes.
 - Important caution: extracted text has OCR split digits, e.g. spaces in codes such as 3717 43; do not normalize or repair these without source-image confirmation.
 - No production CSV, app source, APK, deployment or public product data changed. No candidates were merged. Next sequential page is catalogue page 442 (printed 37-26).
+
+## Completed text-only triage — IMPA Edition 5-401-450 — 2026-11-29
+- Continued sequentially from catalogue page 442 (printed 37-26) through page 450 (printed 37-34); no repetition of earlier pages.
+- Pages 37-26 to 37-27: US publications and regulatory references, Marine Stores Guide, chart catalogues/charts, marine forms and logbooks. Publication/form references are catalogue entries, not equipment components.
+- Pages 37-28 to 37-29: chartwork tools (parallel rules, nautical triangles, chart dividers, chart-room compasses, chart weights), magnifying glasses/illuminated magnifiers and chart brushes; flag listings begin.
+- Pages 37-29 to 37-31: merchant flags by nationality and size. OCR shows numerous codes in 3712xx/3713xx/3714xx families; split digits and column alignment make individual flag-to-code mappings unsafe without original page images.
+- Pages 37-31 to 37-33: international signal flags, pennants, substitutes, table flags/stands, repairing bunting, flag hooks and brass flag blocks; marine electric window wipers and clear-view windshield screens. Visible reference families include 371501–371558, 371565–371588 and 372011–372020; do not promote OCR-derived associations without visual verification.
+- Page 37-34 begins GMDSS/Inmarsat background information and is explanatory reference material, not a product table. Its text continues into the next 451-500 volume.
+- Volume 401-450 sequential text review is now complete through catalogue page 450. Source PDF 401-450 was not available for page-image inspection; this entire final volume review is text-only triage, not visual verification or full row-by-row transcription.
+- OCR hazards include split digits, merged columns, malformed country names and ambiguous code suffixes. No candidate code-description mapping from this text-only pass is production-approved.
+- No production CSV, app source, APK, deployment or public product data changed. No candidates merged. Next sequential source is IMPA Edition 5-451-500, beginning at catalogue page 451 (printed 37-35).
