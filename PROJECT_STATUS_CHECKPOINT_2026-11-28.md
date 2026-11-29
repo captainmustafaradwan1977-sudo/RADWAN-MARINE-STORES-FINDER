@@ -466,3 +466,10 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Key safety/selection fields seen in original pages include fitting material, thread standard, pressure class/rating, tube OD, nominal size, flange standard, PN/Class, bolt circle/hole count, gasket material, temperature range and coupling deflection/expansion.
 - This supersedes the earlier note that 701-750 PDF was unavailable: the original 50-page PDF has now been retrieved from the Library and inspected. No production CSV, app source, APK, deployment or public product data changed. No candidates promoted.
 - Next source volume after 701-750 is 751-800; the master extracted text review for that volume is already complete through catalogue page 800, but original PDF image review remains outstanding.
+
+## Source-volume identification correction — 2026-11-29
+- The 50-page PDF inspected in the immediately preceding image-review pass is definitively named **IMPA Edition 5-1001-1050.pdf** (Library file id file_00000000c2e481f495f139ba1077db18), not 701-750. Its printed pages run 73-1 to 73-40, which corresponds to catalogue pages 1001-1050. All 50 pages of that 1001-1050 PDF were visually inspected.
+- Correct the preceding heading "Visual source verification — IMPA Edition 5-701-750 PDF": it was mislabeled. The page-image review belongs to **1001-1050**. Do not treat it as visual verification of 701-750.
+- The 701-750 volume remains text-only review from the extracted master text; its original PDF has not yet been located in the accessible Library.
+- Visual subject coverage of the actual 1001-1050 volume: malleable cast-iron fittings; steel butt-weld and threaded high-pressure fittings; brass threaded/flared/flareless tube fittings; stainless-steel flareless fittings/accessories; Ermeto high-pressure couplings; cast-iron/carbon-steel/stainless-steel flanges (DIN/JIS/ANSI); hydraulic square flanges; flexible pipe couplings.
+- No production CSV, app source, APK, deployment or public product data changed. This correction supersedes the mislabeled 701-750 visual-review entry.
