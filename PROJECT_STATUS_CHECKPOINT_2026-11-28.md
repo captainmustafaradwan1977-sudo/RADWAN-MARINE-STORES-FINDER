@@ -49,7 +49,7 @@ Date: 2026-11-28
 ## User interaction
 User is Arabic-speaking and uses Android. User explicitly asked to preserve progress across session expiry. Do not promise background work; perform work during active turns. Clearly distinguish verified, pending and blocked items. Never claim complete or reuse old APK/QR as final.
 
-
+ 
 ## Follow-up verification (2026-11-28 07:46Z)
 - Latest Android workflow run 46122365329 completed successfully; commit fdb9cde0f506ae2726fb1e3aeb563fafda069515.
 - Artifact ID 15253929616, archive size 3,767,295 bytes; downloaded and extracted successfully.
@@ -63,37 +63,33 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Latest artifact ZIP: /mnt/data/RADWAN-Android-latest-build.zip
 - Do not call this the final complete catalogue app: IMPA database is still absent; iPhone is PWA only, no IPA.
 
-
 ## Data-quality investigation (continued 2026-11-28)
 - Inspected SQLite directly: pages table has 1,476 rows; code_hits has 31,963 rows and 25,197 distinct six-digit tokens. This includes category index pages and OCR noise; not an item catalogue.
 - Inspected RADWAN_IMPA_PRIVATE_CATALOGUE_IMPORT.csv: 24,312 distinct candidates, 107 source-file labels, estimated catalogue pages 3–1471. Most candidates have contextual text but some are clearly weak/noisy (24 contexts under 15 chars, and some context consists only of code + dimensions/measurements). This is still a candidate extraction, not fully validated.
 - Confirmed some item pages contain usable code/description records (e.g. category 17 item pages); however the code index pages themselves should not be treated as item descriptions.
 - Next data-processing improvement: map each candidate code to item-page occurrence(s), prioritize direct item-page context, exclude index-only occurrences and retain catalogue page references; flag ambiguous/weak matches for manual review. Do not label result "complete/verified" until tested against source page images/text.
 
-
 ## Recovery audit and continuation — 2026-11-29 01:39 local
-- Rechecked the public repository through GitHub: current `main` is commit `e7ff81ed3c38983fe235cff58b7e71d28619d2fa`, parent `4e7ee6a9d19af2edeebdd5a23ba36fa711450345`. Latest commit message: "Support visually verified IMPA catalogue CSV schema"; it changes only `index.html` (1 insertion, 1 deletion). This supersedes the older commit recorded above.
-- Earlier recovery record identifies successful Android workflow run `46141128174` and Pages deployment run `46141128178` for commit `4e7ee6a...`. These are CI/deployment results only; they do not prove physical-device runtime or a complete bundled catalogue.
-- Latest recorded APK: debug APK, 4,128,566 bytes, SHA-256 `c893f4439bb94934e2163521e312005dc8b843690c27a8d80355383295ab6d78`. It was inspected previously and does not contain the IMPA CSV/SQLite catalogue. No physical Android/iPhone runtime test is confirmed.
+- Rechecked the public repository through GitHub: current main is commit e7ff81ed3c38983fe235cff58b7e71d28619d2fa, parent 4e7ee6a9d19af2edeebdd5a23ba36fa711450345. Latest commit message: "Support visually verified IMPA catalogue CSV schema"; it changes only index.html (1 insertion, 1 deletion). This supersedes the older commit recorded above.
+- Earlier recovery record identifies successful Android workflow run 46141128174 and Pages deployment run 46141128178 for commit 4e7ee6a.... These are CI/deployment results only; they do not prove physical-device runtime or a complete bundled catalogue.
+- Latest recorded APK: debug APK, 4,128,566 bytes, SHA-256 c893f4439bb94934e2163521e312005dc8b843690c27a8d80355383295ab6d78. It was inspected previously and does not contain the IMPA CSV/SQLite catalogue. No physical Android/iPhone runtime test is confirmed.
 - PWA remains at https://captainmustafaradwan1977-sudo.github.io/RADWAN-MARINE-STORES-FINDER/ . Android APK and iPhone PWA remain separate delivery paths; no native iOS IPA.
 - Latest catalogue review state from the prior working session: pages 1439–1455 produced 895 text-derived code candidates; 862 were absent from the older app-import CSV (683 HIGH_TEXT_MATCH, 163 MEDIUM_TEXT_MATCH, 16 LOW_TEXT_MATCH). There are 161 OCR anomaly records. All remain text/OCR candidates, not visually verified; none were merged into the production catalogue.
 - Pages 1456–1458 yielded 130 product-like text rows; all 130 codes already existed in the older app-import CSV, so there were zero new codes. Pages 1459–1476 are classified as tables/reference matter, not ordinary product catalogue pages.
 - A page-level visual review plan was created for the 17 pages 1439–1455. It is a work-order only, not a verification result. Priority batch contains 14 pages; second batch 2 pages; third batch 1 page.
-- Current Library audit found the master extracted text file and the full page inventory CSV, but the original late-volume PDFs `IMPA Edition 5-1401-1450.pdf` and `IMPA Edition 5-1451-1476.pdf` are NOT currently present among the accessible Library PDFs. The current conversation has no uploaded files. Therefore the next visual check of pages 1439–1455 is blocked until those exact source PDFs are accessible. Do not mark any of these candidates visually verified based on extracted text alone.
-- The previous reply mentioned `RADWAN_IMPA_1439_1455_VISUAL_VERIFICATION_WORKSHEET.csv` and related report/QA files in `/mnt/data/radwan_resume/`. Audit of the active runtime found that directory and those exact files are not present in this session. Treat those paths as unverified, do not provide download links, and do not claim the worksheet is available. The durable page-level review plan and its filenames/hashes remain recorded in the prior session summary.
-- Active runtime `/mnt/data` is empty in this session; no local project working tree is mounted. The GitHub checkpoint and Library files are the recovery sources. No app source, catalogue, APK or deployment was modified in this audit.
+- Current Library audit found the master extracted text file and the full page inventory CSV, but the original late-volume PDFs IMPA Edition 5-1401-1450.pdf and IMPA Edition 5-1451-1476.pdf are NOT currently present among the accessible Library PDFs. The current conversation has no uploaded files. Therefore the next visual check of pages 1439–1455 is blocked until those exact source PDFs are accessible. Do not mark any of these candidates visually verified based on extracted text alone.
+- The previous reply mentioned RADWAN_IMPA_1439_1455_VISUAL_VERIFICATION_WORKSHEET.csv and related report/QA files in /mnt/data/radwan_resume/. Audit of the active runtime found that directory and those exact files are not present in this session. Treat those paths as unverified, do not provide download links, and do not claim the worksheet is available. The durable page-level review plan and its filenames/hashes remain recorded in the prior session summary.
+- Active runtime /mnt/data is empty in this session; no local project working tree is mounted. The GitHub checkpoint and Library files are the recovery sources. No app source, catalogue, APK or deployment was modified in this audit.
 - Safe next step: continue only with work supported by the Library text/inventory, or resume visual verification when the two original PDFs are accessible. Keep all unverified candidates separate from the app's production CSV. Do not repeat completed extraction or SQLite integrity checks.
 
-
-## New source-page visual verification batch — 2026-11-29
-- Source PDF recovered from Library: `IMPA Edition 5-301-350.pdf` (50 pages; Library file id `file_00000000842c8207bd3a30e813625560`).
+## New source-page visual verification batch — IMPA Edition 5-301-350 — 2026-11-29
+- Source PDF recovered from Library: IMPA Edition 5-301-350.pdf (50 pages; Library file id file_00000000842c8207bd3a30e813625560).
 - Visually inspected original PDF pages 2–5, printed catalogue pages 31-1 through 31-4.
 - Verified legible product-table code/description entries across these four pages, approximately 66 code variants. This batch includes safety helmets and helmet accessories, face-shield frames/visors, fire-fighter helmets, protective eyewear/goggles, and harness variants.
 - Page mapping confirmed directly from rendered PDF page images: PDF p2=31-1, p3=31-2, p4=31-3, p5=31-4.
 - This is a separate verified page batch; it does not resolve the inaccessible late-volume PDFs for pages 1439–1455. It does not imply the remaining pages in 301–350 were reviewed.
 - No catalogue CSV or app production data was changed. No IMPA product descriptions/codes were added to the public repository because the catalogue data is licensed.
 - Next page to review in this source PDF is PDF page 6 (printed catalogue page 31-5), continuing sequentially without revisiting pages 2–5.
-
 
 ## Continued visual source review — IMPA Edition 5-301-350 — 2026-11-29
 - Continued from the previously recorded PDF p2–p5; did not repeat those pages.
@@ -104,7 +100,6 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidates were promoted.
 - Next sequential source page: PDF p26 (printed catalogue page 33-16).
 
-
 ## Visual review continuation — IMPA Edition 5-301-350 — 2026-11-29
 - Inspected PDF pages 26–33 (printed catalogue pages 33-16 through 33-23) as original page images, continuing sequentially after PDF p25.
 - Reviewed fire-control ISO 17631 symbols and fire-plan pictograms; additional LSA signs; fire signs; mandatory signs; hazard and prohibition signs; combination/space-identification signs; and ISPS/security signs.
@@ -112,38 +107,42 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - No production CSV, app source, APK, or public catalogue data was changed. No OCR candidate was promoted.
 - Next sequential page: PDF p34 (printed catalogue page 33-24).
 
-
 ## Visual review continuation — IMPA Edition 5-301-350 — 2026-11-29
 - Inspected PDF pages 34–41 (printed catalogue pages 33-24 through 33-31) as source page images.
 - Reviewed galley and accommodation signs, miscellaneous signs, temporary tie tags, passenger-vessel/terminal signs, hazard diamonds, training/safety/environmental posters, pipe identification tapes under ISO 14726 and BS 1710, and poster/mandatory placards.
 - Page 33-28 includes a reference/title listing for poster products; page 33-31 shows selected placard examples. Codes and visual categories were recorded as page-level review, not bulk-transcribed into the app.
 - These symbol/tape tables have compact labels and cross-reference sequences; exact product row transcription remains a separate quality-control task before catalogue import.
 - No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
-- Next sequential source page: PDF p42 (printed catalogue page 33-32).
+- Next sequential page: PDF p42 (printed catalogue page 33-32).
 
-
-## Completion of source PDF 301–350 — visual review status — 2026-11-29
+## Completion of source PDF 301-350 — visual review status — 2026-11-29
 - Inspected PDF p42 (printed catalogue page 33-32): Training Manuals and Log Books. This is a product page with visible reference numbers and descriptions.
 - Inspected PDF p43–p50 (printed pages 33-33 through 33-40): these are Safety Signs / Maritime Progress / JALITE cross-reference index pages and related index/reference material, not new product catalogue tables. They were classified as index/reference pages and not treated as new product rows.
 - This completes the sequential page-image pass of the 50-page source file IMPA Edition 5-301-350.pdf. Previously inspected PDF p2–p5, p6–p25, p26–p33, and p34–p41; PDF p1 is the volume opening/cover and not a product table.
 - No catalogue CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
 - Next step: select the next available IMPA source volume not yet reviewed, or perform a dedicated row-by-row transcription/QA pass on the visually reviewed product pages before any private catalogue import.
 
-
 ## New source volume started — IMPA Edition 5-351-400 — 2026-11-29
-- Found the next sequential source PDF in the user's Library: `IMPA Edition 5-351-400.pdf` (50 pages; Library file id `file_0000000042248207979395f3f160639d`). This follows the completed 301–350 volume.
+- Found the next sequential source PDF in the user's Library: IMPA Edition 5-351-400.pdf (50 pages; Library file id file_0000000042248207979395f3f160639d). This follows the completed 301-350 volume.
 - Visually inspected PDF pages 2–17, printed catalogue pages 33-42 through 33-57, in sequential batches. The cover/opening page was not treated as a product page.
 - Product topics reviewed: line-throwing apparatus and spare kits; rocket parachute flares, hand flares, rocket signals and smoke signals; lifebuoy lights and distress kits; pneumatic line thrower; self-contained breathing apparatus, spare cylinders and emergency escape breathing devices; SCBA communications; breathing-air compressors; universal airline systems; oxygen/gas detectors and monitors (single, combination, multi-gas, tube type and sampling systems).
 - Important cross-reference for ship procurement: printed page 33-47 shows breathing-air compressor models and their charging rates/working pressures; product codes visible in the table include 33 04 67, 33 04 68 and 33 04 69. This is a visual reference only; no recommendation or catalogue import has been made from it.
 - Pages reviewed contain detailed specification tables. Small table entries must be transcribed and independently checked before import; this page-image pass is not a row-by-row validated dataset.
-- No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
+- No production CSV, app source, catalogue, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
 - Next sequential page: PDF p18 (printed catalogue page 33-58).
-
 
 ## Continued visual review — IMPA Edition 5-351-400 — 2026-11-29
 - Continued sequentially from PDF p18 (printed 33-58); visually inspected PDF p18–p29, printed pages 33-58 through 33-69. No previously reviewed page was repeated.
 - Product groups reviewed: combustible-gas detectors; calibration/test gases, span-gas mixtures, regulators, sample bags and accessories; personal gas monitors and sampling systems; Cyalume lights, safety handlamps, rechargeable and intrinsically safe head torches, chargers; compressed-air/electric safety lights; daylight signalling lamps; fire hoses, hose boxes, hydrant spanners, hydrant couplings, fire-hose nozzles, international shore connections, hose couplings, rubber packings and reducing couplings.
 - Printed page 33-65 specifically shows compressed air/electric safety lights intended for tank-cleaning operations; visible IMPA references include 33 06 21 and 33 06 23 for the pictured models, with a separate accessories/model table. This is recorded as a visual page reference only, not an approved purchasing specification.
 - Printed pages 33-66–33-69 contain fire hose tables with nominal sizes, lengths, working pressures and coupling variants. These specifications must be transcribed carefully before catalogue import.
-- No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
+- No production CSV, app source, catalogue, APK, or public catalogue data was changed. No unverified OCR candidate was promoted.
 - Next sequential page: PDF p30 (printed catalogue page 33-70).
+
+## Completion of source PDF 351-400 — visual review status — 2026-11-29
+- Continued from the previously recorded PDF p18–p29; no earlier pages were repeated. Inspected original PDF page images p30–p50 in sequential batches, completing the 50-page source file. PDF p1 is the cover/opening; PDF p44 is the chapter 35 "Hose & Couplings" divider.
+- Product pages 33-70 through 33-83 were visually reviewed (PDF p30–p43): fireman's outfits, fire blankets, sterile burn dressings, fire axes and lifelines; chemical/gas protection suits; fire extinguishers, refills, CO2 cartridges, maintenance equipment, foam applicators and foam concentrates; heat/smoke detector testers; safety harnesses, self-locking lifelines, dust masks, respirators and cartridges; safety helmets, ear protection, faceshields, goggles, work vests, life jackets, whistles, anti-slip and photoluminescent/reflective/barrier tapes; breath alcohol and drug test instruments. Note: the breath/drug testing devices are catalogued items, not recommended here for procurement.
+- PDF p44 is a section divider for chapter 35. Product pages 35-1 through 35-6 (PDF p45–p50) were visually reviewed: rubber air/oxygen/acetylene and welding hoses; corrugated and water hoses; PVC suction/delivery, water discharge and domestic hoses; chemical transfer, air duct, steam and Tetoron-reinforced hoses; PVC steel-coil reinforced and hydraulic hoses; rubber oil delivery/suction hoses; petroleum and hazardous-chemical cargo hoses; large-bore composite hoses; suction/discharge hoses with built-in fittings; application/size tables and Class 150 flange specifications.
+- This records a page-image review and classification only. It is not a full row-by-row transcription or independent code-to-description QA for every compact table. Exact small-font hose codes/specifications must be transcribed and cross-checked before adding to the private production catalogue.
+- No production CSV, app source, APK, deployment, or public catalogue data was changed. No unverified OCR candidates were promoted.
+- Next step: locate the next sequential IMPA Edition 5 volume after 351–400 in the user's Library and continue from its first unreviewed product page. Preserve all prior checkpoints; do not re-review the completed 301–350 or 351–400 source PDFs.
