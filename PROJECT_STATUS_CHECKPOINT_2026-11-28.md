@@ -103,3 +103,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Pages 33-9–33-15 contain extensive symbol/graphic product tables. The codes are visually legible at page level; individual small labels should be transcribed only with a careful table-level pass, not inferred from index pages.
 - No production CSV, app source, APK, or public catalogue data was changed. No unverified OCR candidates were promoted.
 - Next sequential source page: PDF p26 (printed catalogue page 33-16).
+
+
+## Visual review continuation — IMPA Edition 5-301-350 — 2026-11-29
+- Inspected PDF pages 26–33 (printed catalogue pages 33-16 through 33-23) as original page images, continuing sequentially after PDF p25.
+- Reviewed fire-control ISO 17631 symbols and fire-plan pictograms; additional LSA signs; fire signs; mandatory signs; hazard and prohibition signs; combination/space-identification signs; and ISPS/security signs.
+- These pages contain dense pictogram/code grids. Visual inspection confirms page-level code-label layout and categories; exact row-level transcriptions from small labels still require a dedicated legibility/transcription pass before any app catalogue import.
+- No production CSV, app source, APK, or public catalogue data was changed. No OCR candidate was promoted.
+- Next sequential page: PDF p34 (printed catalogue page 33-24).
