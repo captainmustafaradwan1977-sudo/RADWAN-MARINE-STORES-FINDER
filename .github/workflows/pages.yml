@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'tests/**'
+      - 'package.json'
       - 'manifest.webmanifest'
       - 'sw.js'
       - '.github/workflows/pages.yml'
