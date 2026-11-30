@@ -1270,3 +1270,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - After verifying the previous APK was built from app commit c89fd58... and still embedded cache v19 while the deployed PWA had v20, the service-worker cache was intentionally advanced to v21 in commit 0fd25f5de6d172ebd68cf790f756ea1bdc40e891. This triggers the repository's push-based Android and Pages workflows from the same source tip, avoiding delivery of an APK with stale v19 cache assets.
 - The v21 build/deployment must be checked by exact commit/run/artifact before claiming completion. The previously downloaded APK is verified as a debug build only and is not being presented as the refreshed release.
 - Checkpoint-only commit 892b868b78e0e405c88bdc0b2ea98b4148e09869 records the prior verification; application cache bump follows it. Catalogue remains absent from the APK and is not to be described as bundled.
+
+
+## v21 Android build and PWA verification — 2026-11-30 15:42Z
+- GitHub Actions Android run 46452738307 succeeded for source commit 0fd25f5de6d172ebd68cf790f756ea1bdc40e891. Artifact ID 15395860022, artifact ZIP size 3,772,448 bytes; GitHub artifact digest sha256:a0a88c91837c695207455436224090b8a0d3887708482fbfd307d39553ae6dbc.
+- Downloaded artifact ZIP and extracted exact app-debug.apk (4,133,814 bytes). APK SHA-256: f5743b92086f831cca9006fcdf9b9b5cf9215ac15a1ff19845fab437af756e7e. Active runtime paths: /mnt/data/RADWAN-v21-Android-APK.zip and /mnt/data/radwan_v21_check/app-debug.apk.
+- Inspected APK ZIP: assets/public/index.html (34,255 bytes), assets/public/manifest.webmanifest (364 bytes), assets/public/sw.js (1,227 bytes), AndroidManifest.xml present. Embedded sw.js cache marker is radwan-marine-v21. Extracted inline JavaScript (25,575 chars) passed node --check.
+- Feature presence checked in exact app source and APK: archive search; export/import all archive; independent requisition collection and active ID storage; restore; CSV; Arabic/language controls. This is source/embedded-asset inspection, not browser-level interaction testing.
+- APK inspection found no IMPA CSV, JSON, SQLite or database catalogue asset. Keep catalogue as private/local import; do not claim bundled catalogue. APK remains Gradle debug build, not production-signed; physical Android/iPhone and browser IndexedDB end-to-end tests remain outstanding.
+- GitHub Pages run 46452738255 succeeded for the same source commit 0fd25f5...; all deploy steps including Deploy to GitHub Pages succeeded. Published PWA should now serve v21 app shell/cache. No separate native iOS IPA exists; iPhone path remains PWA.
+- This confirms the v21 cache mismatch is resolved between Android APK and deployed PWA. No catalogue rows were changed.
