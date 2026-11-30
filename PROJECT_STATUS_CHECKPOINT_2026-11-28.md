@@ -926,3 +926,15 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Pages 1439-1450 are already covered by the earlier 1439-1455 text-row review (895 normalized candidates, 862 missing from the older app-import CSV, 683 high/163 medium/16 low text matches; OCR anomalies kept separate). No repeated extraction or new promotion was performed in this pass.
 - The next pages 1451-1458 were previously reviewed as a separate text batch: 130 product-like rows, all codes already present in the older app-import CSV, zero new candidates. Pages 1459-1476 are tables/reference matter, not ordinary product catalogue pages.
 - No production CSV, app source, APK, deployment or public catalogue data changed. No OCR candidates promoted. No new visual verification performed. The master text's remaining late pages are already classified in the prior review records; do not repeat them.
+
+
+## Android build 19 verification and source parity audit — 2026-11-30
+- Rechecked GitHub Actions. Latest Android build run at audit time: run 46261706021 (Build Android APK #19), conclusion SUCCESS, head commit a05522e24195c7abd534d9c350c7e17474472dee. Latest Pages deploy run: 46261705980 (#26), conclusion SUCCESS, same app-source commit.
+- Android artifact: ID 15310142153, name RADWAN-MARINE-STORES-FINDER-Android-APK, archive size 3,767,704 bytes, not expired (GitHub expiry 2027-02-27). Downloaded and verified archive SHA-256: 9fb709fe9d1b677452a68768394746864895f084b0d322dee38f74f3d3732f07.
+- Extracted APK: app-debug.apk, size 4,128,646 bytes, SHA-256 a0f1f4676c25194bd77194f6e0a7d9918f7b1818f61ae0a3cc6aa589d1878df3.
+- APK archive inspection confirms assets/public/index.html (17,408 bytes), manifest.webmanifest and sw.js are present. No IMPA CSV, JSON or SQLite catalogue is embedded; catalogue import is still a manual, per-device operation.
+- Verified the Android build workflow explicitly runs ./gradlew assembleDebug; this is a DEBUG APK, not a production/release-signed APK. No physical Android installation/runtime test has been performed.
+- Compared the build commit a05522e with current main commit 4e91f0e: index.html, sw.js, manifest.webmanifest, icon.svg, package.json and capacitor.config.json have identical Git blob SHAs. Therefore current main's app source is byte-identical to the source used for build 19; later commits only append project checkpoint notes.
+- Extracted the APK's embedded inline JavaScript and node --check passed. Confirmed the embedded UI contains Arabic/English labels, requisition header persistence, IndexedDB catalogue storage, CSV import/export, print-to-PDF flow, candidate/visually-checked status labels and explicit confirmation before adding an unverified candidate.
+- Embedded service worker cache is radwan-marine-v7.
+- This audit verifies the CI artifact and source parity only. It does not certify catalogue completeness, device behavior, production signing or offline behavior on a physical device. No app source, catalogue CSV, APK workflow or deployment was changed in this audit.
