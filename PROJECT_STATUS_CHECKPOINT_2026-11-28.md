@@ -1369,3 +1369,15 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - First corrected CI harness attempt still failed because the test extraction boundary searched for an escaped newline literal; corrected by locating the stable `let requisitions=` source marker directly.
 - Final test-harness correction commit: `6a6f432d9dd3b71d3f7e5860cb6e69a0c542595b`. Latest Android run 46473106562 is in progress; Pages run 46473106733 is queued. Earlier run 46472993782 failed in the regression-test step and is superseded; do not claim new feature validation until latest runs finish.
 - Application behavior is implemented in index.html commit `c7ddf0976ba64a435da781d91c57746217df59fa`; offline cache is v22 in commit `548af1b235f06e5e6e6535da4425efa8ea82ad95`.
+
+ 
+## Requisition history and versioned archive — 2026-11-30 17:34Z
+- Added a per-requisition **Change history / سجل التعديلات** panel showing the latest 30 events with timestamp, summary, and source requisition where relevant.
+- Added event snapshots containing the requisition header and normalized item lines. Events are recorded for initial history migration, newly created requisitions, copied requisitions, and actual header/item changes; repeated saves without content changes do not create another update event.
+- Existing local requisitions are migrated without discarding their contents. For pre-feature records with no event history, the app adds a clearly labelled “History tracking started (earlier changes are unavailable)” event; it does not invent earlier history.
+- CSV archive schema now includes a 13th `Event JSON` column and `HISTORY` rows. Import validates and restores history snapshots while remaining compatible with older 12-column archives. Older imported archives without history get an “history unavailable in source archive” event.
+- Offline cache bumped to `radwan-marine-v23`.
+- Regression tests added for immutable-in-memory snapshots across successive changes and history serialization in archive export; empty archive header test updated for 13 columns.
+- App implementation commit: `952ff6fd09601906f8fb1b6b8e339030452a3d68`; test updates: `a002a55fddcfe9468133bf56bb67a5521d9e3cea`, `77e02ca07656e8f1329b17942de01a24bc516654`, `f4bb93eabd1fbe81db9930f1416f6445fceec81d`, `c53e9cff67e791851937063f5ce4b426a364cbba`, `12d0eeef21c1e2885ea0b356ca528e8d5ab104e0`; cache commit: `1f456eb85f7f250a24dd19766d4acb3e86bf5c37`.
+- CI for final test commit `12d0eeef21c1e2885ea0b356ca528e8d5ab104e0`: core regression tests passed on Android run `46476407448`; Android packaging and Pages deployment were still running at checkpoint time. Earlier failed runs were caused by intermediate test harness assertion formatting and were superseded by this passing test run.
+- Important limitation: history is device-local in browser storage, included in CSV backup/export, and is not tamper-proof or a centralized server audit log. Users should export archives for backup. No IMPA/ISSA catalogue records changed; IMPA Edition 5 only, ISSA excluded.
