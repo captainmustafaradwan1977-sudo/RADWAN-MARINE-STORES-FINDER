@@ -1133,3 +1133,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Current main branch HEAD is `14048d6ef92603379e244f86b6d5ab020720cbce`; later commit `14048d6ef92603379e244f86b6d5ab020720cbce` updates only this checkpoint file after the successful app build/deployment. No app source changes occurred after the tested source commit.
 - Download artifact remains available in GitHub Actions until `2027-02-28T10:15:03Z`; run page: `https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/46398212594`.
 - Local inspection copy: `/mnt/data/radwan_run27/app-debug.apk` (4,127,806 bytes; SHA-256 above). This path is only available in the active working session and is not a permanent public download URL.
+
+
+## Implemented local CSV import flow and full-catalogue regression — 2026-11-30
+- Inspection of the actual APK27 web bundle and GitHub `index.html` showed that the Import Catalogue file input existed but no `change` handler connected it to CSV parsing/storage; the displayed import workflow therefore could not load a selected file. The Clear data control also had no handler.
+- Implemented a real local import handler: reads the selected CSV with the existing quoted-field parser; validates required `impa_code` and `context`/ `item_name` columns; accepts only six-digit codes; groups duplicate codes; prioritizes explicit `VISUALLY_CHECKED_AGAINST_SOURCE_PAGE` and `VISUALLY_VERIFIED` flags; maps descriptions, source, page and unit; saves the resulting catalogue to IndexedDB under `impa-candidates`; restores it through the existing startup path; reports import counts/errors. Added a confirmation-protected Clear data handler.
+- Tested the implemented parser and grouping logic against the complete private enriched CSV using Node.js: 24,534 input rows; 24,474 unique six-digit codes; 222 visually verified; 24,252 unverified; 0 invalid rows. Leading-zero code `010010` remains a six-character string and is retained as visually verified. Unverified candidate `010228` remains represented as an unverified candidate.
+- Updated service-worker cache to `radwan-marine-v12` to refresh the app shell.
+- Commits: import handler `43444738e4e8bc5849c9183d0065d4cfb30baa41`; service worker cache `38e0632499088e153b6d3f46756cf64444523749`.
+- Regression test validates the parser/data transformation against the real CSV in Node.js. It is not yet a browser IndexedDB/UI interaction test. The existing APK27 and previous Pages deployment predate this import handler; a new Android build and Pages deployment must run and pass before distributing this updated functionality.
+- Private CSV remains local/private and was not committed to GitHub. No candidate data was promoted or changed in the source catalogue.
