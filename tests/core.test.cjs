@@ -100,7 +100,11 @@ function loadStorageHelpers(initial = {}, failWrites = false) {
 }
 
 test('copying a requisition creates an independent record and clears its requisition number', () => {
-  const helper = loadFunction('makeRequisitionCopy', '\\nlet requisitions=');
+  const start = html.indexOf('function makeRequisitionCopy(');
+  const end = html.indexOf('\\nlet requisitions=', start);
+  const sandbox = { normalizeBasket, makeRequisition: (id,title,header,items) => ({ id, title, header: { ...header }, items: normalizeBasket(items) }) };
+  vm.runInNewContext(html.slice(start, end) + '\\nglobalThis.copyHelper = makeRequisitionCopy;', sandbox);
+  const helper = sandbox.copyHelper;
   const source = { id: 'original', title: 'Port call', header: { vessel: 'MV Test', port: 'Sohar', dept: 'Deck', reqno: 'REQ-42' }, items: [{ code: '001234', name: 'Valve', qty: 3, unit: 'PCS' }] };
   const copy = helper(source, 'copy-1');
   assert.equal(copy.id, 'copy-1');
