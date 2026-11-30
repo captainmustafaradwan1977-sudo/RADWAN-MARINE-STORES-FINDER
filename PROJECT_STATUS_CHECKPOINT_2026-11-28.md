@@ -1320,3 +1320,9 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - GitHub Actions triggered for this exact commit: Android run 46464903633 and Pages run 46464903655. Both were queued at checkpoint time; do not claim they passed until completed and their test steps are checked.
 - Library audit confirms no `IMPA Edition 5-401-450.pdf` is currently present. Existing available IMPA PDFs run through 351-400 and then jump to 1001-1050; the next sequential file is still required from user/library before continuing review. No source/catalogue data was invented or promoted.
 - Next actions: verify both workflows and the 11-test suite; then extend browser-level tests for actual DOM, localStorage persistence and archive import/export round-trip. Continue catalogue review at 401-450 when that source PDF becomes available.
+
+
+## Follow-up correction to storage test harness — 2026-11-30 16:43Z
+- The first 11-test CI attempt (runs 46464903633 Android / 46464903655 Pages) failed only in the new requisition normalization test because the isolated VM helper did not include `normalizeBasket`; the other 10 tests passed. The application code was not implicated.
+- The harness was corrected to include `normalizeBasket` in the same VM context and to use the proper newline boundary. Latest correction commit: `664dc2407aa6e5228719390c9a87fc901e3366d5`.
+- New verification runs 46465085002 (Pages) and 46465084976 (Android) were queued for commit `664dc240...`; verify their completion and all 11 test results before claiming green.
