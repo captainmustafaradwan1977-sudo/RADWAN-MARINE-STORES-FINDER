@@ -1399,3 +1399,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Android build for the app-change commit `a6cfc461a76cce0eee19f6900c090898af35ca41` is still running: `46483258638`.
 - Latest Android run after the migration regression assertion, commit `c6e19eb7184cfb9fbdfc4fffe49ad540c6083309`, has passed the core regression-test step and is still building: `46483320371`. Matching Pages run `46483320417` is waiting in the Actions queue.
 - Previous fully green Android APK `15405322113` was inspected and contains the history UI/snapshot/archive code, but predates the final startup-migration persistence hardening; do not distribute it as the latest build.
+
+
+## Archive import/export round-trip hardening — 2026-11-30 18:35Z
+- Extracted the requisition archive import-row parser into `parseRequisitionArchiveRows(rows)` so it can be regression-tested independently; browser file-change handler now delegates validated rows to this function.
+- Added tests for CSV export -> CSV parse -> archive import round-trip, preservation of requisition metadata/item IMPA code/history event snapshots, fresh imported requisition ID, and rejection of invalid IMPA item codes/orphan history records.
+- Initial test execution exposed two issues in the test harness (newline escaping) and then an over-escaped six-digit IMPA regex in the extracted parser. Both were corrected; the current Android workflow run `46485247484` on commit `b91196c471f6ae9279eb449176b8fc842e802304` has passed the core regression-test step. Android APK packaging is still running; Pages deployment for the same commit is queued.
+- App parser fix commit: `c835d36c3c315994d31f5823b46bc006125b73f6`. Offline cache bump commit: `b91196c471f6ae9279eb449176b8fc842e802304` (`radwan-marine-v24`).
+- A prior intermediate run `46485103129` failed because the regression test caught the parser regex defect; it is superseded by the corrected code and the passing test step on `46485247484`.
+- Current APK artifact inspected from the preceding successful build: `15407724516`, package `app-debug.apk` (4,127,518 bytes); ZIP integrity passed, Android manifest and six DEX files present, bundled web asset includes history UI and event/archive fields. SHA-256 `268cbf587ea6895b27710fcac40123043269482f8ec45a666fe62e016080d6a1`. This artifact predates the extracted parser fix; await the current build for a package containing the corrected parser.
+- IMPA Edition 5 source PDF `IMPA Edition 5-401-450.pdf` is not present in the Library PDF listing. The latest available source in that series remains `IMPA Edition 5-351-400.pdf`; do not repeat it or infer the missing pages.
