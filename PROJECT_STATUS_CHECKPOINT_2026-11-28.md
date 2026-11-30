@@ -1363,3 +1363,9 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Initial CI attempts failed in the newly added test harness because the isolated VM lacked the `makeRequisition` / `normalizeBasket` dependencies; this was a test-harness issue, not a confirmed app runtime failure. The harness has been corrected in commit `8a8a492215a8d2e43f2ef1c35b7cc05203751e24` and reruns 46472993782 (Android) and 46472993796 (Pages) are queued. Do not mark the feature build-verified until these finish green.
 - Source changes: app commit `c7ddf0976ba64a435da781d91c57746217df59fa`; test harness correction `8a8a492215a8d2e43f2ef1c35b7cc05203751e24`; cache bump `548af1b235f06e5e6e6535da4425efa8ea82ad95`.
 - Pending: immutable change history/snapshots; full browser-level archive import/export round-trip and actual phone validation. No catalogue records changed; IMPA Edition 5 only, ISSA excluded.
+
+
+## Requisition-copy test harness follow-up — 2026-11-30 17:29Z
+- First corrected CI harness attempt still failed because the test extraction boundary searched for an escaped newline literal; corrected by locating the stable `let requisitions=` source marker directly.
+- Final test-harness correction commit: `6a6f432d9dd3b71d3f7e5860cb6e69a0c542595b`. Latest Android run 46473106562 is in progress; Pages run 46473106733 is queued. Earlier run 46472993782 failed in the regression-test step and is superseded; do not claim new feature validation until latest runs finish.
+- Application behavior is implemented in index.html commit `c7ddf0976ba64a435da781d91c57746217df59fa`; offline cache is v22 in commit `548af1b235f06e5e6e6535da4425efa8ea82ad95`.
