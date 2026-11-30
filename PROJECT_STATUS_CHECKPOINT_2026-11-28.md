@@ -1280,3 +1280,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - APK inspection found no IMPA CSV, JSON, SQLite or database catalogue asset. Keep catalogue as private/local import; do not claim bundled catalogue. APK remains Gradle debug build, not production-signed; physical Android/iPhone and browser IndexedDB end-to-end tests remain outstanding.
 - GitHub Pages run 46452738255 succeeded for the same source commit 0fd25f5...; all deploy steps including Deploy to GitHub Pages succeeded. Published PWA should now serve v21 app shell/cache. No separate native iOS IPA exists; iPhone path remains PWA.
 - This confirms the v21 cache mismatch is resolved between Android APK and deployed PWA. No catalogue rows were changed.
+
+
+## Automated regression testing added — 2026-11-30 16:34Z
+- Added `tests/core.test.cjs` and npm `test` script using Node's built-in test runner. Seven tests cover CSV BOM/CRLF/escaped quotes, multiline fields, blank rows/header trimming, malformed quotes/extra columns, empty/duplicate headers, basket normalization, and presence of critical catalogue/archive UI wiring.
+- First test run exposed an assertion wording mismatch only (expected phrase was shorter than the parser's actual precise error). Corrected the test expectation; no application parser behavior was changed for this test failure.
+- Follow-up Android workflow run 46463153248 shows both regression-test stages passing; a later workflow cleanup commit removed the duplicate stage. Android run 46463236614 on commit 65c9b930... also shows the single regression stage passing. APK Gradle build still running at checkpoint time.
+- Pages workflow run 46463099329 failed at the same stale assertion on an earlier commit. The assertion is now corrected; Pages run 46463310502 passed regression tests and was deploying. A subsequent workflow refinement at commit d95f80d3... makes Pages deploy only the built `www/` app assets after `npm test` and `npm run build`, and includes tests/package changes in path triggers. Its run is queued/pending and must be checked before declaring deployment complete.
+- Important: these are Node unit/source-wiring tests, not browser DOM interaction, IndexedDB persistence, archive import/export round-trip, or physical-device tests. Do not overstate test coverage.
