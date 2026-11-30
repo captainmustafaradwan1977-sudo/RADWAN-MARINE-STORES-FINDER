@@ -975,3 +975,16 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - This is a complete page-image visual coverage pass and product-family classification only. Individual small-font code-description-unit rows have NOT been transcribed or independently reconciled against the printed tables. No codes from this volume were promoted into the app catalogue. OCR/table extraction remains candidate-only.
 - No production CSV, app source, APK, deployment or public product data changed. Original source PDF remains in the user's Library; rendered review images and text extraction were temporary working files only.
 - Next suitable visual-review volume available in the Library is IMPA Edition 5-151-200.pdf. Do not repeat this 101-150 image pass.
+
+
+## Original-PDF visual review — IMPA Edition 5-151-200 — 2026-11-30
+- Retrieved and materialized the original 50-page PDF from Library: IMPA Edition 5-151-200.pdf (file id file_00000000243082079094905b8e150872; 26,328,759 bytes).
+- Confirmed PDF page count is 50. Rendered all 50 original PDF pages and inspected the full-volume contact sheets in three sequential groups (PDF p1-20, p21-40, p41-50). All pages were visually covered in this pass.
+- PDF p1-p2 are chapter 21 rope/hawser code-index pages, not product tables.
+- PDF p3-p25 cover natural and synthetic fibre ropes/hawsers, including marine rope constructions, 3-/4-/8-strand and plaited constructions, polypropylene/polyethylene/polyester/nylon and mixed-fibre products, mooring tails, towing and mooring lines, anchor/mooring arrangements, rope performance/strength data, and associated rope fittings/eyes/splices. Material, construction, diameter, minimum breaking load, elongation, UV/abrasion and certification requirements vary by product.
+- PDF p26-p46 cover wire ropes and offshore/rigging wire products: wire-rope construction diagrams and lay/strand/core arrangements; 6x19, 6x36 and other strand constructions; fibre and steel cores; galvanized and stainless wire ropes; non-rotating/rotation-resistant wire ropes; compacted/locked-coil and offshore drilling wire; wire-rope slings, grips, sockets and terminations; cable-laid slings, rope clamps and associated specifications. Exact construction, lay, core, grade, diameter, breaking load, coating, end termination and certificate requirements must be matched before ordering.
+- PDF p47 is a rigging equipment/general deck items illustration/index-style page introducing chapter 23; it should not be used as evidence for individual product code rows without its corresponding full product tables.
+- PDF p48-p50 are code index pages, not product tables.
+- This is a complete page-image visual coverage pass and product-family classification only. Individual small-font code-description-unit rows have NOT been transcribed or independently reconciled against the printed tables. No codes from this volume were promoted into the app catalogue. OCR/table extraction remains candidate-only.
+- No production CSV, app source, APK, deployment or public product data changed. Original source PDF remains in the user's Library; rendered review images and text extraction were temporary working files only.
+- Next suitable visual-review volume available in the Library is IMPA Edition 5-201-250.pdf. Do not repeat this 151-200 image pass.
