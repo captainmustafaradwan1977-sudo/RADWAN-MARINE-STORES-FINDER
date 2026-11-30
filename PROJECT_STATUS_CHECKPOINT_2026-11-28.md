@@ -1162,3 +1162,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Ran parser/deduplication regression vectors against the exact extracted application parser: UTF-8 BOM header, CRLF rows, quoted comma, embedded CRLF multiline field, duplicate IMPA code with verified and unverified variants, leading-zero code 010010, and malformed code BAD001. Result: 4 rows parsed, 2 unique valid codes, 1 invalid row rejected; leading zero preserved; visually verified duplicate retained over OCR candidate; multiline text preserved.
 - Attempted browser-level Playwright smoke test against a temporary localhost server; navigation was blocked by the execution environment (ERR_BLOCKED_BY_ADMINISTRATOR). Therefore no browser/IndexedDB end-to-end test is claimed. No physical Android or iPhone test has been performed.
 - No application source or catalogue production data was modified in this verification pass. Current APK remains a debug build; private IMPA CSV must be imported locally per device.
+
+
+## IndexedDB, requisition quantity, and offline-cache hardening — 2026-11-30
+- Updated `sw.js` in commit `da710fa2dd3bc56f8a9f8b00883bc71c8106b198`: cache v13, cache only same-origin GET requests, skip waiting/claim clients, clean prior app cache versions, and use a cached app-shell fallback for offline navigation.
+- Updated `index.html` in commit `3c227251b46fd5c00bb2535b187a14d820aee928`: IndexedDB write/delete transaction handlers now close DB connections on completion, error, or abort; transaction setup errors also close the connection. Invalid requisition quantities now normalize to 1.
+- Follow-up commit `e2691ccb37c91fd010aeda275d78f73a04212c65` adds `step=1` to quantity inputs so browsers expose whole-number quantity increments.
+- Android workflow run `46413086566` for commit `3c227251...` was still in progress at checkpoint time. New Android run `46413233203` and fresh Pages deployment run `46413233212` were queued for the latest source commit `e2691ccb...`.
+- Pages deployment run `46413086620` failed twice during deploy artifact discovery: first the retry found no artifact, then the rerun found two same-named `github-pages` artifacts. Upload step itself succeeded; a fresh push-triggered deployment run `46413233212` was started to avoid the duplicate artifacts from rerunning the same run. Do not mark the new Pages deployment successful until its conclusion is confirmed.
+- These are source-level hardening changes; they do not establish a physical-device or browser IndexedDB end-to-end test.
