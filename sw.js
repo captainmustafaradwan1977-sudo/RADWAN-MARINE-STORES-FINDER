@@ -1,4 +1,4 @@
-const CACHE='radwan-marine-v20';
+const CACHE='radwan-marine-v21';
 const CACHE_PREFIX='radwan-marine-';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
