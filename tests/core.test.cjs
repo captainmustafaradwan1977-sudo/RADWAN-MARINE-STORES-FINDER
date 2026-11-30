@@ -73,3 +73,56 @@ test('application keeps catalogue and requisition archive workflows wired', () =
   assert.match(html, /function archiveRows\(\)/);
   assert.match(html, /function renderArchiveSearch\(\)/);
 });
+
+function loadStorageHelpers(initial = {}, failWrites = false) {
+  const readStart = html.indexOf('function readStoredJSON(');
+  const writeStart = html.indexOf('function writeStoredJSON(');
+  const normalizeStart = html.indexOf('function normalizeBasket(');
+  const makeStart = html.indexOf('function makeRequisition(');
+  const reqStart = html.indexOf('let requisitions=');
+  const sources = [
+    html.slice(readStart, writeStart),
+    html.slice(writeStart, normalizeStart),
+    html.slice(makeStart, reqStart)
+  ];
+  const sandbox = {
+    storageFaults: new Set(),
+    localStorage: {
+      data: { ...initial },
+      getItem(key) { return Object.prototype.hasOwnProperty.call(this.data, key) ? this.data[key] : null; },
+      setItem(key, value) { if (failWrites) throw new Error('quota exceeded'); this.data[key] = value; }
+    }
+  };
+  vm.runInNewContext(sources.join('\n') + '\nglobalThis.helpers = { readStoredJSON, writeStoredJSON, makeRequisition };', sandbox);
+  return sandbox;
+}
+
+test('requisition header and items are normalized before persistence', () => {
+  const h = loadStorageHelpers();
+  const result = vm.runInNewContext("helpers.makeRequisition('r1','Test',{vessel:12,port:'Hamburg',dept:null,reqno:'R-1'},[{code:123456,qty:0}])", h);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.header)), { vessel: '12', port: 'Hamburg', dept: '', reqno: 'R-1' });
+  assert.deepEqual(JSON.parse(JSON.stringify(result.items)), [{ code: '123456', name: '', qty: 1, unit: 'PCS' }]);
+  assert.equal(result.id, 'r1');
+});
+
+test('local requisition storage reads and writes JSON without changing values', () => {
+  const h = loadStorageHelpers({ 'radwan-requisitions': '[{"id":"r1"}]' });
+  const result = vm.runInNewContext("helpers.readStoredJSON('radwan-requisitions', [])", h);
+  assert.deepEqual(JSON.parse(JSON.stringify(result)), [{ id: 'r1' }]);
+  assert.equal(vm.runInNewContext("helpers.writeStoredJSON('radwan-active-requisition','r1')", h), true);
+  assert.equal(h.localStorage.data['radwan-active-requisition'], '"r1"');
+});
+
+test('corrupt local storage is not silently overwritten', () => {
+  const h = loadStorageHelpers({ 'radwan-requisitions': '{broken json' });
+  const result = vm.runInNewContext("helpers.readStoredJSON('radwan-requisitions', [])", h);
+  assert.deepEqual(JSON.parse(JSON.stringify(result)), []);
+  assert.equal(vm.runInNewContext("helpers.writeStoredJSON('radwan-requisitions', [])", h), false);
+  assert.equal(h.localStorage.data['radwan-requisitions'], '{broken json');
+});
+
+test('storage quota failures are reported without claiming persistence', () => {
+  const h = loadStorageHelpers({}, true);
+  assert.equal(vm.runInNewContext("helpers.writeStoredJSON('radwan-requisitions', [])", h), false);
+  assert.equal(vm.runInNewContext("helpers.readStoredJSON('radwan-requisitions', [])", h).length, 0);
+});
