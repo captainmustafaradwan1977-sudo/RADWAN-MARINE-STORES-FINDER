@@ -203,7 +203,7 @@ test('empty archive export still includes the complete column header', () => {
   const h = loadArchiveHelpers([]);
   const rows = vm.runInNewContext('archive.archiveRows()', h);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].length, 12);
+  assert.equal(rows[0].length, 13);
   assert.equal(rows[0][0], 'Record Type');
-  assert.equal(rows[0][11], 'Updated At');
+  assert.equal(rows[0][11], 'Updated At');\n  assert.equal(rows[0][12], 'Event JSON');
 });
