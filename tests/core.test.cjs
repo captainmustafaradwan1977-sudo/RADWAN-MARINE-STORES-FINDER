@@ -99,6 +99,12 @@ function loadStorageHelpers(initial = {}, failWrites = false) {
   return sandbox;
 }
 
+test('legacy requisition history migration is persisted locally on startup', () => {
+  assert.match(html, /if\(!restored\.history\.length\)recordRequisitionEvent\(restored,'history_started'/);
+  assert.match(html, /writeStoredJSON\('radwan-requisitions',requisitions\);/);
+  assert.match(html, /recordRequisitionEvent\(initial,'created','Initial requisition created'\)/);
+});
+
 test('copying a requisition creates an independent record and clears its requisition number', () => {
   const start = html.indexOf('function makeRequisitionCopy(');
   const end = html.indexOf('let requisitions=', start);
