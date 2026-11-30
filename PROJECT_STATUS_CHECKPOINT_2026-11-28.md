@@ -1334,3 +1334,10 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - APK archive inspection confirms embedded `assets/public/sw.js` contains `radwan-marine-v21`; embedded `assets/public/index.html` contains the requisition storage key. This is a debug APK; physical device/UI interaction testing and production signing are still outstanding.
 - Exact downloaded files in current runtime: `/mnt/data/RADWAN-v21-11-tests-APK.zip` and `/mnt/data/RADWAN-v21-11-tests.apk`.
 - No catalogue files or catalogue records were modified. Next sequential IMPA source still missing is `IMPA Edition 5-401-450.pdf`; do not fill its entries from OCR guesses or web snippets.
+
+
+## Archive export regression tests added — 2026-11-30 16:47Z
+- Added three focused tests for archive CSV quoting (quotes/commas/newlines), complete requisition+item row export, and empty archive header integrity. Test suite now has 14 tests total.
+- First attempt commit `5522fcf...` failed before running tests due to a malformed nested-quote string literal in the test file. Corrected by passing the CSV test value through the VM sandbox; correction commit `ab4e030160af88af83e8dd1cb313c364abfc3a95`.
+- On corrected commit `ab4e030...`, both workflows' `Run core regression tests` steps have passed. Android run 46465804598 is building debug APK; Pages run 46465804515 has uploaded its Pages artifact and was waiting for deploy at checkpoint time. Verify both complete before claiming final success.
+- No application catalogue rows or source catalogue files were changed. No changes to the previously verified v21 APK artifact. Latest test additions are source-level archive export checks, not a full browser download/import round-trip.
