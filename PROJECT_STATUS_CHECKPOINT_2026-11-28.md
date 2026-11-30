@@ -1183,3 +1183,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Browser IndexedDB end-to-end testing remains unverified because the available execution environment blocked local browser navigation. No physical handset test is claimed.
 
 - Final deployment result: GitHub Pages run `46415236086` for commit `0671334b3aaa736aca41eec066958374e089defd` completed with conclusion `success` at 2026-11-30 12:06:10 UTC. The 30-second artifact-registration wait was completed and the Deploy to GitHub Pages step succeeded.
+
+
+## Requisition storage safety hardening — 2026-11-30
+- Source commit `ee939acdd956e69584c74a3e91f406c6431cae58` added guarded JSON parsing/writing for requisition header and basket storage, sanitized recovered basket rows, and made IndexedDB catalogue reads close their database connection on success/error/abort.
+- Follow-up commit `685226346fd5f39284674c62da442cf162ee67a4` prevents a malformed localStorage JSON value from being overwritten automatically by the startup save path. A storage fault is recorded for that key and writes are blocked to preserve the original stored value; the app continues with a safe in-memory fallback and reports that changes may not persist.
+- Pages deploy for intermediate commit `ee939acdd956e69584c74a3e91f406c6431cae58` completed successfully in run `46416111981`.
+- Final commit `685226346fd5f39284674c62da442cf162ee67a4` Android build run `46416179305` and Pages deployment run `46416179376` were still in progress at checkpoint time. Do not claim final build/deploy success until both conclude.
+- No catalogue data was modified. Physical device testing and browser IndexedDB end-to-end verification remain outstanding.
