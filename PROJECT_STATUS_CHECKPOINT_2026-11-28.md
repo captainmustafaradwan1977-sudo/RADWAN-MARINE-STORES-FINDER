@@ -1143,3 +1143,14 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Commits: import handler `43444738e4e8bc5849c9183d0065d4cfb30baa41`; service worker cache `38e0632499088e153b6d3f46756cf64444523749`.
 - Regression test validates the parser/data transformation against the real CSV in Node.js. It is not yet a browser IndexedDB/UI interaction test. The existing APK27 and previous Pages deployment predate this import handler; a new Android build and Pages deployment must run and pass before distributing this updated functionality.
 - Private CSV remains local/private and was not committed to GitHub. No candidate data was promoted or changed in the source catalogue.
+
+
+## Android build verification — catalogue CSV importer included — 2026-11-30
+- Verified GitHub Actions Android workflow run 46405606432 (run #29) completed successfully for source/cache commit 38e0632499088e153b6d3f46756cf64444523749; job build-apk concluded success.
+- Retrieved the exact workflow artifact ID 15372245307, artifact name RADWAN-MARINE-STORES-FINDER-Android-APK, archive size 3,767,718 bytes; extracted app-debug.apk size 4,128,666 bytes.
+- Inspected APK archive: AndroidManifest.xml and classes.dex present; assets/public/index.html (17,728 bytes) and assets/public/sw.js (594 bytes) present.
+- Inspected embedded web assets: index.html contains importCatalogueFile, required visual-verification status handling, and clear-catalogue action; embedded service worker cache is radwan-marine-v12. This confirms the new CSV import implementation is included in this APK, unlike the previous APK build.
+- APK SHA-256: 636de23030a191f3aa02b8533bd430dbb0551b6068f977879f940b2cbf42dfb9.
+- GitHub Pages deployment run 46405606471 (run #36) completed successfully for cache/source commit 38e0632499088e153b6d3f46756cf64444523749.
+- The latest main-branch checkpoint-only commit at time of audit is 9c79c4d14d8fa12c795e6c85d8543b9230209172; it follows the source commit and records the importer implementation/regression test.
+- Limitations remain: this is a debug APK, not a production-signed release; no physical Android device interaction test or iPhone Safari test has been performed. The private IMPA CSV is not embedded in the APK and must be imported locally on each device. Parser regression checks in Node are not a browser IndexedDB/UI end-to-end test.
