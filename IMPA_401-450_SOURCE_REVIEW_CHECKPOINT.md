@@ -43,3 +43,11 @@ Keep detailed source-derived catalogue data in private, authorized storage or on
 ## Current repository scope
 
 The app is a bilingual PWA with local IndexedDB catalogue storage, offline shell caching, requisition workflows and CSV archive/history support. The public repository intentionally contains the app shell and tests, not the licensed IMPA catalogue database.
+
+
+## Second-pass visual quality check — 2026-11-30 19:33Z
+- Reopened the original PDF pages 45–47 (catalogue pp.445–447) at full page-image resolution; the magnifier voltage table is now visually legible and its six code/voltage cells can be transcribed without OCR inference.
+- Reconfirmed the illuminated magnifier table's distinction between flexible-arm and fixed models, the common 130 mm lens, ×3 magnification and 90 mm focus length. The earlier concern about code/voltage column alignment is cleared by the page image.
+- Reopened merchant-flag nationality matrix across both page spreads. It is a three-size matrix (3'×4', 4'×6', 6'×8') with abbreviated continuation digits, blank cells and special markers. OCR line order alone is unsafe; each country row must be reconstructed from the visual column positions. Keep the matrix in the private pending-review queue until each row is manually checked; do not generate missing size variants.
+- The International Code of Signals page is an explanatory illustration, not an additional IMPA item-code table.
+- This second pass does not add source-derived catalogue descriptions or code tables to the public repository. No production data imported.
