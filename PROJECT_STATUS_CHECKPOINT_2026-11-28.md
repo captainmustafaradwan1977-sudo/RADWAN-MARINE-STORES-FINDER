@@ -1326,3 +1326,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - The first 11-test CI attempt (runs 46464903633 Android / 46464903655 Pages) failed only in the new requisition normalization test because the isolated VM helper did not include `normalizeBasket`; the other 10 tests passed. The application code was not implicated.
 - The harness was corrected to include `normalizeBasket` in the same VM context and to use the proper newline boundary. Latest correction commit: `664dc2407aa6e5228719390c9a87fc901e3366d5`.
 - New verification runs 46465085002 (Pages) and 46465084976 (Android) were queued for commit `664dc240...`; verify their completion and all 11 test results before claiming green.
+
+
+## Verified 11-test build and refreshed Android artifact — 2026-11-30 16:45Z
+- Commit `664dc2407aa6e5228719390c9a87fc901e3366d5` is fully green: Pages run 46465085002 completed success; Android run 46465084976 completed success. Both workflows explicitly completed `Run core regression tests` successfully. Pages also completed Prepare web assets, Upload Pages artifact, and Deploy to GitHub Pages; Android completed Build debug APK and Upload APK.
+- Android artifact ID 15400347915, ZIP size 3,766,337 bytes, GitHub artifact digest sha256:4ef0d7511296275720471a2e68d9a0479de271c118d5a33acd9a97ffd305d607. Downloaded exact ZIP and extracted `app-debug.apk` (4,126,330 bytes), SHA-256 `d5dceb8cc027e5b4f0425bbdd52867a490102f0c15853899babaab1ce41374e2`.
+- APK archive inspection confirms embedded `assets/public/sw.js` contains `radwan-marine-v21`; embedded `assets/public/index.html` contains the requisition storage key. This is a debug APK; physical device/UI interaction testing and production signing are still outstanding.
+- Exact downloaded files in current runtime: `/mnt/data/RADWAN-v21-11-tests-APK.zip` and `/mnt/data/RADWAN-v21-11-tests.apk`.
+- No catalogue files or catalogue records were modified. Next sequential IMPA source still missing is `IMPA Edition 5-401-450.pdf`; do not fill its entries from OCR guesses or web snippets.
