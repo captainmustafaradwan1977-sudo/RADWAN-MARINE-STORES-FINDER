@@ -1409,3 +1409,14 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - A prior intermediate run `46485103129` failed because the regression test caught the parser regex defect; it is superseded by the corrected code and the passing test step on `46485247484`.
 - Current APK artifact inspected from the preceding successful build: `15407724516`, package `app-debug.apk` (4,127,518 bytes); ZIP integrity passed, Android manifest and six DEX files present, bundled web asset includes history UI and event/archive fields. SHA-256 `268cbf587ea6895b27710fcac40123043269482f8ec45a666fe62e016080d6a1`. This artifact predates the extracted parser fix; await the current build for a package containing the corrected parser.
 - IMPA Edition 5 source PDF `IMPA Edition 5-401-450.pdf` is not present in the Library PDF listing. The latest available source in that series remains `IMPA Edition 5-351-400.pdf`; do not repeat it or infer the missing pages.
+
+
+## Verified archive round-trip release — 2026-11-30 18:38Z
+- Final app/cache commit: `b91196c471f6ae9279eb449176b8fc842e802304`.
+- Android workflow `46485247484`: completed success. Core regression suite: 20 passed, 0 failed. APK build and artifact upload completed.
+- GitHub Pages workflow `46485247493`: completed success on the same commit.
+- Latest APK artifact: `15409014729`, name `RADWAN-MARINE-STORES-FINDER-Android-APK`, 3,767,188 bytes, expires 2027-02-28T18:31:33Z. Downloaded and inspected: ZIP integrity passes; contains `app-debug.apk` (4,127,xxx bytes), AndroidManifest.xml, six DEX files, and `assets/public/index.html`. Embedded app verified to contain `parseRequisitionArchiveRows`, `recordRequisitionEvent`, and the history panel. APK SHA-256: `c89424348554a89a14ddc63d219c4b6da09b44229b696a6ebe70493da7f35426`.
+- This verifies archive export/import parser round-trip and history preservation at unit-test level, including malformed IMPA code and orphan-history rejection. It does not constitute a real browser file-picker/download interaction or physical Android device runtime test.
+- The APK is a Debug build, not a signed production release. Do not claim physical-device validation.
+- Service-worker cache is `radwan-marine-v24`. Catalogue contents were not modified.
+- IMPA Edition 5-401-450 PDF remains unavailable in both current conversation attachments and Library PDF listing. The last available reviewed source remains 351-400; do not repeat it or infer 401-450.
