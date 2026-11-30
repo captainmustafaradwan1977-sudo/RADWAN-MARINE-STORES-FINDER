@@ -938,3 +938,10 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Extracted the APK's embedded inline JavaScript and node --check passed. Confirmed the embedded UI contains Arabic/English labels, requisition header persistence, IndexedDB catalogue storage, CSV import/export, print-to-PDF flow, candidate/visually-checked status labels and explicit confirmation before adding an unverified candidate.
 - Embedded service worker cache is radwan-marine-v7.
 - This audit verifies the CI artifact and source parity only. It does not certify catalogue completeness, device behavior, production signing or offline behavior on a physical device. No app source, catalogue CSV, APK workflow or deployment was changed in this audit.
+
+
+## Candidate CSV compatibility audit — 2026-11-30
+- Located and materialized the existing Library file RADWAN_IMPA_extracted_code_candidates_COMPLETE.csv (file id file_00000000af6c8207b22da2f25309437e; 10,267,824 bytes). Header fields are impa_code, source_file, catalogue_page_estimate, pdf_page, char_offset, context, code_length and six_digit_candidate.
+- Ran the exact CSV parsing/grouping logic extracted from APK build 19 against this file. Parse result: 31,963 source rows, 25,197 distinct six-digit codes, all 25,197 correctly classified as UNVERIFIED_CANDIDATE; no grouped code had an empty context. The six-digit candidate 000001 appears in conversion-table context on pages 1009, 138 and 1056, demonstrating why the file must remain candidate-only and why index/reference/table false positives cannot be promoted.
+- The file schema is compatible with the app's current importer (impa_code + context). This is a compatibility simulation using the APK's parser/grouping logic, not a physical-device import test.
+- No production CSV, app source, APK, deployment or public catalogue data changed. No candidate was promoted. Do not substitute this broad extracted-candidate file for a curated/private catalogue without review.
