@@ -37,7 +37,7 @@ test('CSV parser ignores blank rows and trims headers', () => {
 
 test('CSV parser rejects malformed quoting and inconsistent columns', () => {
   assert.throws(() => parseCSV('a,b\n1,"unfinished'), /unclosed quoted field/i);
-  assert.throws(() => parseCSV('a,b\n1,"ok"x'), /after a quoted field/i);
+  assert.throws(() => parseCSV('a,b\n1,"ok"x'), /after a quoted CSV field/i);
   assert.throws(() => parseCSV('a,b\n1,2,3'), /more fields/i);
 });
 
