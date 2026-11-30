@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'tests/**'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
@@ -34,6 +35,8 @@ jobs:
           packages: platform-tools
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Run core regression tests
+        run: npm test
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
       - name: Prepare web assets
