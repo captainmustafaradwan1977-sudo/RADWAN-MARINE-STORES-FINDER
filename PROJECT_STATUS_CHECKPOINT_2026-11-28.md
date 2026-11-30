@@ -1103,3 +1103,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Regression case `010010` occurs in both candidate and visual sample data. The importer correctly chooses the verified display context ("Pinch-Plated…") and marks the merged code `VISUALLY_CHECKED_AGAINST_SOURCE_PAGE`; the unverified OCR context does not replace the visually checked description. A separate unverified example `010228` remains labelled `UNVERIFIED_CANDIDATE`.
 - Attempted a headless Chromium smoke test using the local 6.9 MB CSV, but Chromium did not complete within the execution window. Therefore no real browser/IndexedDB UI test is claimed. Node parser/grouping regression passed; Android/iPhone tests remain outstanding.
 - No application source or production data was changed in this QA pass. Private CSV remains outside the public repository.
+
+
+## Requisition CSV export fix and regression test — 2026-11-30
+- Inspected the actual current `index.html` export handlers and found a structural CSV defect: both regular requisition export and backup mixed 2-column header rows with 4-column item rows, so common CSV readers interpreted the header and items inconsistently. The first attempted backup-only correction was superseded by a complete rectangular-schema correction below.
+- Updated both export handlers to emit a stable 9-column schema: `Record Type, Vessel, Port, Department, Requisition No., IMPA Code, Description, Quantity, Unit`; first data record is `HEADER`, followed by `ITEM` rows. All fields are consistently quoted, embedded double quotes are escaped, UTF-8 BOM is included, and records are separated by real LF line breaks.
+- Added vessel/port/department/requisition metadata to both normal export and backup. Item codes remain strings, preserving leading zeros.
+- Updated service-worker cache from `radwan-marine-v8` to `radwan-marine-v9` to prevent clients from retaining the prior application shell.
+- Regression-tested the exact new CSV serialization shape using the app's own CSV parser logic in Node.js with sample codes `010010` and `123456`, an embedded newline in an item description, a comma and escaped quote, quantity/unit values, and ship header metadata. PASS: 3 records parsed, all 9 columns aligned, metadata retained, codes/leading zeros preserved, and multiline/quoted descriptions round-tripped.
+- Commits: index/export fix `5742cb1df015eeb472e158d4244008152fd92ae9`; service worker cache update `60b4934e72bfeef33c095a89abd40d8be09931ae`.
+- Test is a local Node.js parser/serialization regression test, not a real browser download or device test. No licensed catalogue CSV or OCR candidate data was changed or uploaded. Android APK build after this source change is not yet verified.
