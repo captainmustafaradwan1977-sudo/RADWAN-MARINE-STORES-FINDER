@@ -1191,3 +1191,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Pages deploy for intermediate commit `ee939acdd956e69584c74a3e91f406c6431cae58` completed successfully in run `46416111981`.
 - Final commit `685226346fd5f39284674c62da442cf162ee67a4` Android build run `46416179305` and Pages deployment run `46416179376` were still in progress at checkpoint time. Do not claim final build/deploy success until both conclude.
 - No catalogue data was modified. Physical device testing and browser IndexedDB end-to-end verification remain outstanding.
+
+
+## Requisition backup restore and CSV parser hardening — 2026-11-30
+- Commit `4d761cd5aa14e9cae2c907d58318fa1e13176ed2` added a Restore requisition backup CSV control. It validates the backup schema, requires exactly one HEADER row, validates ITEM record types, six-digit IMPA codes and positive integer quantities, then asks for confirmation before replacing current requisition items and vessel/port/department/request number fields. It leaves the current requisition untouched if parsing/validation fails or the user cancels.
+- Commit `8382ff607395693e4b4a61d96f3c9905f3b488a8` replaced the permissive CSV parser with strict validation for malformed quotes, duplicate/empty headers, extra columns and correct CRLF/newline handling. Regression tests found and corrected a generated escaping issue in newline handling.
+- Commit `d59c593c6bdac101415be3c3af2e29fc05dad54f` corrected six-digit IMPA regex escaping in the restore path.
+- Commit `3ed339d3c7f8a0ed8f7c40f7d5950a36aecf93fe` fixed UTF-8 BOM handling when parsing the app's own fully quoted backup CSV.
+- Exact current source parser was tested with a backup export/import round trip: 3 CSV rows (header + 2 items), preserving vessel `MV, RADWAN`, code `010010`, commas, escaped quotes, embedded newline, and quantity/unit. Additional tests passed for malformed/unclosed quote rejection, duplicate header rejection, extra field rejection, leading-zero code preservation, valid six-digit code acceptance and invalid code rejection.
+- At checkpoint time, Android build run `46421454524` and Pages deployment run `46421454506` for latest commit `3ed339d3c7f8a0ed8f7c40f7d5950a36aecf93fe` had started; their final results still need checking. Earlier Pages deploy for `4d761cd5aa14e9cae2c907d58318fc940ca28c46` succeeded in run `46421278913`, but latest source includes further CSV fixes.
+- Browser-level IndexedDB and physical Android/iPhone end-to-end testing remain outstanding; do not claim these are complete.
