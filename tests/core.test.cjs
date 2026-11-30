@@ -128,3 +128,43 @@ test('storage quota failures are reported without claiming persistence', () => {
   assert.equal(vm.runInNewContext("helpers.writeStoredJSON('radwan-requisitions', [])", h), false);
   assert.equal(vm.runInNewContext("helpers.readStoredJSON('radwan-requisitions', [])", h).length, 0);
 });
+
+function loadArchiveHelpers(records) {
+  const csvStart = html.indexOf('function csvCell(');
+  const csvEnd = html.indexOf("\n$('#archiveExport')", csvStart);
+  const sandbox = { requisitions: records };
+  vm.runInNewContext(html.slice(csvStart, csvEnd) + '\nglobalThis.archive = { csvCell, archiveRows };', sandbox);
+  return sandbox;
+}
+
+test('archive CSV cells escape quotes and preserve commas and line breaks', () => {
+  const h = loadArchiveHelpers([]);
+  const value = vm.runInNewContext("archive.csvCell('Valve, \\"A\\\"\\nSecond line')", h);
+  assert.equal(value, '"Valve, ""A""\nSecond line"');
+});
+
+test('archive export creates one requisition header and all item rows', () => {
+  const h = loadArchiveHelpers([{
+    id: 'r-1', title: 'Main stores', header: { vessel: 'MV Test', port: 'Sohar', dept: 'Deck', reqno: 'REQ-9' },
+    updatedAt: '2026-11-30T12:00:00Z',
+    items: [{ code: '123456', name: 'Pump, main', qty: 2, unit: 'PCS' }, { code: '654321', name: 'Valve', qty: 1, unit: 'SET' }]
+  }]);
+  const rows = vm.runInNewContext('archive.archiveRows()', h);
+  assert.equal(rows.length, 4);
+  assert.equal(rows[1][0], 'REQUISITION');
+  assert.equal(rows[1][1], 'r-1');
+  assert.equal(rows[1][3], 'MV Test');
+  assert.equal(rows[2][0], 'ITEM');
+  assert.equal(rows[2][7], '123456');
+  assert.equal(rows[2][8], 'Pump, main');
+  assert.equal(rows[3][7], '654321');
+});
+
+test('empty archive export still includes the complete column header', () => {
+  const h = loadArchiveHelpers([]);
+  const rows = vm.runInNewContext('archive.archiveRows()', h);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].length, 12);
+  assert.equal(rows[0][0], 'Record Type');
+  assert.equal(rows[0][11], 'Updated At');
+});
