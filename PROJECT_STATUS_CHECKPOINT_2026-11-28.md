@@ -1354,3 +1354,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - No catalogue records or licensed IMPA data were changed or added. IMPA Edition 5 only; ISSA remains excluded. Catalogue is still manually imported per device; candidates must not be presented as verified without source-page review.
 - Next sequence: (1) implement copy requisition as a separate record with a fresh ID and safe default title, without modifying the source; (2) add chronology/history or immutable snapshots with explicit semantics; (3) extend browser-level tests for localStorage, archive import/export round-trip, and DOM actions; (4) verify new APK artifact contents and PWA deploy; (5) continue IMPA source-page review at the next missing source file, Edition 5-401-450.pdf, only when accessible.
 - Preserve limitations: no physical Android/iPhone runtime validation, no signed production APK, no native iOS IPA, and no complete verified/bundled IMPA dataset.
+
+
+## Independent requisition copy feature — 2026-11-30 17:26Z
+- Implemented a `Copy / نسخ` action in the requisition manager. It persists the active record first, creates a new requisition ID, copies vessel/port/department and normalized item lines, clears the requisition number to prevent accidental reuse, and leaves the original record unchanged.
+- Added regression coverage asserting independent ID, copied line items including leading-zero IMPA code, cleared requisition number, and preservation of original source fields.
+- Bumped service-worker cache from `radwan-marine-v21` to `radwan-marine-v22` so clients can receive the updated app shell.
+- Initial CI attempts failed in the newly added test harness because the isolated VM lacked the `makeRequisition` / `normalizeBasket` dependencies; this was a test-harness issue, not a confirmed app runtime failure. The harness has been corrected in commit `8a8a492215a8d2e43f2ef1c35b7cc05203751e24` and reruns 46472993782 (Android) and 46472993796 (Pages) are queued. Do not mark the feature build-verified until these finish green.
+- Source changes: app commit `c7ddf0976ba64a435da781d91c57746217df59fa`; test harness correction `8a8a492215a8d2e43f2ef1c35b7cc05203751e24`; cache bump `548af1b235f06e5e6e6535da4425efa8ea82ad95`.
+- Pending: immutable change history/snapshots; full browser-level archive import/export round-trip and actual phone validation. No catalogue records changed; IMPA Edition 5 only, ISSA excluded.
