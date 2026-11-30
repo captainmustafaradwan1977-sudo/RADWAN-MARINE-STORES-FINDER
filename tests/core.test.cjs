@@ -115,6 +115,21 @@ test('copying a requisition creates an independent record and clears its requisi
   assert.equal(source.items[0].qty, 3);
 });
 
+test('requisition history snapshots each distinct change', () => {
+  const start = html.indexOf('function requisitionSnapshot(');
+  const end = html.indexOf('let requisitions=', start);
+  const sandbox = { normalizeBasket, newReqId: (() => { let n=0; return () => 'event-'+(++n); })() };
+  vm.runInNewContext(html.slice(start, end) + '; globalThis.hh = { recordRequisitionEvent };', sandbox);
+  const req = { id: 'r1', header: { vessel: 'MV', port: 'Sohar', dept: 'Deck', reqno: 'R1' }, items: [{ code: '001234', name: 'Valve', qty: 2, unit: 'PCS' }], history: [] };
+  sandbox.hh.recordRequisitionEvent(req, 'created', 'Created');
+  req.items[0].qty = 4;
+  sandbox.hh.recordRequisitionEvent(req, 'updated', 'Quantity changed');
+  assert.equal(req.history.length, 2);
+  assert.equal(req.history[0].snapshot.items[0].qty, 2);
+  assert.equal(req.history[1].snapshot.items[0].qty, 4);
+  assert.equal(req.history[0].snapshot.items[0].code, '001234');
+});
+
 test('requisition header and items are normalized before persistence', () => {
   const h = loadStorageHelpers();
   const result = vm.runInNewContext("helpers.makeRequisition('r1','Test',{vessel:12,port:'Hamburg',dept:null,reqno:'R-1'},[{code:123456,qty:0}])", h);
