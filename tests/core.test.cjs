@@ -284,7 +284,7 @@ test('catalogue import preserves distinct descriptions sharing the same IMPA cod
     { impa_code: '123456', context: 'Emergency pump', source_file: 'B.pdf', pdf_page: '22' }
   ]);
   assert.equal(result.entries.length, 2);
-  assert.deepEqual(result.entries.map(x => x.context), ['Main seawater pump', 'Emergency pump']);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.entries.map(x => x.context))), ['Main seawater pump', 'Emergency pump']);
   assert.equal(new Set(result.entries.map(x => x.code)).size, 1);
 });
 
