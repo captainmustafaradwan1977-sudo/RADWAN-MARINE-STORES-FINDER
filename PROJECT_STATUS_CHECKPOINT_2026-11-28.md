@@ -1264,3 +1264,9 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - The APK contains no bundled IMPA CSV, JSON or SQLite catalogue asset. Catalogue remains a separate locally imported/private dataset; the app still prompts the user to import an IMPA Edition 5 CSV before catalogue search. No complete verified catalogue has been added.
 - No physical Android/iPhone runtime test, browser IndexedDB end-to-end test, or production-signed APK test is claimed. Current APK is a Gradle debug build. iPhone path remains installable PWA, not native IPA.
 - No application code or catalogue records were changed during this audit. Next safe build task: produce a fresh Android APK from current main commit 5261dff... so it embeds v20 service worker, then inspect its exact artifact and repeat JS syntax / embedded asset / catalogue-presence checks before distributing it.
+
+
+## Android v21 refresh queued — 2026-11-30
+- After verifying the previous APK was built from app commit c89fd58... and still embedded cache v19 while the deployed PWA had v20, the service-worker cache was intentionally advanced to v21 in commit 0fd25f5de6d172ebd68cf790f756ea1bdc40e891. This triggers the repository's push-based Android and Pages workflows from the same source tip, avoiding delivery of an APK with stale v19 cache assets.
+- The v21 build/deployment must be checked by exact commit/run/artifact before claiming completion. The previously downloaded APK is verified as a debug build only and is not being presented as the refreshed release.
+- Checkpoint-only commit 892b868b78e0e405c88bdc0b2ea98b4148e09869 records the prior verification; application cache bump follows it. Catalogue remains absent from the APK and is not to be described as bundled.
