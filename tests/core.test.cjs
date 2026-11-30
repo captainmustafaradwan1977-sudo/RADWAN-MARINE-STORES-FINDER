@@ -132,14 +132,14 @@ test('storage quota failures are reported without claiming persistence', () => {
 function loadArchiveHelpers(records) {
   const csvStart = html.indexOf('function csvCell(');
   const csvEnd = html.indexOf("\n$('#archiveExport')", csvStart);
-  const sandbox = { requisitions: records };
+  const sandbox = { requisitions: records, csvInput: 'Valve, "A"\nSecond line' };
   vm.runInNewContext(html.slice(csvStart, csvEnd) + '\nglobalThis.archive = { csvCell, archiveRows };', sandbox);
   return sandbox;
 }
 
 test('archive CSV cells escape quotes and preserve commas and line breaks', () => {
   const h = loadArchiveHelpers([]);
-  const value = vm.runInNewContext("archive.csvCell('Valve, \\"A\\\"\\nSecond line')", h);
+  const value = vm.runInNewContext('archive.csvCell(csvInput)', h);
   assert.equal(value, '"Valve, ""A""\nSecond line"');
 });
 
