@@ -64,7 +64,7 @@ test('basket normalization filters invalid entries and repairs quantities', () =
 test('application keeps catalogue and requisition archive workflows wired', () => {
   for (const id of [
     'archiveSearch', 'archiveExport', 'archiveImport', 'archiveFile',
-    'reqSelect', 'reqNew', 'reqSave', 'reqDelete',
+    'reqSelect', 'reqNew', 'reqDuplicate', 'reqSave', 'reqDelete',
     'restore', 'restoreFile', 'file', 'results'
   ]) assert.match(html, new RegExp('id="' + id + '"'), 'Missing UI element: ' + id);
   assert.match(html, /indexedDB\.open\(DB,1\)/);
@@ -98,6 +98,18 @@ function loadStorageHelpers(initial = {}, failWrites = false) {
   vm.runInNewContext(sources.join('\n') + '\nglobalThis.helpers = { readStoredJSON, writeStoredJSON, makeRequisition };', sandbox);
   return sandbox;
 }
+
+test('copying a requisition creates an independent record and clears its requisition number', () => {
+  const helper = loadFunction('makeRequisitionCopy', '\\nlet requisitions=');
+  const source = { id: 'original', title: 'Port call', header: { vessel: 'MV Test', port: 'Sohar', dept: 'Deck', reqno: 'REQ-42' }, items: [{ code: '001234', name: 'Valve', qty: 3, unit: 'PCS' }] };
+  const copy = helper(source, 'copy-1');
+  assert.equal(copy.id, 'copy-1');
+  assert.equal(copy.title, 'Copy of Port call');
+  assert.deepEqual(JSON.parse(JSON.stringify(copy.header)), { vessel: 'MV Test', port: 'Sohar', dept: 'Deck', reqno: '' });
+  assert.deepEqual(JSON.parse(JSON.stringify(copy.items)), [{ code: '001234', name: 'Valve', qty: 3, unit: 'PCS' }]);
+  assert.equal(source.header.reqno, 'REQ-42');
+  assert.equal(source.items[0].qty, 3);
+});
 
 test('requisition header and items are normalized before persistence', () => {
   const h = loadStorageHelpers();
