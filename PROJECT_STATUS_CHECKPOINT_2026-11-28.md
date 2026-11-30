@@ -1392,3 +1392,10 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Follow-up hardening: startup now persists migration events for legacy requisitions (and records a creation event for a first-use requisition), rather than generating migration markers only in memory. App commit: `a6cfc461a76cce0eee19f6900c090898af35ca41`; added regression assertion commit: `c6e19eb7184cfb9fbdfc4fffe49ad540c6083309`. New workflows triggered by these commits are pending and must pass before this follow-up is considered fully build-verified.
 - Service-worker cache remains `radwan-marine-v23`. No catalogue rows changed. IMPA Edition 5 only; ISSA excluded.
 - Remaining: verify new workflow runs, rebuild/download the APK for the startup-migration hardening, test actual archive import/export round-trip in a browser and physical Android runtime, and continue the source catalogue from `IMPA Edition 5-401-450.pdf` only if that exact source PDF is provided (not currently present in Library listing).
+
+
+## Follow-up CI status update — 2026-11-30 18:25Z
+- Pages deployment for the startup-migration persistence change (`a6cfc461a76cce0eee19f6900c090898af35ca41`) completed successfully: run `46483258588`.
+- Android build for the app-change commit `a6cfc461a76cce0eee19f6900c090898af35ca41` is still running: `46483258638`.
+- Latest Android run after the migration regression assertion, commit `c6e19eb7184cfb9fbdfc4fffe49ad540c6083309`, has passed the core regression-test step and is still building: `46483320371`. Matching Pages run `46483320417` is waiting in the Actions queue.
+- Previous fully green Android APK `15405322113` was inspected and contains the history UI/snapshot/archive code, but predates the final startup-migration persistence hardening; do not distribute it as the latest build.
