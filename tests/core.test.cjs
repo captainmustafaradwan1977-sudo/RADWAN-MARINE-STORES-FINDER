@@ -266,3 +266,61 @@ test('empty archive export still includes the complete column header', () => {
   assert.equal(rows[0][11], 'Updated At');
   assert.equal(rows[0][12], 'Event JSON');
 });
+
+function loadCatalogueNormalizer() {
+  const start = html.indexOf('function normalizeCatalogueRows(');
+  const end = html.indexOf('\nasync function importCatalogueFile(', start);
+  assert.notEqual(start, -1, 'Missing catalogue normalizer');
+  assert.notEqual(end, -1, 'Missing catalogue normalizer boundary');
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.normalize = normalizeCatalogueRows;', sandbox);
+  return sandbox.normalize;
+}
+
+test('catalogue import preserves distinct descriptions sharing the same IMPA code', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '123456', context: 'Main seawater pump', source_file: 'A.pdf', pdf_page: '10' },
+    { impa_code: '123456', context: 'Emergency pump', source_file: 'B.pdf', pdf_page: '22' }
+  ]);
+  assert.equal(result.entries.length, 2);
+  assert.deepEqual(result.entries.map(x => x.context), ['Main seawater pump', 'Emergency pump']);
+  assert.equal(new Set(result.entries.map(x => x.code)).size, 1);
+});
+
+test('catalogue import merges exact duplicate entries without losing provenance or verification', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '123456', context: '  Ball valve DN50 ', source_file: 'A.pdf', pdf_page: '10' },
+    { impa_code: '123456', context: 'ball valve dn50', source_file: 'B.pdf', pdf_page: '11', verification_status: 'VISUALLY_VERIFIED', unit: 'PCS' }
+  ]);
+  assert.equal(result.entries.length, 1);
+  assert.equal(result.entries[0].context, 'Ball valve DN50');
+  assert.equal(result.entries[0].source, 'A.pdf | B.pdf');
+  assert.equal(result.entries[0].pages, '10 | 11');
+  assert.equal(result.entries[0].unit, 'PCS');
+  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+});
+
+test('catalogue import skips malformed codes and blank descriptions', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '12A456', context: 'Invalid code' },
+    { impa_code: '123457', context: '   ' },
+    { impa_code: '123458', item_name: 'Valid description' }
+  ]);
+  assert.equal(result.entries.length, 1);
+  assert.equal(result.entries[0].code, '123458');
+  assert.equal(result.invalid, 2);
+});
+
+test('catalogue verification status is not promoted by a different description with the same code', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '123456', context: 'Verified exact item', verification_status: 'VISUALLY_VERIFIED' },
+    { impa_code: '123456', context: 'Unverified alternate item' }
+  ]);
+  assert.equal(result.entries.length, 2);
+  assert.equal(result.entries.find(x => x.context === 'Verified exact item').verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(result.entries.find(x => x.context === 'Unverified alternate item').verificationStatus, 'UNVERIFIED_CANDIDATE');
+});
