@@ -78,7 +78,7 @@ function loadStorageHelpers(initial = {}, failWrites = false) {
   const readStart = html.indexOf('function readStoredJSON(');
   const writeStart = html.indexOf('function writeStoredJSON(');
   const normalizeStart = html.indexOf('function normalizeBasket(');
-  const normalizeEnd = html.indexOf('\\nlet items', normalizeStart);
+  const normalizeEnd = html.indexOf('\nlet items', normalizeStart);
   const makeStart = html.indexOf('function makeRequisition(');
   const reqStart = html.indexOf('let requisitions=');
   const sources = [
