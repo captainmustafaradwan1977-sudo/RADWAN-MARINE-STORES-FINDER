@@ -205,6 +205,58 @@ test('archive export includes history rows with serialized event snapshots', () 
   assert.match(rows.find(row => row[0] === 'HISTORY')[12], /snapshot/);
 });
 
+function loadRequisitionArchiveParser() {
+  const start = html.indexOf('function parseRequisitionArchiveRows(');
+  const end = html.indexOf("\\n$('#archiveFile')", start);
+  assert.notEqual(start, -1, 'Missing requisition archive parser');
+  assert.notEqual(end, -1, 'Missing archive parser boundary');
+  const sandbox = {
+    makeRequisition: (id, title, header, items) => ({ id, title, header: { ...header }, items: normalizeBasket(items), history: [] }),
+    normalizeBasket,
+    newReqId: (() => { let n = 0; return () => 'imported-' + (++n); })(),
+    recordRequisitionEvent(req, type, summary) {
+      req.history.push({ id: 'import-event', type, summary, snapshot: { header: { ...req.header }, items: normalizeBasket(req.items) } });
+    }
+  };
+  vm.runInNewContext(html.slice(start, end) + '\\nglobalThis.parseArchive = parseRequisitionArchiveRows;', sandbox);
+  return sandbox;
+}
+
+test('archive CSV export and import round-trip preserves requisition, items and history snapshots', () => {
+  const source = [{
+    id: 'source-1', title: 'Port call', header: { vessel: 'MV Test', port: 'Sohar', dept: 'Deck', reqno: 'REQ-7' },
+    updatedAt: '2026-11-30T12:00:00Z',
+    items: [{ code: '001234', name: 'Valve, "main"\\nDN50', qty: 3, unit: 'PCS' }],
+    history: [{ id: 'evt-1', type: 'updated', at: '2026-11-30T12:01:00Z', summary: 'Quantity updated', snapshot: { header: { vessel: 'MV Test' }, items: [{ code: '001234', qty: 3 }] } }]
+  }];
+  const exportContext = loadArchiveHelpers(source);
+  const rows = vm.runInNewContext('archive.archiveRows()', exportContext);
+  const csv = rows.map(row => row.map(value => vm.runInNewContext('archive.csvCell(' + JSON.stringify(value) + ')', exportContext)).join(',')).join('\\r\\n');
+  const parsedRows = parseCSV(csv);
+  const importContext = loadRequisitionArchiveParser();
+  const imported = importContext.parseArchive(parsedRows);
+  assert.equal(imported.length, 1);
+  assert.notEqual(imported[0].id, 'source-1');
+  assert.equal(imported[0].title, 'Port call');
+  assert.equal(imported[0].header.reqno, 'REQ-7');
+  assert.deepEqual(JSON.parse(JSON.stringify(imported[0].items)), [{ code: '001234', name: 'Valve, "main"\\nDN50', qty: 3, unit: 'PCS' }]);
+  assert.equal(imported[0].history.length, 1);
+  assert.equal(imported[0].history[0].id, 'evt-1');
+  assert.equal(imported[0].history[0].snapshot.items[0].qty, 3);
+});
+
+test('archive import rejects malformed item and history references', () => {
+  const ctx = loadRequisitionArchiveParser();
+  const header = Object.fromEntries(['Record Type','Requisition ID','Title','Vessel','Port','Department','Requisition No.','IMPA Code','Description','Quantity','Unit','Updated At'].map(k => [k,'']));
+  const badCode = [
+    { ...header, 'Record Type':'REQUISITION', 'Requisition ID':'r1' },
+    { ...header, 'Record Type':'ITEM', 'Requisition ID':'r1', 'IMPA Code':'12A456', Quantity:'1' }
+  ];
+  assert.throws(() => ctx.parseArchive(badCode), /Invalid IMPA code/);
+  const orphanHistory = [{ ...header, 'Record Type':'HISTORY', 'Requisition ID':'missing', 'Event JSON':'{}' }];
+  assert.throws(() => ctx.parseArchive(orphanHistory), /History references an unknown requisition ID/);
+});
+
 test('empty archive export still includes the complete column header', () => {
   const h = loadArchiveHelpers([]);
   const rows = vm.runInNewContext('archive.archiveRows()', h);
