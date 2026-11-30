@@ -27,6 +27,37 @@ let found=items.filter(x=>x.code.toLowerCase().includes(q)||x.context.toLowerCas
 if(!found.length){out.innerHTML='<p class="muted">No matches. Try another code or keyword.</p>';return}let summary=document.createElement('p');summary.className='muted';summary.textContent='Showing '+found.length+' matches (maximum 80).';out.append(summary);
 found.forEach(x=>{let d=document.createElement('div');d.className='result';let verified=x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE';d.innerHTML='<strong>'+(verified?'IMPA ':'Candidate code ')+esc(x.code)+'</strong><span class="status-chip '+(verified?'verified':'')+'">'+(verified?(arabic?'تم التحقق بصرياً':'Visually checked'):(arabic?'مرشح غير مؤكد — راجع الدليل':'Unverified candidate — check source'))+'</span> <span class="muted">· '+esc(x.pages)+'</span><p>'+esc(x.context.slice(0,420))+'</p><p class="muted">'+esc(x.source)+'</p><button class="btn small" data-add>Add to requisition / أضف للطلبية</button>';d.querySelector('[data-add]').onclick=()=>{if(!verified&&!window.confirm(arabic?'هذا كود مرشح غير مؤكد ولم يتم التحقق منه بصرياً. هل تريد إضافته للطلبية على مسؤوليتك؟':'This is an unverified candidate, not visually confirmed against the source page. Add it to the requisition anyway?'))return;addItem(x.code,x.context.slice(0,110))};out.append(d)})}
 $('#go').onclick=search;$('#q').onkeydown=e=>{if(e.key==='Enter')search()};
+
+async function importCatalogueFile(file){
+  const status=$('#dataStatus');if(!file){status.textContent='Choose a CSV file first.';return}
+  status.textContent='Reading catalogue…';
+  try{
+    const rows=parseCSV(await file.text());
+    if(!rows.length)throw new Error('The CSV contains no data rows.');
+    const keys=Object.keys(rows[0]||{});
+    if(!keys.includes('impa_code')||(!keys.includes('context')&&!keys.includes('item_name')))throw new Error('Required columns: impa_code and context or item_name.');
+    const grouped=new Map();let invalid=0;
+    for(const row of rows){
+      const code=String(row.impa_code||'').trim();
+      if(!/^\d{6}$/.test(code)){invalid++;continue}
+      const rawStatus=String(row.verification_status||'').trim().toUpperCase();
+      const verified=['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED'].includes(rawStatus);
+      const entry={code,context:String(row.context||row.item_name||'').trim(),source:String(row.source_file||''),pages:String(row.printed_page||row.catalogue_page_estimate||row.pdf_page||''),unit:String(row.unit||''),verificationStatus:verified?'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE':'UNVERIFIED_CANDIDATE'};
+      const prior=grouped.get(code);
+      if(!prior||(verified&&prior.verificationStatus!=='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE')||(!prior.context&&entry.context))grouped.set(code,entry);
+    }
+    const imported=[...grouped.values()];
+    if(!imported.length)throw new Error('No valid six-digit IMPA codes were found.');
+    await dbPut('impa-candidates',imported);items=imported;
+    const verifiedCount=items.filter(x=>x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE').length;
+    status.textContent='Imported '+items.length.toLocaleString()+' unique codes · '+verifiedCount.toLocaleString()+' visually checked · '+(items.length-verifiedCount).toLocaleString()+' unverified · '+invalid.toLocaleString()+' invalid rows skipped.';
+    $('#status').textContent='Catalogue saved on this device.';
+    $('#q').value='';$('#results').innerHTML='';
+  }catch(e){status.textContent='Import failed: '+e.message}
+}
+$('#file').addEventListener('change',e=>importCatalogueFile(e.target.files?.[0]));
+$('#clear').onclick=async()=>{if(!confirm('Delete the locally imported catalogue from this device?'))return;try{await dbDelete('impa-candidates');items=[];$('#dataStatus').textContent='Local catalogue cleared.';$('#results').innerHTML=''}catch(e){$('#dataStatus').textContent='Could not clear catalogue: '+e.message}};
+
 function renderBasket(){let el=$('#basket');if(!basket.length){el.innerHTML='<p class="muted">No items added yet.</p>';return}el.innerHTML=basket.map((x,i)=>'<div class="item"><div><b>'+esc(x.code)+'</b><input data-name="'+i+'" placeholder="Item description" value="'+esc(x.name)+'"></div><input type="number" min="1" data-qty="'+i+'" value="'+esc(x.qty)+'"><input data-unit="'+i+'" value="'+esc(x.unit)+'"><button class="btn danger small" data-del="'+i+'">×</button></div>').join('');el.querySelectorAll('[data-name]').forEach(e=>e.onchange=()=>{basket[+e.dataset.name].name=e.value;save()});el.querySelectorAll('[data-qty]').forEach(e=>e.onchange=()=>{basket[+e.dataset.qty].qty=Math.max(1,+e.value);save()});el.querySelectorAll('[data-unit]').forEach(e=>e.onchange=()=>{basket[+e.dataset.unit].unit=e.value;save()});el.querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{basket.splice(+e.dataset.del,1);save()})}
 function download(n,s,type='text/csv'){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type}));a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('#print').onclick=()=>{[['printVessel','vessel'],['printPort','port'],['printDept','dept'],['printReqNo','reqno']].forEach(([a,b])=>$('#'+a).textContent=$('#'+b).value||'—');$('#printDate').textContent=new Date().toLocaleDateString();window.print()};
