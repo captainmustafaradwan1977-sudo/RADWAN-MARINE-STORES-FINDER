@@ -1113,3 +1113,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Regression-tested the exact new CSV serialization shape using the app's own CSV parser logic in Node.js with sample codes `010010` and `123456`, an embedded newline in an item description, a comma and escaped quote, quantity/unit values, and ship header metadata. PASS: 3 records parsed, all 9 columns aligned, metadata retained, codes/leading zeros preserved, and multiline/quoted descriptions round-tripped.
 - Commits: index/export fix `5742cb1df015eeb472e158d4244008152fd92ae9`; service worker cache update `60b4934e72bfeef33c095a89abd40d8be09931ae`.
 - Test is a local Node.js parser/serialization regression test, not a real browser download or device test. No licensed catalogue CSV or OCR candidate data was changed or uploaded. Android APK build after this source change is not yet verified.
+
+
+## Post-export-fix source integrity correction — 2026-11-30
+- Follow-up source inspection found a stray duplicate tail fragment left after the previous export-handler replacement. That fragment referenced `rows` outside the handler and could prevent normal JavaScript parsing/startup. Removed the entire malformed export block and rewrote the two handlers cleanly.
+- Reconfirmed current `index.html` has exactly one normal CSV handler and one backup handler, each with the rectangular 9-column schema, UTF-8 BOM escape and LF newline escape; the stray trailing download fragment is absent.
+- Updated service-worker cache identifier to `radwan-marine-v11`.
+- Commits: repaired `index.html` `3a28dcce0dafb45c0874a8a18ed3a5343e0a2463`; cache update `10f43ec26aa4acc2a020cd2bade07c3a2e7286ff`; final BOM/newline escape correction `7ad68b27ff4755779feedc337a4688ac831106b0`; cache `ff794fb9b0c90750975c215ffe6efaaff9e1e6a6`.
+- Important: final source block was re-fetched from GitHub and manually inspected for handler boundaries, single occurrences and correct JavaScript escape spelling. A full-browser test, real download test, Android APK build, and iPhone installation have NOT yet been completed or verified. Do not claim them.
+- No IMPA catalogue content or private CSV was changed or uploaded.
