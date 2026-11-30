@@ -1204,3 +1204,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 
 - Follow-up commit `563a00e9089d9a750df151a611ddebb49412925d` makes the save functions return actual persistence status; after restore, the UI distinguishes a successfully persisted requisition from an in-memory-only restore when browser storage is unavailable. Exact inline application script syntax, backup round-trip, and persistence-feedback checks passed after this change.
 - Latest Android build and Pages deployment workflows need to be checked for the final source commit `563a00e9089d9a750df151a611ddebb49412925d`; earlier run IDs for the preceding source commit are not evidence of this final build.
+
+
+## Multiple independent requisitions — 2026-11-30
+- Commit `b0872119f51c2a55184843225c427797c39c250b` adds a local requisition manager with create, select/switch, explicit save, and delete/clear controls. Each record stores a unique ID, title, vessel/port/department/requisition-number header, line items, and update timestamp in `radwan-requisitions`; active selection is stored separately in `radwan-active-requisition`.
+- On first launch after upgrade, if no collection exists, the app migrates the existing legacy header and basket into one initial requisition rather than starting with an empty request. The existing legacy keys continue to be maintained for backward compatibility.
+- Adding an IMPA code already present in the active requisition now increments its quantity instead of creating a duplicate line.
+- Source syntax and structural feature checks passed against the exact fetched inline application script. This was not a full browser/UI test; storage switching, real device interaction, and IndexedDB remain to be tested on browsers/handsets.
+- Commit `f8aa3300b7ae18a719255f48e8881a40a39b35ec` bumps service-worker cache from `radwan-marine-v13` to `radwan-marine-v14` so clients fetch the new multi-requisition interface rather than keeping the old cached HTML.
+- At checkpoint time, Android build run `46433064521` and Pages deployment run `46433064485` for v14 commit `f8aa3300b7ae18a719255f48e8881a40a39b35ec` were in progress. Earlier builds for the previous code commit `b0872119f51c2a55184843225c427797c39c250b` were also still running; do not claim final build/deploy success until v14 run statuses are checked.
