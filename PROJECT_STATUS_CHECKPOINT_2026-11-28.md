@@ -1437,3 +1437,13 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Latest documentation-only commit: `50226db076e63750e0a69e2a0ff5dd354d811138` (after removing temporary transcription files and adding the non-extractive source-review checkpoint). These documentation changes do not trigger the app build workflows, whose path filters cover application assets/tests only.
 - The private source review can support a local authorized CSV staging workflow. Pending quality gates: second-pass verification of dense flag nationality matrices, illuminated magnifier and navigation/flashing lamp code tables; source-page and duplicate checks; private CSV import/search/requisition/export/restore testing.
 - Existing latest fully validated app baseline remains the 2026-11-30 18:38Z release note above: Android run 46485247484 and Pages run 46485247493 succeeded; 20 core tests passed; APK artifact 15409014729 inspected. This baseline predates no app-code changes in this source-review sequence.
+
+
+## Catalogue import integrity hardening — 2026-11-30 19:40Z
+- App commit: `e64b0b1c82c53ea40a74eac6426f2c4643150b18`; regression-test commit: `0dfa62ade0d3d154ca6b879c5039c13abe4d10d2`.
+- Refactored catalogue row normalization into `normalizeCatalogueRows` and fixed a data-loss issue: different descriptions that share the same six-digit IMPA code are retained as separate searchable entries. Only case/whitespace-normalized exact description duplicates are merged.
+- Exact duplicate merges retain distinct source-file/page provenance and units; visually checked status applies only to the same normalized code+description entry, never to a different description sharing the code.
+- Rows with malformed six-digit codes or blank descriptions are skipped and counted. Import summary now distinguishes entry count from unique-code count. Added fallback for `catalogue_page` provenance.
+- Added four tests for same-code/different-description retention, exact duplicate merge/provenance, invalid/blank rows, and verification-status isolation.
+- First run `46497622356` caught a test-harness cross-realm array comparison (23/24 tests passed; app logic cases passed). Corrected the assertion in test-only commit `0dfa62ade0d3d154ca6b879c5039c13abe4d10d2`. Current Android run `46497705378`: core regression-test step passed; Android packaging is still running. Matching Pages deployment run `46497705376` is pending. Do not yet claim APK build/deployment success.
+- No catalogue records or private IMPA content added to the public repository. Existing user-local catalogue/requisition data is unaffected by this import-code change.
