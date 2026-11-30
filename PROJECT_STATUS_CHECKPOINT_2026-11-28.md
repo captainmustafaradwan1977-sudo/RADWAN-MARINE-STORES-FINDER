@@ -1154,3 +1154,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - GitHub Pages deployment run 46405606471 (run #36) completed successfully for cache/source commit 38e0632499088e153b6d3f46756cf64444523749.
 - The latest main-branch checkpoint-only commit at time of audit is 9c79c4d14d8fa12c795e6c85d8543b9230209172; it follows the source commit and records the importer implementation/regression test.
 - Limitations remain: this is a debug APK, not a production-signed release; no physical Android device interaction test or iPhone Safari test has been performed. The private IMPA CSV is not embedded in the APK and must be imported locally on each device. Parser regression checks in Node are not a browser IndexedDB/UI end-to-end test.
+
+
+## Post-build importer regression checks — 2026-11-30
+- Inspected the downloaded APK artifact from Android Actions run 46405606432 (artifact 15372245307) directly. The APK contains assets/public/index.html (17,728 bytes), assets/public/sw.js (594 bytes), AndroidManifest.xml and DEX files.
+- Extracted application script from the APK and ran `node --check`; syntax check passed.
+- Ran parser/deduplication regression vectors against the exact extracted application parser: UTF-8 BOM header, CRLF rows, quoted comma, embedded CRLF multiline field, duplicate IMPA code with verified and unverified variants, leading-zero code 010010, and malformed code BAD001. Result: 4 rows parsed, 2 unique valid codes, 1 invalid row rejected; leading zero preserved; visually verified duplicate retained over OCR candidate; multiline text preserved.
+- Attempted browser-level Playwright smoke test against a temporary localhost server; navigation was blocked by the execution environment (ERR_BLOCKED_BY_ADMINISTRATOR). Therefore no browser/IndexedDB end-to-end test is claimed. No physical Android or iPhone test has been performed.
+- No application source or catalogue production data was modified in this verification pass. Current APK remains a debug build; private IMPA CSV must be imported locally per device.
