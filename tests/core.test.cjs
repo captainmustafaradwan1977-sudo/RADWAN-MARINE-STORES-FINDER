@@ -191,6 +191,14 @@ test('archive export creates one requisition header and all item rows', () => {
   assert.equal(rows[3][7], '654321');
 });
 
+test('archive export includes history rows with serialized event snapshots', () => {
+  const h = loadArchiveHelpers([{ id: 'r1', title: 'Test', header: { vessel: 'MV', port: 'Sohar', dept: 'Deck', reqno: 'R1' }, updatedAt: '2026-11-30T00:00:00Z', items: [{ code: '001234', name: 'Valve', qty: 1, unit: 'PCS' }], history: [{ id: 'e1', type: 'created', at: '2026-11-30T00:00:00Z', summary: 'Created', snapshot: { header: {}, items: [] } }] }]);
+  const rows = vm.runInNewContext('archive.archiveRows()', h);
+  assert.equal(rows[0].length, 13);
+  assert.equal(rows.filter(row => row[0] === 'HISTORY').length, 1);
+  assert.match(rows.find(row => row[0] === 'HISTORY')[12], /snapshot/);
+});
+
 test('empty archive export still includes the complete column header', () => {
   const h = loadArchiveHelpers([]);
   const rows = vm.runInNewContext('archive.archiveRows()', h);
