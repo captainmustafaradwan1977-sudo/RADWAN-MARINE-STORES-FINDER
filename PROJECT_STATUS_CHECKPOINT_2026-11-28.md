@@ -1420,3 +1420,10 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - The APK is a Debug build, not a signed production release. Do not claim physical-device validation.
 - Service-worker cache is `radwan-marine-v24`. Catalogue contents were not modified.
 - IMPA Edition 5-401-450 PDF remains unavailable in both current conversation attachments and Library PDF listing. The last available reviewed source remains 351-400; do not repeat it or infer 401-450.
+
+
+## Source recovery check — IMPA Edition 5-401-450 — 2026-11-30
+- Searched Library and conversation surfaces for the exact source PDF. The original PDF is not currently present in returned PDF files; do not claim it was recovered.
+- Found two already-uploaded text master variants containing extracted content from `IMPA Edition 5-401-450.pdf`, including explicit section headings for catalogue pages 401 and 450 (master text `radwan_marine_impa_master_text_COMPLETE.txt`, file ref `turn231file17`; duplicate variant `radwan_marine_impa_master_text_COMPLETE(1).txt`, ref `turn232file0`).
+- Found `RADWAN_FULL_1476_PAGE_INVENTORY.csv` (ref `turn231file0`) with rows for all 50 source PDF pages, mapping catalogue pages 401–450 to PDF pages 1–50. The text master includes extracted page content, but not original page images; it can support text-only continuation, not visual verification of scan/layout or OCR ambiguities.
+- User asked to try to find the PDF before re-uploading. Report that the extracted text and page inventory are available, but ask for the original PDF only if visual page verification is required. Do not restart earlier catalogue pages.
