@@ -1173,3 +1173,11 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - These are source-level hardening changes; they do not establish a physical-device or browser IndexedDB end-to-end test.
 
 - Additional Pages workflow hardening in commit `135891cb934bac6ff9f5459604f56b084827041d`: inserted a 10-second wait between successful Pages artifact upload and deployment because the deploy action repeatedly queried artifact metadata before the newly uploaded artifact appeared. Fresh deployment run `46413313597` is in progress; latest Android build run `46413233203` is also in progress. Await both final conclusions before publishing a refreshed APK/PWA success claim.
+
+
+## IndexedDB and offline-cache hardening — 2026-11-30
+- Source commit `3c227251b46fd5c00bb2535b187a14d820aee928` hardened IndexedDB write/delete transaction cleanup: database connections now close on complete, abort, and error; promise settlement is guarded against duplicate completion. Invalid requisition quantities (empty, zero, negative, fractional, or unsafe integers) now fall back to 1.
+- Source commit `da710fa2dd3bc56f8a9f8b00883bc71c8106b198` introduced service-worker cache `radwan-marine-v13`, same-origin-only runtime caching, cache activation cleanup, skipWaiting/clients.claim, and navigation-only offline fallback.
+- Android Actions run `46413086566` completed successfully for commit `3c227251b46fd5c00bb2535b187a14d820aee928`. APK artifact ID `15375037601` downloaded and inspected. APK size 4,129,058 bytes; SHA-256 `e29d549f58b8aee90ef1fe162b25a80a1264815a96a840b545447385c95bbb51`. Embedded app assets contain the IndexedDB abort handling, quantity validation, and v13 service worker. Build is still a debug APK, not a production-signed release.
+- Pages deploy run `46415236086` for commit `0671334b3aaa736aca41eec066958374e089defd` is currently in progress at the time of this checkpoint; the 30-second artifact-registration wait step is running. Previous Pages runs exposed an artifact-registration race and then duplicate artifact naming on rerun; the workflow wait was increased from 10 to 30 seconds. Do not claim latest deployment success until this run concludes successfully.
+- Browser IndexedDB end-to-end testing remains unverified because the available execution environment blocked local browser navigation. No physical handset test is claimed.
