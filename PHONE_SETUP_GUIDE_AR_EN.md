@@ -1,0 +1,73 @@
+# RADWAN MARINE STORES FINDER — Phone Setup Guide
+# دليل إعداد تطبيق ردوان على الهاتف
+
+## 1. Open or install the app | فتح التطبيق أو تثبيته
+
+Live web app:
+https://captainmustafaradwan1977-sudo.github.io/RADWAN-MARINE-STORES-FINDER/
+
+Android PWA:
+1. Open the link in Chrome.
+2. Open the browser menu.
+3. Choose **Install app** or **Add to Home screen**.
+
+Android APK:
+- The current GitHub Actions build is a **debug APK**, not a signed release.
+- Download the APK artifact from the successful Build Android APK workflow run:
+  https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/46614976243
+- Extract the APK from the downloaded artifact ZIP, then open it on the Android device and follow Android's installation prompts. Android may require permission to install apps from that source.
+- This build has passed the automated build and regression workflow, but has not yet been physically installed and tested on the user's phone.
+
+iPhone:
+1. Open the live link in Safari.
+2. Tap **Share**.
+3. Choose **Add to Home Screen**.
+4. This is a PWA installation, not a native iOS IPA.
+
+## 2. Import the private catalogue | استيراد كتالوج IMPA الخاص
+
+1. Save the supplied file `RADWAN_IMPA_CANDIDATES_UNVERIFIED.csv` to the phone.
+2. Open RADWAN and select the **Catalogue** tab.
+3. Choose the CSV file and wait for the import confirmation.
+4. Do not clear browser/site storage after import unless you have an exported backup.
+
+Important:
+- The supplied file contains 24,312 OCR/text-derived candidate records.
+- All 24,312 rows are explicitly labelled `UNVERIFIED_CANDIDATE`.
+- These are not a verified or authoritative IMPA catalogue. Check the original IMPA page before ordering.
+- Import the file separately on each phone/browser. The catalogue is not synchronized between devices and is not embedded in the public APK/PWA.
+- The app asks for confirmation before replacing an existing catalogue. Export a catalogue backup first if you have made changes.
+
+## 3. Search and create a requisition | البحث وإنشاء طلبية
+
+1. Search by six-digit IMPA code or words from the description.
+2. Check the result status. Candidate results are marked unverified and require confirmation before adding them to a requisition.
+3. Add the item, then enter quantity and unit.
+4. Complete vessel, port, department and requisition number.
+5. Save/export the requisition archive periodically to protect your work.
+
+## 4. Save or print a requisition as PDF | حفظ الطلبية بصيغة PDF
+
+1. Open the requisition/print view in the app.
+2. Choose the browser or Android print option.
+3. Select **Save as PDF** if offered by the device.
+4. Choose a folder and save the PDF.
+
+PDF generation uses the device/browser print-to-PDF flow; it is not a server-generated PDF.
+
+## 5. Offline use and backups | العمل دون إنترنت والنسخ الاحتياطي
+
+- Open the app online at least once so the service worker can cache the app shell.
+- Import the private catalogue while online or after the CSV has been saved locally on the device.
+- After the first successful cache and import, the app shell and local catalogue are designed for offline use. Confirm offline behavior on the actual phone before relying on it at sea.
+- Export the catalogue CSV and requisition archive regularly. Store backups somewhere separate from the phone.
+- Clearing browser/site data can remove the local catalogue and requisitions.
+
+## Current verification status | حالة التحقق الحالية
+
+- Automated regression tests: 51 passed in the latest verified workflow.
+- Android debug APK build: successful.
+- GitHub Pages deployment: successful.
+- APK archive inspected; embedded Capacitor app ID: `com.radwan.marinestoresfinder`.
+- Physical Android installation/runtime and offline device tests: not yet completed.
+- Signed Android release APK and native iOS IPA: not yet available.
