@@ -706,3 +706,10 @@ test('failed archive collection write can discard staged state without mutating 
   assert.equal(live[0].header.vessel, 'Original vessel');
   assert.equal(live[0].history.length, 0);
 });
+
+
+test('application inline JavaScript parses as a complete script', () => {
+  const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+  assert.ok(match, 'Missing inline application script');
+  assert.doesNotThrow(() => new vm.Script(match[1]), 'Application JavaScript must be syntactically valid');
+});
