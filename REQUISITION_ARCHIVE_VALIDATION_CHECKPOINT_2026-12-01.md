@@ -46,3 +46,10 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - No IMPA catalogue data file was found in the APK. This remains a Debug APK, not a signed Release build; no physical-device installation/runtime test is claimed.
 - Pages deployment run 46599771850 also completed successfully for the same source commit.
 - Main was advanced afterward by this documentation-only checkpoint update; application source and tests remain at a5e93995eb28451c5e2dee085172f691cd87e819.
+
+## Archive restore atomicity hardening — 2026-12-01
+- Source change commit: d70865f5cdaad646f433544ae3ad68fbadf74960.
+- `persistActiveRequisition(saveActiveId=true)` now supports saving the requisition collection without writing the active-ID key. Archive import uses `persistActiveRequisition(false)`, so a successful collection write is not followed by a redundant active-ID write that could fail independently.
+- Regression tests in commit 21862a5e8b1c0fb5a2610a2d4dc45fe88bf0bf21 cover archive collection-only commit, normal two-key save behavior, and no active-ID write when the collection write fails.
+- Test suite now contains 48 test cases. The new Android and Pages workflows for commit 21862a5e8b1c0fb5a2610a2d4dc45fe88bf0bf21 were triggered; at checkpoint creation they had not yet been confirmed complete. Do not treat them as successful until final workflow status is checked.
+- The previous confirmed APK (artifact 15463466216, run 46599771913) remains the rollback reference.
