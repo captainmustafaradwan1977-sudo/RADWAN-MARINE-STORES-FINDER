@@ -5,7 +5,7 @@ function configureReleaseSigning(source) {
     throw new Error('Android app/build.gradle is empty or unreadable');
   }
 
-  const buildTypesMatches = [...source.matchAll(/buildTypes\\s*\\{/g)];
+  const buildTypesMatches = [...source.matchAll(/buildTypes\s*\{/g)];
   if (buildTypesMatches.length !== 1) {
     throw new Error('Expected exactly one Android buildTypes block');
   }
@@ -13,32 +13,34 @@ function configureReleaseSigning(source) {
   if (source.includes('signingConfig signingConfigs.release')) {
     return source;
   }
-  if (/signingConfigs\\s*\\{/.test(source)) {
+  if (/signingConfigs\s*\{/.test(source)) {
     throw new Error('An existing signingConfigs block needs manual review');
   }
 
   const buildTypesMatch = buildTypesMatches[0];
-  const lineStart = source.lastIndexOf('\\n', buildTypesMatch.index) + 1;
+  const lineStart = source.lastIndexOf('\n', buildTypesMatch.index) + 1;
   const indent = source.slice(lineStart, buildTypesMatch.index);
   const signingBlock = [
-    'signingConfigs {',
-    '    release {',
-    '        storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))',
-    '        storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")',
-    '        keyAlias System.getenv("ANDROID_KEY_ALIAS")',
-    '        keyPassword System.getenv("ANDROID_KEY_PASSWORD")',
-    '    }',
-    '}',
-    ''
-  ].map((line, index) => index === 0 || index === 8 ? indent + line : indent + '    ' + line).join('\\n');
+    indent + 'signingConfigs {',
+    indent + '    release {',
+    indent + '        storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))',
+    indent + '        storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")',
+    indent + '        keyAlias System.getenv("ANDROID_KEY_ALIAS")',
+    indent + '        keyPassword System.getenv("ANDROID_KEY_PASSWORD")',
+    indent + '    }',
+    indent + '}'
+  ].join('\n') + '\n';
 
   let configured = source.slice(0, buildTypesMatch.index) + signingBlock + source.slice(buildTypesMatch.index);
-  const releasePattern = /(buildTypes\\s*\\{\\s*release\\s*\\{)/;
+  const releasePattern = /(buildTypes\s*\{\s*release\s*\{)/;
   const releaseMatches = [...configured.matchAll(new RegExp(releasePattern.source, 'g'))];
   if (releaseMatches.length !== 1) {
     throw new Error('Expected exactly one release build type inside buildTypes');
   }
-  configured = configured.replace(releasePattern, '$1\\n            signingConfig signingConfigs.release');
+  configured = configured.replace(
+    releasePattern,
+    (match) => match + '\n            signingConfig signingConfigs.release'
+  );
   return configured;
 }
 
