@@ -324,3 +324,35 @@ test('catalogue verification status is not promoted by a different description w
   assert.equal(result.entries.find(x => x.context === 'Verified exact item').verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
   assert.equal(result.entries.find(x => x.context === 'Unverified alternate item').verificationStatus, 'UNVERIFIED_CANDIDATE');
 });
+
+function loadCatalogueSearchHelpers() {
+  const start = html.indexOf('function normalizeSearchText(');
+  const end = html.indexOf('\nfunction search()', start);
+  assert.notEqual(start, -1, 'Missing search normalization helper');
+  assert.notEqual(end, -1, 'Missing search helper boundary');
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.normalize = normalizeSearchText; globalThis.match = catalogueSearchMatch;', sandbox);
+  return sandbox;
+}
+
+test('catalogue search ignores Latin accents, case and repeated whitespace', () => {
+  const h = loadCatalogueSearchHelpers();
+  assert.equal(h.match({ code: '123456', context: 'Café Pump  Main', source: '' }, 'cafe   PUMP'), true);
+});
+
+test('catalogue search matches all query words across description and source fields', () => {
+  const h = loadCatalogueSearchHelpers();
+  assert.equal(h.match({ code: '123456', context: 'High pressure water pump', source: 'Engine room stores' }, 'water Engine'), true);
+  assert.equal(h.match({ code: '123456', context: 'High pressure water pump', source: 'Engine room stores' }, 'water deck'), false);
+});
+
+test('catalogue search normalizes common Arabic letter forms and diacritics', () => {
+  const h = loadCatalogueSearchHelpers();
+  assert.equal(h.normalize('إِضَاءَةٌ عَلَى السَّفِينَة'), h.normalize('اضاءه علي السفينة'));
+  assert.equal(h.match({ code: '123456', context: 'إِضَاءَةٌ عَلَى السَّفِينَة', source: '' }, 'اضاءة السفينة'), true);
+});
+
+test('catalogue search includes source page references', () => {
+  const h = loadCatalogueSearchHelpers();
+  assert.equal(h.match({ code: '123456', context: 'Search light', source: 'IMPA Edition 5', pages: '37-12' }, '37-12'), true);
+});
