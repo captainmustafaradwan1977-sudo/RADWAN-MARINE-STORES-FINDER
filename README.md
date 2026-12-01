@@ -28,6 +28,9 @@ GitHub Pages deploys the application shell from the `main` branch using GitHub A
 Keep licensed catalogue files in private storage or on the user's device. Do not commit the book's extracted text or private catalogue CSV to this public repository.
 
 
+## Phone setup guide
+- [Read the bilingual Arabic/English phone setup guide](PHONE_SETUP_GUIDE_AR_EN.md) for installation, catalogue import, requisitions, PDF export, offline use and backups.
+
 ## Install on a phone
 - **Android (web app):** open the Pages link in Chrome, open the browser menu, and choose **Install app** or **Add to Home screen**.
 - **iPhone:** open the Pages link in Safari, tap **Share**, then **Add to Home Screen**.
