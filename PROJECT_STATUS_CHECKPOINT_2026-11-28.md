@@ -1475,3 +1475,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Android artifact `15457937333`, ZIP size 3,767,419 bytes, expiry 2027-03-01. Downloaded and inspected; contains `app-debug.apk` size 4,128,030 bytes. APK SHA-256: `48534367295c1f4b9ec1b3304d0af51648bd4c66dacedbdb9075cd36d14c45da`. The app bundle is still a DEBUG APK, not a signed production APK; no physical-device installation/acceptance test has been done.
 - 4 additional bilingual search tests cover Latin accents/case/whitespace, multiword matching across fields, Arabic diacritic/alef/taa marbuta forms, and source-page references. Search normalization is now implemented in app code.
 - No licensed IMPA text or private catalogue data was added to the public repository. Existing device-local data remains separate and unchanged.
+
+
+## Local catalogue replacement protection — 2026-12-01 09:45+03:30
+- App commit: `ac35a795b34993b76b1769370e495654717d8f1c`; test commit: `d62d2edd029374ff9b73cfefdfdf808f4df7ff00`.
+- Added a confirmation gate before importing a CSV when a catalogue already exists on the device. The message includes existing and incoming entry counts and reminds the user to export/backup before replacement. Cancelling leaves the existing catalogue untouched. First import to an empty catalogue does not prompt.
+- Added the 29th core test to verify confirmation policy for empty/non-empty catalogue.
+- Android/Pages runs triggered for commit `bbdcc4b6106713166c4bf3fae814c200e1edfb1d` (which includes the app guard) were still running at last inspection; Android tests and setup passed and Gradle debug APK build was in progress. A newer pair of runs for test commit `d62d2edd029374ff9b73cfefdfdf808f4df7ff00` had just queued. Do not claim these latest workflows passed until final statuses are checked.
+- Last fully successful web/Android release remains app commit `375b7908b6277dccb953296ec9863f1dc8900a61`, Android run `46587799474`, Pages run `46587799421`, APK artifact `15457937333`. APK SHA-256 `48534367295c1f4b9ec1b3304d0af51648bd4c66dacedbdb9075cd36d14c45da`; it is a DEBUG APK and not physically device-tested.
+- No catalogue CSV or licensed IMPA content added to public repository; no existing local user data is altered by the change.
