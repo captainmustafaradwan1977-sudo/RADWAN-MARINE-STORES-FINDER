@@ -110,6 +110,9 @@ function catalogueExportRows(entries){
   for(const item of entries||[])rows.push([item.code,item.context,item.source,item.pages,item.unit,item.verificationStatus]);
   return rows;
 }
+function serializeCatalogueExport(entries){
+  return '\uFEFF'+catalogueExportRows(entries).map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
 function catalogueImportRequiresConfirmation(existingCount){return Number(existingCount)>0}
 async function importCatalogueFile(file){
   const status=$('#dataStatus');if(!file){status.textContent='Choose a CSV file first.';return}
@@ -133,7 +136,7 @@ async function importCatalogueFile(file){
 $('#file').addEventListener('change',e=>importCatalogueFile(e.target.files?.[0]));
 $('#catalogueExport').onclick=()=>{
   if(!items.length){$('#dataStatus').textContent='No catalogue entries are loaded to export.';return}
-  const csv='\uFEFF'+catalogueExportRows(items).map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const csv=serializeCatalogueExport(items);
   download('RADWAN-IMPA-catalogue-backup.csv',csv);
   $('#dataStatus').textContent='Exported '+items.length.toLocaleString()+' catalogue entries with source, page, unit and verification metadata.';
 };
