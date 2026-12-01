@@ -60,3 +60,31 @@ A structural audit was run against the user's private working import file (kept 
 - The separate final page 450 has no candidate row in this private import; this is consistent with the checkpoint's treatment of p.450 as an explanatory GMDSS/Inmarsat reference page, not proof that every possible code has been captured.
 - Created a separate private review CSV named RADWAN_IMPA_401-450_REVIEW_TRIAGE_PRIVATE.csv with the 1,289 rows, their original context/source/page references, a primary-page triage label, and verification_status=UNVERIFIED_CANDIDATE. The original source CSV was not modified. This private file is not committed to the public repository.
 - The source PDF itself is not currently present among the files accessible in this working turn, so this reconciliation does not perform a new visual review. Preserve the earlier visual review record for pp.445–447 and the pending merchant-flag matrix; do not promote the 683 item-page candidates or 543 index/reference rows to visually verified.
+
+### Primary-page candidate distribution (private triage; not verified)
+The private triage CSV groups each record by the first numeric page in `catalogue_page_estimate`. Counts below describe candidate records, not confirmed product-code counts. Multi-page source references are retained in the private CSV.
+| Logical page | Candidate rows | Logical page | Candidate rows | Logical page | Candidate rows |
+|---:|---:|---:|---:|---:|---:|
+| 401 | 0 | 418 | 3 | 435 | 11 |
+| 402 | 4 | 419 | 1 | 436 | 24 |
+| 403 | 8 | 420 | 2 | 437 | 39 |
+| 404 | 36 | 421 | 2 | 438 | 43 |
+| 405 | 14 | 422 | 6 | 439 | 43 |
+| 406 | 4 | 423 | 4 | 440 | 25 |
+| 407 | 2 | 424 | 4 | 441 | 36 |
+| 408 | 17 | 425 | 5 | 442 | 43 |
+| 409 | 27 | 426 | 3 | 443 | 15 |
+| 410 | 18 | 427 | 6 | 444 | 9 |
+| 411 | 0 | 428 | 4 | 445 | 26 |
+| 412 | 0 | 429 | 5 | 446 | 109 |
+| 413 | 0 | 430 | 2 | 447 | 23 |
+| 414 | 161 | 431 | 8 | 448 | 15 |
+| 415 | 228 | 432 | 12 | 449 | 3 |
+| 416 | 154 | 433 | 15 | 450 | 0 |
+| 417 | 5 | 434 | 2 |  |  |
+
+Interpretation:
+- Pages 401, 411, 412 and 450 have no record whose first page estimate is that page. This is a coverage gap in the private candidate extract, not proof the book page has no IMPA items.
+- Pages 414–416 contain 543 primary-page references and are an index/section-reference review group, not automatically item rows.
+- Page 446 is a high-density 109-row candidate cluster and should receive a careful table/column visual pass before any approval.
+- Candidate page distribution is a triage aid only. Keep all statuses `UNVERIFIED_CANDIDATE` until the exact source-page image is inspected.
