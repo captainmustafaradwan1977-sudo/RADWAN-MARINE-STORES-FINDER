@@ -623,7 +623,7 @@ function loadPersistActiveRequisition(options = {}) {
     basket: [],
     readCurrentHeader: () => ({ vessel: 'New vessel', port: '', dept: '', reqno: '' }),
     normalizeBasket,
-    requisitionSnapshot,
+    requisitionSnapshot: (header, items) => ({ header: { ...header }, items: normalizeBasket(items) }),
     recordRequisitionEvent: (req, type, summary) => req.history.push({ type, summary }),
     writeStoredJSON: (key, value) => { writes.push(key); return options.failKey !== key; },
     renderRequisitionManager: () => {},
