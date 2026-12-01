@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 
 function loadFunction(name, nextMarker) {
   const start = html.indexOf('function ' + name + '(');
@@ -372,4 +373,9 @@ test('catalogue import requires confirmation before replacing an existing catalo
   assert.equal(requiresConfirmation(0), false);
   assert.equal(requiresConfirmation(1), true);
   assert.equal(requiresConfirmation(120000), true);
+});
+
+test('service worker cache version is advanced for the current app release', () => {
+  assert.match(serviceWorker, /const CACHE='radwan-marine-v25';/);
+  assert.match(serviceWorker, /const CACHE_PREFIX='radwan-marine-';/);
 });
