@@ -101,3 +101,9 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Additional edge-case round-trip covered commas, embedded quotes, and a newline in description; exact duplicate context merged provenance/page values, and visual verification propagated only across the exact same code+description group.
 - Existing repository regression suite remains 51 test cases. The successful Android build run 46614976243 and successful Pages deployment run 46614976289 both correspond to app-source commit 0c9f887fa0cec88cdbda421ba19ee5fd6279a095. The later HEAD 516361fbf508bb707d7ce876b504c15f08cfc2a8 only adds project checkpoint documentation; no app source changed after those successful builds.
 - Current verified main HEAD after this checkpoint: 516361fbf508bb707d7ce876b504c15f08cfc2a8.
+
+## Offline shell review — 2026-12-01
+- Reviewed sw.js and manifest.webmanifest at current main HEAD. Service worker precaches the app shell (root, index.html, manifest, icon), uses cache-first for same-origin GET assets, falls back to cached index.html for offline navigation, and removes older cache versions under the radwan-marine- prefix on activation.
+- Current cache key is radwan-marine-v26. IMPA CSV is intentionally not part of the public static cache; catalogue records are stored separately in device IndexedDB after manual import.
+- PWA manifest uses standalone display, portrait orientation, and an SVG icon. This supports installable PWA shell behavior; physical offline behavior still requires device/browser testing after initial visit and catalogue import.
+- Android and Pages workflows remain completed successfully for app source commit 0c9f887fa0cec88cdbda421ba19ee5fd6279a095. No source code was changed during this review.
