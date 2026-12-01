@@ -1466,3 +1466,12 @@ User is Arabic-speaking and uses Android. User explicitly asked to preserve prog
 - Added four tests covering Latin accents/case/whitespace, multiword matching across fields, Arabic normalization, and page-reference search.
 - First CI attempt exposed double-escaped Unicode regex literals; corrected the source literals in app commit `375b7908b6277dccb953296ec9863f1dc8900a61`. Latest Android run `46587799474` and Pages run `46587799421` checked out this corrected commit. Android core regression test step passed (28 tests); Android packaging and Pages deployment were still running at checkpoint time. Earlier failed runs `46587675510`, `46587714213`, and `46587714094` are superseded by corrected commit; do not use their failures as current status.
 - No catalogue records, licensed IMPA text, or private source data added to public repository. Existing user-local catalogue and requisitions remain untouched.
+
+
+## Bilingual search release verified — 2026-12-01 09:33+03:30
+- Corrected app commit: `375b7908b6277dccb953296ec9863f1dc8900a61`. Documentation-only checkpoint commit follows at `c0aff14a5c26d621959d7184cdd6ab78257d8f42`.
+- The corrected source regex was checked in GitHub CI: 28/28 core tests passed. Android run `46587799474` SUCCESS; Pages run `46587799421` SUCCESS. The older intermediate runs with bad regex escaping are superseded and not release candidates.
+- Pages deploy steps all passed (tests, asset prep, configure Pages, upload, registration wait and deploy). Live URL remains `https://captainmustafaradwan1977-sudo.github.io/RADWAN-MARINE-STORES-FINDER/`.
+- Android artifact `15457937333`, ZIP size 3,767,419 bytes, expiry 2027-03-01. Downloaded and inspected; contains `app-debug.apk` size 4,128,030 bytes. APK SHA-256: `48534367295c1f4b9ec1b3304d0af51648bd4c66dacedbdb9075cd36d14c45da`. The app bundle is still a DEBUG APK, not a signed production APK; no physical-device installation/acceptance test has been done.
+- 4 additional bilingual search tests cover Latin accents/case/whitespace, multiword matching across fields, Arabic diacritic/alef/taa marbuta forms, and source-page references. Search normalization is now implemented in app code.
+- No licensed IMPA text or private catalogue data was added to the public repository. Existing device-local data remains separate and unchanged.
