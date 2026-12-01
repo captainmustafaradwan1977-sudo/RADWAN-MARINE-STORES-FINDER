@@ -470,3 +470,32 @@ test('catalogue backup CSV round-trips source metadata and verification state', 
   assert.deepEqual(JSON.parse(JSON.stringify(imported.entries)), original);
   assert.equal(imported.invalid, 0);
 });
+
+function loadArchiveRows() {
+  const start = html.indexOf('function archiveRows()');
+  const end = html.indexOf("\n$('#archiveExport').onclick", start);
+  assert.notEqual(start, -1, 'Missing archiveRows helper');
+  assert.notEqual(end, -1, 'Missing archiveRows helper boundary');
+  const sandbox = { requisitions: [{
+    id:'req-source-1',
+    title:'Monthly deck stores',
+    header:{vessel:'MV Example',port:'Sohar',dept:'Deck',reqno:'REQ-009'},
+    items:[{code:'123456',name:'Pump, seawater',qty:2,unit:'PCS'}],
+    updatedAt:'2026-12-01T06:00:00.000Z',
+    history:[{id:'event-1',type:'created',at:'2026-12-01T05:00:00.000Z',summary:'Created requisition',snapshot:{header:{vessel:'MV Example'},items:[]}}]
+  }]};
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.rows = archiveRows();', sandbox);
+  return JSON.parse(JSON.stringify(sandbox.rows));
+}
+
+test('requisition archive export includes header, every item line and full change history', () => {
+  const rows = loadArchiveRows();
+  assert.equal(rows.length, 4);
+  assert.deepEqual(rows[0].slice(0, 7), ['Record Type','Requisition ID','Title','Vessel','Port','Department','Requisition No.']);
+  assert.deepEqual(rows[1].slice(7, 11), ['123456','Pump, seawater',2,'PCS']);
+  assert.equal(rows[2][0], 'HISTORY');
+  const event = JSON.parse(rows[2][12]);
+  assert.equal(event.id, 'event-1');
+  assert.equal(event.snapshot.header.vessel, 'MV Example');
+  assert.equal(rows[3][0], undefined);
+});
