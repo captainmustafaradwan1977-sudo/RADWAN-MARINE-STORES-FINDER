@@ -14,7 +14,6 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/radwan-release.jks
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,7 +44,10 @@ jobs:
               exit 1
             fi
           done
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          KEYSTORE_PATH="$RUNNER_TEMP/radwan-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
+          echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
           test -s "$ANDROID_KEYSTORE_PATH"
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
@@ -76,7 +78,12 @@ jobs:
               """
           source = source.replace("buildTypes {", signing + "buildTypes {", 1)
           pattern = r"(buildTypes\s*\{\s*release\s*\{)"
-          source, count = re.subn(pattern, r"\1\n            signingConfig signingConfigs.release", source, count=1)
+          source, count = re.subn(
+              pattern,
+              lambda match: match.group(1) + "\\n            signingConfig signingConfigs.release",
+              source,
+              count=1,
+          )
           if count != 1:
               raise SystemExit("Could not attach the release signing configuration")
           path.write_text(source)
