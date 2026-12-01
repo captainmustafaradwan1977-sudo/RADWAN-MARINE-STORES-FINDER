@@ -48,7 +48,6 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
           test -s "$KEYSTORE_PATH"
           echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
-          test -s "$ANDROID_KEYSTORE_PATH"
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
       - name: Prepare web assets
@@ -80,7 +79,7 @@ jobs:
           pattern = r"(buildTypes\s*\{\s*release\s*\{)"
           source, count = re.subn(
               pattern,
-              lambda match: match.group(1) + "\\n            signingConfig signingConfigs.release",
+              lambda match: match.group(1) + chr(10) + "            signingConfig signingConfigs.release",
               source,
               count=1,
           )
