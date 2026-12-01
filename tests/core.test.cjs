@@ -410,3 +410,22 @@ test('empty catalogue export contains headers only and does not invent records',
   assert.equal(rows.length, 1);
   assert.equal(rows[0][0], 'impa_code');
 });
+
+function loadCatalogueExportSerializer() {
+  const start = html.indexOf('function catalogueExportRows(');
+  const end = html.indexOf('\nfunction catalogueImportRequiresConfirmation', start);
+  assert.notEqual(start, -1, 'Missing catalogue export helpers');
+  assert.notEqual(end, -1, 'Missing catalogue export helper boundary');
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.serialize = serializeCatalogueExport;', sandbox);
+  return sandbox.serialize;
+}
+
+test('catalogue CSV export uses UTF-8 BOM, CRLF and escaped CSV fields', () => {
+  const serialize = loadCatalogueExportSerializer();
+  const csv = serialize([{code:'123456',context:'Pump, "main"',source:'IMPA Edition 5.pdf',pages:'10-11',unit:'PCS',verificationStatus:'UNVERIFIED_CANDIDATE'}]);
+  assert.equal(csv.charCodeAt(0), 0xFEFF);
+  assert.match(csv, /\r\n/);
+  assert.match(csv, /"Pump, ""main"""/);
+  assert.match(csv, /UNVERIFIED_CANDIDATE/);
+});
