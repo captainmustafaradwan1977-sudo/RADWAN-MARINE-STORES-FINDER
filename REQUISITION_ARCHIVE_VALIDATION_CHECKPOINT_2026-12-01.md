@@ -78,3 +78,11 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Private import CSV size 6,563,557 bytes; SHA-256 c7d1cfe8d6e89bbf8e9be662172cb8a55199aee373c2432356af9aa77f856d41. Do not commit this file or the source catalogue data to the public GitHub repository.
 - The app importer explicitly accepts impa_code plus context/item_name, supports catalogue_page_estimate and source_file, and only labels rows visually checked when the status is VISUALLY_CHECKED_AGAINST_SOURCE_PAGE or VISUALLY_VERIFIED. Therefore this prepared CSV will import as unverified candidates and will not falsely promote OCR text to verified status.
 - Remaining data-quality work: continue source-page visual verification for candidate rows; especially short/noisy OCR contexts and ambiguous tables. Do not represent the 24,312 candidates as an authoritative or complete verified IMPA catalogue.
+
+## Import parser validation and user-facing assets — 2026-12-01
+- Ran the current app's CSV parser and normalizeCatalogueRows logic against the prepared 24,312-row private candidate CSV. Result: 24,312 parsed rows, 24,312 normalized entries, zero invalid rows, 24,312 unique codes, zero visually verified, and all 24,312 correctly remain UNVERIFIED_CANDIDATE. Leading-zero codes are preserved as strings.
+- Confirmed the app parser handles UTF-8 BOM and CRLF in this actual file; its expected required fields are present.
+- Generated a QR PNG for the verified deployed Pages URL and decoded it with a QR detector; the decoded destination exactly matches the live app URL.
+- Generated a separate maritime cover/banner image for the app's presentation assets. These are delivered as downloadable assets but have not yet been committed or wired into the app shell.
+- APK was extracted from the verified Actions artifact and copied to /mnt/data/RADWAN-MARINE-STORES-FINDER-debug.apk. Its SHA-256 is 9ad1c6f8be8fdc7f902e7dcdcbed61c74b72272dd568f26e0f1853760ba1ceb2.
+- Candidate CSV is private and remains outside the public repository. The user should import it from the app's Catalogue tab on each device/browser; browser storage is device-specific.
