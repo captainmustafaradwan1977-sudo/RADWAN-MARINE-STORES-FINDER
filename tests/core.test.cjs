@@ -532,7 +532,7 @@ function loadCatalogueImporter(options = {}) {
 
 test('catalogue importer commits the normalized catalogue only after the IndexedDB write succeeds', async () => {
   const importer = loadCatalogueImporter({ stored: [] });
-  await importer.run({ text: async () => 'impa_code,context,source_file,pdf_page\\n123456,Main pump,Book.pdf,12' });
+  await importer.run({ text: async () => 'impa_code,context,source_file,pdf_page\n123456,Main pump,Book.pdf,12' });
   assert.equal(importer.putCalls(), 1);
   assert.equal(importer.written().key, 'impa-candidates');
   assert.equal(importer.written().value[0].code, '123456');
@@ -543,7 +543,7 @@ test('catalogue importer commits the normalized catalogue only after the Indexed
 test('catalogue importer cancellation leaves the stored catalogue untouched', async () => {
   const existing = [{ code: '654321', context: 'Existing valve', verificationStatus: 'UNVERIFIED_CANDIDATE' }];
   const importer = loadCatalogueImporter({ stored: existing, confirm: false });
-  await importer.run({ text: async () => 'impa_code,context\\n123456,New pump' });
+  await importer.run({ text: async () => 'impa_code,context\n123456,New pump' });
   assert.equal(importer.putCalls(), 0);
   assert.equal(importer.items()[0].code, '654321');
   assert.match(importer.elements.get('#dataStatus').textContent, /Import cancelled/);
@@ -552,7 +552,7 @@ test('catalogue importer cancellation leaves the stored catalogue untouched', as
 test('catalogue importer reports an IndexedDB write failure without adopting uncommitted entries', async () => {
   const existing = [{ code: '654321', context: 'Existing valve', verificationStatus: 'UNVERIFIED_CANDIDATE' }];
   const importer = loadCatalogueImporter({ stored: existing, putError: new Error('QuotaExceededError') });
-  await importer.run({ text: async () => 'impa_code,context\\n123456,New pump' });
+  await importer.run({ text: async () => 'impa_code,context\n123456,New pump' });
   assert.equal(importer.putCalls(), 1);
   assert.equal(importer.items()[0].code, '654321');
   assert.match(importer.elements.get('#dataStatus').textContent, /Import failed: QuotaExceededError/);
@@ -560,7 +560,7 @@ test('catalogue importer reports an IndexedDB write failure without adopting unc
 
 test('catalogue importer rejects a CSV with no valid entries before writing', async () => {
   const importer = loadCatalogueImporter({ stored: [] });
-  await importer.run({ text: async () => 'impa_code,context\\n12A456,Invalid code' });
+  await importer.run({ text: async () => 'impa_code,context\n12A456,Invalid code' });
   assert.equal(importer.putCalls(), 0);
   assert.match(importer.elements.get('#dataStatus').textContent, /No valid six-digit IMPA entries/);
 });
