@@ -74,36 +74,7 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
       - name: Configure release signing
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          path = Path("android/app/build.gradle")
-          source = path.read_text()
-          if source.count("buildTypes {") != 1:
-              raise SystemExit("Expected exactly one Android buildTypes block")
-          signing = """signingConfigs {
-                  release {
-                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
-                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
-                  }
-              }
-              """
-          source = source.replace("buildTypes {", signing + "buildTypes {", 1)
-          pattern = r"(buildTypes\s*\{\s*release\s*\{)"
-          source, count = re.subn(
-              pattern,
-              lambda match: match.group(1) + chr(10) + "            signingConfig signingConfigs.release",
-              source,
-              count=1,
-          )
-          if count != 1:
-              raise SystemExit("Could not attach the release signing configuration")
-          path.write_text(source)
-          PY
+        run: node scripts/configure-android-release-signing.cjs android/app/build.gradle
       - name: Build signed release APK
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/radwan-release.jks
