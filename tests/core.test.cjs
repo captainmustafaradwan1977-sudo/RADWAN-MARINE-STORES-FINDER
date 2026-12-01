@@ -447,3 +447,26 @@ test('catalogue export reads the latest persisted catalogue before building its 
   assert.ok(storedRead > exportStart);
   assert.ok(exportCall > storedRead);
 });
+
+function loadCatalogueRoundTripHelpers() {
+  const start = html.indexOf('function normalizeCatalogueRows(');
+  const end = html.indexOf('\nfunction catalogueImportRequiresConfirmation', start);
+  assert.notEqual(start, -1, 'Missing catalogue normalization/export helpers');
+  assert.notEqual(end, -1, 'Missing catalogue normalization/export helper boundary');
+  const sandbox = { csvCell: value => '"' + String(value ?? '').replace(/"/g, '""') + '"' };
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.helpers = { normalizeCatalogueRows, serializeCatalogueExport };', sandbox);
+  return sandbox.helpers;
+}
+
+test('catalogue backup CSV round-trips source metadata and verification state', () => {
+  const helpers = loadCatalogueRoundTripHelpers();
+  const original = [
+    {code:'123456',context:'Main pump, seawater',source:'IMPA Edition 5.pdf',pages:'701-702',unit:'PCS',verificationStatus:'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'},
+    {code:'654321',context:'Valve, "quick closing"',source:'IMPA Edition 5.pdf',pages:'703',unit:'SET',verificationStatus:'UNVERIFIED_CANDIDATE'}
+  ];
+  const csv = helpers.serializeCatalogueExport(original);
+  const imported = helpers.normalizeCatalogueRows(parseCSV(csv));
+  assert.equal(imported.entries.length, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(imported.entries)), original);
+  assert.equal(imported.invalid, 0);
+});
