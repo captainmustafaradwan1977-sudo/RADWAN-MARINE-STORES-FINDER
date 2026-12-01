@@ -124,6 +124,8 @@ async function importCatalogueFile(file){
     if(!keys.includes('impa_code')||(!keys.includes('context')&&!keys.includes('item_name')))throw new Error('Required columns: impa_code and context or item_name.');
     const normalized=normalizeCatalogueRows(rows);
     if(!normalized.entries.length)throw new Error('No valid six-digit IMPA entries with descriptions were found.');
+    const stored=await dbGet('impa-candidates');
+    if(Array.isArray(stored))items=stored.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
     if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Replace it with '+normalized.entries.length.toLocaleString()+' imported entries? Use Export catalogue CSV to back up your current catalogue before replacing it.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
     await dbPut('impa-candidates',normalized.entries);items=normalized.entries;
     const verifiedCount=items.filter(x=>x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE').length;
@@ -134,11 +136,15 @@ async function importCatalogueFile(file){
   }catch(e){status.textContent='Import failed: '+e.message}
 }
 $('#file').addEventListener('change',e=>importCatalogueFile(e.target.files?.[0]));
-$('#catalogueExport').onclick=()=>{
-  if(!items.length){$('#dataStatus').textContent='No catalogue entries are loaded to export.';return}
-  const csv=serializeCatalogueExport(items);
-  download('RADWAN-IMPA-catalogue-backup.csv',csv);
-  $('#dataStatus').textContent='Exported '+items.length.toLocaleString()+' catalogue entries with source, page, unit and verification metadata.';
+$('#catalogueExport').onclick=async()=>{
+  try{
+    const stored=await dbGet('impa-candidates');
+    if(Array.isArray(stored))items=stored.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
+    if(!items.length){$('#dataStatus').textContent='No catalogue entries are loaded to export.';return}
+    const csv=serializeCatalogueExport(items);
+    download('RADWAN-IMPA-catalogue-backup.csv',csv);
+    $('#dataStatus').textContent='Exported '+items.length.toLocaleString()+' catalogue entries with source, page, unit and verification metadata.';
+  }catch(error){$('#dataStatus').textContent='Could not read the local catalogue for export: '+error.message}
 };
 $('#clear').onclick=async()=>{if(!confirm('Delete the locally imported catalogue from this device?'))return;try{await dbDelete('impa-candidates');items=[];$('#dataStatus').textContent='Local catalogue cleared.';$('#results').innerHTML=''}catch(e){$('#dataStatus').textContent='Could not clear catalogue: '+e.message}};
 
