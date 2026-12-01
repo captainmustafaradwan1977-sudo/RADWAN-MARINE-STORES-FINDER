@@ -416,7 +416,7 @@ function loadCatalogueExportSerializer() {
   const end = html.indexOf('\nfunction catalogueImportRequiresConfirmation', start);
   assert.notEqual(start, -1, 'Missing catalogue export helpers');
   assert.notEqual(end, -1, 'Missing catalogue export helper boundary');
-  const sandbox = {};
+  const sandbox = { csvCell: value => '"' + String(value ?? '').replace(/"/g, '""') + '"' };
   vm.runInNewContext(html.slice(start, end) + '\nglobalThis.serialize = serializeCatalogueExport;', sandbox);
   return sandbox.serialize;
 }
