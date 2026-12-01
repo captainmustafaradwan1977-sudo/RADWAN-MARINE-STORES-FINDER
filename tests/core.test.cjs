@@ -564,3 +564,47 @@ test('catalogue importer rejects a CSV with no valid entries before writing', as
   assert.equal(importer.putCalls(), 0);
   assert.match(importer.elements.get('#dataStatus').textContent, /No valid six-digit IMPA entries/);
 });
+
+
+test('archive import rejects duplicate requisition headers before creating ambiguous records', () => {
+  const ctx = loadRequisitionArchiveParser();
+  const base = Object.fromEntries(['Record Type','Requisition ID','Title','Vessel','Port','Department','Requisition No.','IMPA Code','Description','Quantity','Unit','Updated At'].map(k => [k,'']));
+  const rows = [
+    { ...base, 'Record Type':'REQUISITION', 'Requisition ID':'dup', Title:'First' },
+    { ...base, 'Record Type':'REQUISITION', 'Requisition ID':'dup', Title:'Second' }
+  ];
+  assert.throws(() => ctx.parseArchive(rows), /Duplicate requisition record/);
+});
+
+test('archive import synthesizes an explicit history event when the source has no history', () => {
+  const ctx = loadRequisitionArchiveParser();
+  const base = Object.fromEntries(['Record Type','Requisition ID','Title','Vessel','Port','Department','Requisition No.','IMPA Code','Description','Quantity','Unit','Updated At'].map(k => [k,'']));
+  const imported = ctx.parseArchive([{ ...base, 'Record Type':'REQUISITION', 'Requisition ID':'old-1', Title:'Legacy request' }]);
+  assert.equal(imported.length, 1);
+  assert.equal(imported[0].history.length, 1);
+  assert.equal(imported[0].history[0].type, 'imported');
+  assert.match(imported[0].history[0].summary, /history unavailable/);
+});
+
+test('archive import rejects malformed serialized history and unknown record types', () => {
+  const ctx = loadRequisitionArchiveParser();
+  const base = Object.fromEntries(['Record Type','Requisition ID','Title','Vessel','Port','Department','Requisition No.','IMPA Code','Description','Quantity','Unit','Updated At','Event JSON'].map(k => [k,'']));
+  const header = { ...base, 'Record Type':'REQUISITION', 'Requisition ID':'r1' };
+  const malformedHistory = { ...base, 'Record Type':'HISTORY', 'Requisition ID':'r1', 'Event JSON':'{not-json' };
+  assert.throws(() => ctx.parseArchive([header, malformedHistory]), /JSON|position|property/i);
+  const unknown = { ...base, 'Record Type':'OTHER', 'Requisition ID':'r1' };
+  assert.throws(() => ctx.parseArchive([header, unknown]), /Unknown archive record type/);
+});
+
+test('archive import assigns fresh local IDs to separate imported requisitions', () => {
+  const ctx = loadRequisitionArchiveParser();
+  const base = Object.fromEntries(['Record Type','Requisition ID','Title','Vessel','Port','Department','Requisition No.','IMPA Code','Description','Quantity','Unit','Updated At'].map(k => [k,'']));
+  const imported = ctx.parseArchive([
+    { ...base, 'Record Type':'REQUISITION', 'Requisition ID':'source-A', Title:'A' },
+    { ...base, 'Record Type':'REQUISITION', 'Requisition ID':'source-B', Title:'B' }
+  ]);
+  assert.equal(imported.length, 2);
+  assert.notEqual(imported[0].id, imported[1].id);
+  assert.notEqual(imported[0].id, 'source-A');
+  assert.notEqual(imported[1].id, 'source-B');
+});
