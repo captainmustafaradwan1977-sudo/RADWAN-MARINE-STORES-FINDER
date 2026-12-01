@@ -608,3 +608,46 @@ test('archive import assigns fresh local IDs to separate imported requisitions',
   assert.notEqual(imported[0].id, 'source-A');
   assert.notEqual(imported[1].id, 'source-B');
 });
+
+
+function loadPersistActiveRequisition(options = {}) {
+  const start = html.indexOf('function persistActiveRequisition(');
+  const end = html.indexOf('\nfunction switchRequisition', start);
+  assert.notEqual(start, -1, 'Missing active requisition persistence function');
+  assert.notEqual(end, -1, 'Missing active requisition persistence boundary');
+  const writes = [];
+  const requisition = { id: 'active-1', header: { vessel: 'Old vessel', port: '', dept: '', reqno: '' }, items: [], history: [], updatedAt: '' };
+  const sandbox = {
+    requisitions: [requisition],
+    activeReqId: 'active-1',
+    basket: [],
+    readCurrentHeader: () => ({ vessel: 'New vessel', port: '', dept: '', reqno: '' }),
+    normalizeBasket,
+    requisitionSnapshot,
+    recordRequisitionEvent: (req, type, summary) => req.history.push({ type, summary }),
+    writeStoredJSON: (key, value) => { writes.push(key); return options.failKey !== key; },
+    renderRequisitionManager: () => {},
+    renderRequisitionHistory: () => {}
+  };
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.persist = persistActiveRequisition;', sandbox);
+  return { persist: sandbox.persist, writes, requisition };
+}
+
+test('archive commit persists the requisition collection without a redundant active-ID write', () => {
+  const ctx = loadPersistActiveRequisition();
+  assert.equal(ctx.persist(false), true);
+  assert.deepEqual(ctx.writes, ['radwan-requisitions']);
+  assert.equal(ctx.requisition.header.vessel, 'New vessel');
+});
+
+test('ordinary active requisition persistence still writes both collection and active ID', () => {
+  const ctx = loadPersistActiveRequisition();
+  assert.equal(ctx.persist(), true);
+  assert.deepEqual(ctx.writes, ['radwan-requisitions', 'radwan-active-requisition']);
+});
+
+test('failed requisition collection write does not advance the active ID key', () => {
+  const ctx = loadPersistActiveRequisition({ failKey: 'radwan-requisitions' });
+  assert.equal(ctx.persist(false), false);
+  assert.deepEqual(ctx.writes, ['radwan-requisitions']);
+});
