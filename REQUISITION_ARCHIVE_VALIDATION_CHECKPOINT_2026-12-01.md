@@ -35,3 +35,14 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Physical Android installation and offline runtime testing remain unverified.
 - No signed Release build has been produced.
 - Licensed IMPA catalogue data remains excluded from the public repository and APK; authorized private CSV import is still required.
+
+## Final Android verification for this checkpoint
+- Android workflow run 46599771913 completed successfully for source commit a5e93995eb28451c5e2dee085172f691cd87e819.
+- All workflow steps completed, including the 41-test regression suite, Gradle assembleDebug and artifact upload.
+- Artifact ID: 15463466216; archive size 3,767,700 bytes; archive SHA-256 a71687aec93d393ecbb693151ca59cd6872ab8e43b3b965ec87925037edcb1bb.
+- Downloaded and inspected archive: exactly one entry, app-debug.apk (4,128,518 bytes).
+- APK SHA-256: fb5f148beeabe0244de843e31591192dc323fcac77dfc6150da5d79c904196b8.
+- Static archive inspection confirms assets/public/index.html (41,101 characters), manifest.webmanifest, sw.js, AndroidManifest.xml and classes.dex. The embedded HTML includes the catalogue importer and requisition archive parser.
+- No IMPA catalogue data file was found in the APK. This remains a Debug APK, not a signed Release build; no physical-device installation/runtime test is claimed.
+- Pages deployment run 46599771850 also completed successfully for the same source commit.
+- Main was advanced afterward by this documentation-only checkpoint update; application source and tests remain at a5e93995eb28451c5e2dee085172f691cd87e819.
