@@ -356,3 +356,20 @@ test('catalogue search includes source page references', () => {
   const h = loadCatalogueSearchHelpers();
   assert.equal(h.match({ code: '123456', context: 'Search light', source: 'IMPA Edition 5', pages: '37-12' }, '37-12'), true);
 });
+
+function loadCatalogueImportPolicy() {
+  const start = html.indexOf('function catalogueImportRequiresConfirmation(');
+  const end = html.indexOf('\nasync function importCatalogueFile(', start);
+  assert.notEqual(start, -1, 'Missing catalogue replacement policy');
+  assert.notEqual(end, -1, 'Missing catalogue replacement policy boundary');
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.requiresConfirmation = catalogueImportRequiresConfirmation;', sandbox);
+  return sandbox.requiresConfirmation;
+}
+
+test('catalogue import requires confirmation before replacing an existing catalogue', () => {
+  const requiresConfirmation = loadCatalogueImportPolicy();
+  assert.equal(requiresConfirmation(0), false);
+  assert.equal(requiresConfirmation(1), true);
+  assert.equal(requiresConfirmation(120000), true);
+});
