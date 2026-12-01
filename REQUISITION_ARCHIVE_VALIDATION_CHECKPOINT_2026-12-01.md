@@ -141,3 +141,10 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Updated IMPA_401-450_SOURCE_REVIEW_CHECKPOINT.md in commit 55d0770de13924a74e777c7c3a9122e199e9c0fe to preserve this non-sensitive reconciliation summary only.
 - The original source PDF is not currently accessible in this working turn, so no new visual verification was performed. Existing visual review record for pp.445–447 and pending merchant-flag matrix remain unchanged. No candidate was promoted to visually verified.
 - Current public main HEAD at time of this update: 55d0770de13924a74e777c7c3a9122e199e9c0fe. No app source or licensed catalogue data changed.
+
+## Page-level candidate distribution added — 2026-12-01
+- Added a page-by-page primary-page count table for logical pages 401–450 to IMPA_401-450_SOURCE_REVIEW_CHECKPOINT.md in commit bcb89dc06d649144ba1b6814e1897b6ec88a10b0.
+- The table explicitly marks the absence of first-page candidate references on pages 401, 411, 412 and 450 as an extraction coverage gap, not proof that no products exist on those pages.
+- The 109-row cluster on page 446 is flagged for careful visual review. The 543 primary-page references on pp.414–416 remain an index/section-reference queue.
+- All records remain UNVERIFIED_CANDIDATE. No production CSV, app source, or public catalogue data changed.
+- The private 1,289-row review-triage CSV remains available separately; it is not uploaded to the public repository.
