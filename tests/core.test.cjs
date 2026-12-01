@@ -429,3 +429,21 @@ test('catalogue CSV export uses UTF-8 BOM, CRLF and escaped CSV fields', () => {
   assert.match(csv, /"Pump, ""main"""/);
   assert.match(csv, /UNVERIFIED_CANDIDATE/);
 });
+
+test('catalogue import reloads persisted entries before deciding whether replacement confirmation is required', () => {
+  const importStart = html.indexOf('async function importCatalogueFile(');
+  const storedRead = html.indexOf("const stored=await dbGet('impa-candidates')", importStart);
+  const replacementCheck = html.indexOf('catalogueImportRequiresConfirmation(items.length)', importStart);
+  assert.notEqual(importStart, -1);
+  assert.ok(storedRead > importStart);
+  assert.ok(replacementCheck > storedRead);
+});
+
+test('catalogue export reads the latest persisted catalogue before building its backup', () => {
+  const exportStart = html.indexOf("$('#catalogueExport').onclick=async()=>");
+  const storedRead = html.indexOf("const stored=await dbGet('impa-candidates')", exportStart);
+  const exportCall = html.indexOf('serializeCatalogueExport(items)', exportStart);
+  assert.notEqual(exportStart, -1);
+  assert.ok(storedRead > exportStart);
+  assert.ok(exportCall > storedRead);
+});
