@@ -53,3 +53,8 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Regression tests in commit 21862a5e8b1c0fb5a2610a2d4dc45fe88bf0bf21 cover archive collection-only commit, normal two-key save behavior, and no active-ID write when the collection write fails.
 - Test suite now contains 48 test cases. The new Android and Pages workflows for commit 21862a5e8b1c0fb5a2610a2d4dc45fe88bf0bf21 were triggered; at checkpoint creation they had not yet been confirmed complete. Do not treat them as successful until final workflow status is checked.
 - The previous confirmed APK (artifact 15463466216, run 46599771913) remains the rollback reference.
+
+## Follow-up test harness correction — 2026-12-01
+- The first CI attempt for the three new persistence tests (run 46613587864, commit 21862a5e8b1c0fb5a2610a2d4dc45fe88bf0bf21) failed only in the new test harness: the isolated VM sandbox did not define the requisitionSnapshot helper. The 45 preceding tests passed.
+- Added the missing test-only helper in commit 849be5261d4d6c0f00fe0bfa87546af3fa980d97. No application behavior change was made in this correction.
+- For the corrected commit, both Pages and Android workflows passed their regression-test step. At the time this note was written, Android Gradle build and Pages deployment were still running; final success and APK upload must be checked separately.
