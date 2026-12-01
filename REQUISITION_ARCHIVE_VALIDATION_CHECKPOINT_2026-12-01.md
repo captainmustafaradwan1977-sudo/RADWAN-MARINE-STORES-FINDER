@@ -107,3 +107,9 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Current cache key is radwan-marine-v26. IMPA CSV is intentionally not part of the public static cache; catalogue records are stored separately in device IndexedDB after manual import.
 - PWA manifest uses standalone display, portrait orientation, and an SVG icon. This supports installable PWA shell behavior; physical offline behavior still requires device/browser testing after initial visit and catalogue import.
 - Android and Pages workflows remain completed successfully for app source commit 0c9f887fa0cec88cdbda421ba19ee5fd6279a095. No source code was changed during this review.
+
+## Bilingual phone setup guide added — 2026-12-01
+- Added and verified PHONE_SETUP_GUIDE_AR_EN.md at commit 7b71776b4e8e0e76f5014dfa3c25a1553d180fa7.
+- Guide covers Android PWA install, Android debug APK artifact retrieval and installation caveat, iPhone Safari Add to Home Screen, importing the private candidate CSV, unverified-candidate warnings, requisition creation, browser print-to-PDF, offline preparation, and backup/export.
+- Documentation-only change. Last verified Android APK artifact remains run 46614976243 / artifact 15470520725 (debug APK); Pages deployment remains run 46614976289. Both workflows succeeded for app source commit 0c9f887fa0cec88cdbda421ba19ee5fd6279a095. No claim that the later documentation-only HEAD was rebuilt into a new APK.
+- Latest main HEAD after guide addition: 7b71776b4e8e0e76f5014dfa3c25a1553d180fa7.
