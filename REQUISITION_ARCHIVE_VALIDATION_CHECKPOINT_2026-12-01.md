@@ -70,3 +70,11 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Extracted APK SHA-256: 9ad1c6f8be8fdc7f902e7dcdcbed61c74b72272dd568f26e0f1853760ba1ceb2.
 - No physical Android device installation/runtime test has been performed. Artifact is a debug APK, not a signed release build. Keep the previous successful APK as rollback until the user tests this one on-device.
 - The latest test suite also checks complete inline JavaScript syntax, which caught and prevented a malformed helper line break from shipping.
+
+## Private IMPA candidate CSV recovered and prepared — 2026-12-01
+- Recovered the existing private Library file RADWAN_IMPA_PRIVATE_CATALOGUE_IMPORT.csv (6,028,672 bytes) without asking the user to re-upload it.
+- Audited its actual contents: 24,312 rows, 24,312 unique six-digit codes, all rows have non-empty context, 107 distinct source-file labels, 1,847 distinct page-estimate values, and 24 rows have context shorter than 15 characters. It contains OCR/text-derived candidate records, not visually verified catalogue entries; source file has no verification_status column.
+- Created a separate device-import copy at /mnt/data/RADWAN_IMPA_CANDIDATES_UNVERIFIED.csv. Original Library file remains untouched. The copy preserves every original field and adds verification_status=UNVERIFIED_CANDIDATE to every row. Validation after writing confirms 24,312 rows, unique six-digit codes, non-empty contexts, and all rows explicitly unverified.
+- Private import CSV size 6,563,557 bytes; SHA-256 c7d1cfe8d6e89bbf8e9be662172cb8a55199aee373c2432356af9aa77f856d41. Do not commit this file or the source catalogue data to the public GitHub repository.
+- The app importer explicitly accepts impa_code plus context/item_name, supports catalogue_page_estimate and source_file, and only labels rows visually checked when the status is VISUALLY_CHECKED_AGAINST_SOURCE_PAGE or VISUALLY_VERIFIED. Therefore this prepared CSV will import as unverified candidates and will not falsely promote OCR text to verified status.
+- Remaining data-quality work: continue source-page visual verification for candidate rows; especially short/noisy OCR contexts and ambiguous tables. Do not represent the 24,312 candidates as an authoritative or complete verified IMPA catalogue.
