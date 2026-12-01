@@ -75,8 +75,8 @@ jobs:
               }
               """
           source = source.replace("buildTypes {", signing + "buildTypes {", 1)
-          pattern = r"(buildTypes\\s*\\{\\s*release\\s*\\{)"
-          source, count = re.subn(pattern, r"\\1\\n            signingConfig signingConfigs.release", source, count=1)
+          pattern = r"(buildTypes\s*\{\s*release\s*\{)"
+          source, count = re.subn(pattern, r"\1\n            signingConfig signingConfigs.release", source, count=1)
           if count != 1:
               raise SystemExit("Could not attach the release signing configuration")
           path.write_text(source)
