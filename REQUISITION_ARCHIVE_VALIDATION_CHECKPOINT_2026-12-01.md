@@ -131,3 +131,13 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - README now links to both PHONE_SETUP_GUIDE_AR_EN.md and ANDROID_RELEASE_SIGNING_AR_EN.md.
 - Latest public main HEAD at checkpoint time: 05dba0f61f41924f5110409181fa8822c0ded8e0. Changes after the validated 01e851... commit are documentation/checkpoint updates; no app source behavior changed.
 - Remaining gating item for signed Release: repository owner must create and securely add the four signing secrets, then manually run Actions → Build signed Android Release APK → Run workflow. Do not ask the user to paste secrets into chat.
+
+## IMPA 401–450 private candidate reconciliation — 2026-12-01
+- Re-audited the private Library file RADWAN_IMPA_PRIVATE_CATALOGUE_IMPORT.csv locally; the original 24,312-row CSV was not modified.
+- Whole-file structural checks: 24,312 rows, 24,312 unique code strings, every code six digits, no blank context/source/page fields, 107 source-file labels. These checks do not prove visual correctness.
+- 1,289 records are associated with IMPA Edition 5-401-450.pdf, including multi-source references; all 1,289 codes are unique within this subset.
+- Primary-page triage: 683 item-page candidates (logical pages 401–412 and 417–449), 543 section/index/reference cases (pp.413–416), and 63 cross-reference cases whose first page estimate is outside the target item-page range. Page 450 has no candidate row in the private import, consistent with its explanatory-reference role in the prior review.
+- Created a separate private file RADWAN_IMPA_401-450_REVIEW_TRIAGE_PRIVATE.csv (1,289 rows) with triage labels and verification_status=UNVERIFIED_CANDIDATE. It is not in the public GitHub repository.
+- Updated IMPA_401-450_SOURCE_REVIEW_CHECKPOINT.md in commit 55d0770de13924a74e777c7c3a9122e199e9c0fe to preserve this non-sensitive reconciliation summary only.
+- The original source PDF is not currently accessible in this working turn, so no new visual verification was performed. Existing visual review record for pp.445–447 and pending merchant-flag matrix remain unchanged. No candidate was promoted to visually verified.
+- Current public main HEAD at time of this update: 55d0770de13924a74e777c7c3a9122e199e9c0fe. No app source or licensed catalogue data changed.
