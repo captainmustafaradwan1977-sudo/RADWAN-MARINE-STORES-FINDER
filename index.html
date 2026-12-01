@@ -133,7 +133,7 @@ async function importCatalogueFile(file){
 $('#file').addEventListener('change',e=>importCatalogueFile(e.target.files?.[0]));
 $('#catalogueExport').onclick=()=>{
   if(!items.length){$('#dataStatus').textContent='No catalogue entries are loaded to export.';return}
-  const csv='\\uFEFF'+catalogueExportRows(items).map(row=>row.map(csvCell).join(',')).join('\\r\\n');
+  const csv='\uFEFF'+catalogueExportRows(items).map(row=>row.map(csvCell).join(',')).join('\r\n');
   download('RADWAN-IMPA-catalogue-backup.csv',csv);
   $('#dataStatus').textContent='Exported '+items.length.toLocaleString()+' catalogue entries with source, page, unit and verification metadata.';
 };
