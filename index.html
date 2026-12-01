@@ -64,14 +64,14 @@ async function dbDelete(key){let d=await dbOpen();return new Promise((resolve,re
 function addItem(code,name){const existing=basket.find(x=>x.code===code);if(existing){existing.qty=(Number.isSafeInteger(Number(existing.qty))&&Number(existing.qty)>0?Number(existing.qty):1)+1;$('#status').textContent='This IMPA code was already in the requisition; quantity increased instead of adding a duplicate.'}else basket.push({code,name,qty:1,unit:'PCS'});save();setTab('req')}
 function normalizeSearchText(value){
   return String(value??'').normalize('NFKD').toLocaleLowerCase()
-    .replace(/[\\u0300-\\u036f\\u0610-\\u061a\\u064b-\\u065f\\u0670\\u06d6-\\u06ed]/g,'')
-    .replace(/[\\u0640]/g,'')
-    .replace(/[\\u0622\\u0623\\u0625\\u0671]/g,'\\u0627')
-    .replace(/\\u0649/g,'\\u064a')
-    .replace(/\\u0629/g,'\\u0647')
-    .replace(/\\u0624/g,'\\u0648')
-    .replace(/\\u0626/g,'\\u064a')
-    .replace(/\\s+/g,' ').trim();
+    .replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]/g,'')
+    .replace(/[\u0640]/g,'')
+    .replace(/[آأإٱ]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/ة/g,'ه')
+    .replace(/ؤ/g,'و')
+    .replace(/ئ/g,'ي')
+    .replace(/\s+/g,' ').trim();
 }
 function catalogueSearchMatch(item,query){
   const q=normalizeSearchText(query);if(!q)return false;
