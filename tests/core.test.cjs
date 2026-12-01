@@ -709,7 +709,9 @@ test('failed archive collection write can discard staged state without mutating 
 
 
 test('application inline JavaScript parses as a complete script', () => {
-  const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
-  assert.ok(match, 'Missing inline application script');
-  assert.doesNotThrow(() => new vm.Script(match[1]), 'Application JavaScript must be syntactically valid');
+  const scriptStart = html.indexOf('<script>');
+  const scriptEnd = html.lastIndexOf('</script>');
+  assert.notEqual(scriptStart, -1, 'Missing inline application script');
+  assert.ok(scriptEnd > scriptStart, 'Missing inline application script closing tag');
+  assert.doesNotThrow(() => new vm.Script(html.slice(scriptStart + 8, scriptEnd)), 'Application JavaScript must be syntactically valid');
 });
