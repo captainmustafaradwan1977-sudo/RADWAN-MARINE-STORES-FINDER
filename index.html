@@ -105,6 +105,7 @@ function normalizeCatalogueRows(rows){
   }
   return {entries:[...grouped.values()],invalid};
 }
+function catalogueImportRequiresConfirmation(existingCount){return Number(existingCount)>0}
 async function importCatalogueFile(file){
   const status=$('#dataStatus');if(!file){status.textContent='Choose a CSV file first.';return}
   status.textContent='Reading catalogue…';
@@ -115,6 +116,7 @@ async function importCatalogueFile(file){
     if(!keys.includes('impa_code')||(!keys.includes('context')&&!keys.includes('item_name')))throw new Error('Required columns: impa_code and context or item_name.');
     const normalized=normalizeCatalogueRows(rows);
     if(!normalized.entries.length)throw new Error('No valid six-digit IMPA entries with descriptions were found.');
+    if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Replace it with '+normalized.entries.length.toLocaleString()+' imported entries? Export or back up your current catalogue before replacing it if needed.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
     await dbPut('impa-candidates',normalized.entries);items=normalized.entries;
     const verifiedCount=items.filter(x=>x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE').length;
     const uniqueCodes=new Set(items.map(x=>x.code)).size;
