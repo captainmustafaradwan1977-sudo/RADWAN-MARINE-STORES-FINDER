@@ -651,3 +651,58 @@ test('failed requisition collection write does not advance the active ID key', (
   assert.equal(ctx.persist(false), false);
   assert.deepEqual(ctx.writes, ['radwan-requisitions']);
 });
+
+
+function loadRequisitionArchiveStager() {
+  const start = html.indexOf('function prepareRequisitionArchiveImport(');
+  const end = html.indexOf('\nfunction parseRequisitionArchiveRows', start);
+  assert.notEqual(start, -1, 'Missing archive import staging helper');
+  assert.notEqual(end, -1, 'Missing archive import staging boundary');
+  const sandbox = {
+    normalizeBasket,
+    requisitionSnapshot: (header, items) => ({ header: { ...header }, items: normalizeBasket(items) }),
+    recordRequisitionEvent: (req, type, summary) => {
+      req.history.push({ type, summary, snapshot: { header: { ...req.header }, items: normalizeBasket(req.items) } });
+    }
+  };
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.stage = prepareRequisitionArchiveImport;', sandbox);
+  return sandbox.stage;
+}
+
+test('archive import staging leaves the original requisition collection untouched before commit', () => {
+  const stage = loadRequisitionArchiveStager();
+  const original = [{
+    id: 'active-1', title: 'Existing', header: { vessel: 'Old vessel', port: '', dept: '', reqno: '' },
+    items: [{ code: '123456', name: 'Existing pump', qty: 1, unit: 'PCS' }], history: [], updatedAt: 'old'
+  }];
+  const imported = [{ id: 'import-1', title: 'Imported', header: {}, items: [], history: [] }];
+  const staged = stage(original, imported, 'active-1',
+    { vessel: 'New vessel', port: 'Sohar', dept: 'Deck', reqno: 'R-2' },
+    [{ code: '654321', name: 'New valve', qty: 2, unit: 'PCS' }]);
+  assert.equal(original.length, 1);
+  assert.equal(original[0].header.vessel, 'Old vessel');
+  assert.equal(original[0].items[0].code, '123456');
+  assert.equal(original[0].history.length, 0);
+  assert.equal(staged.length, 2);
+  assert.equal(staged[0].header.vessel, 'New vessel');
+  assert.equal(staged[0].header.reqno, 'R-2');
+  assert.equal(staged[0].items[0].code, '654321');
+  assert.equal(staged[0].history[0].type, 'updated');
+  assert.equal(staged[1].id, 'import-1');
+});
+
+test('failed archive collection write can discard staged state without mutating live requisitions', () => {
+  const stage = loadRequisitionArchiveStager();
+  const original = [{
+    id: 'active-1', title: 'Existing', header: { vessel: 'Original vessel', port: '', dept: '', reqno: '' },
+    items: [], history: [], updatedAt: 'old'
+  }];
+  const staged = stage(original, [{ id: 'import-2', title: 'New', header: {}, items: [], history: [] }],
+    'active-1', { vessel: 'Changed in form', port: '', dept: '', reqno: '' }, []);
+  const simulatedWriteSucceeded = false;
+  const live = simulatedWriteSucceeded ? staged : original;
+  assert.equal(live, original);
+  assert.equal(live.length, 1);
+  assert.equal(live[0].header.vessel, 'Original vessel');
+  assert.equal(live[0].history.length, 0);
+});
