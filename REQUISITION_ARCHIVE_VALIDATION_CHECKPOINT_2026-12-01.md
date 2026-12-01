@@ -113,3 +113,9 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - Guide covers Android PWA install, Android debug APK artifact retrieval and installation caveat, iPhone Safari Add to Home Screen, importing the private candidate CSV, unverified-candidate warnings, requisition creation, browser print-to-PDF, offline preparation, and backup/export.
 - Documentation-only change. Last verified Android APK artifact remains run 46614976243 / artifact 15470520725 (debug APK); Pages deployment remains run 46614976289. Both workflows succeeded for app source commit 0c9f887fa0cec88cdbda421ba19ee5fd6279a095. No claim that the later documentation-only HEAD was rebuilt into a new APK.
 - Latest main HEAD after guide addition: 7b71776b4e8e0e76f5014dfa3c25a1553d180fa7.
+
+## Final README navigation and APK embedded-script check — 2026-12-01
+- README now links directly to PHONE_SETUP_GUIDE_AR_EN.md. Verified both files on main; documentation-only change committed as 369735123ece49355c124ed9e184ffe05ef765da.
+- Extracted assets/public/index.html from the APK artifact in the active runtime and ran Node's syntax checker against the embedded inline JavaScript. Syntax check passed. The APK embeds Capacitor appId com.radwan.marinestoresfinder and appName RADWAN MARINE STORES FINDER.
+- The APK is a debug build; no physical phone install/runtime/offline test is claimed. Binary AndroidManifest package decoding was not independently performed.
+- Current public main HEAD at time of this checkpoint: 369735123ece49355c124ed9e184ffe05ef765da. The latest source-code build/deploy validation remains run 46614976243 / 46614976289 for source commit 0c9f887fa0cec88cdbda421ba19ee5fd6279a095. Later commits changed documentation/checkpoints only, not app source.
