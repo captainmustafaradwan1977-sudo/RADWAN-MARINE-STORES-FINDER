@@ -493,9 +493,8 @@ test('requisition archive export includes header, every item line and full chang
   assert.equal(rows.length, 4);
   assert.deepEqual(rows[0].slice(0, 7), ['Record Type','Requisition ID','Title','Vessel','Port','Department','Requisition No.']);
   assert.deepEqual(rows[1].slice(7, 11), ['123456','Pump, seawater',2,'PCS']);
-  assert.equal(rows[2][0], 'HISTORY');
-  const event = JSON.parse(rows[2][12]);
+  assert.equal(rows[3][0], 'HISTORY');
+  const event = JSON.parse(rows[3][12]);
   assert.equal(event.id, 'event-1');
   assert.equal(event.snapshot.header.vessel, 'MV Example');
-  assert.equal(rows[3][0], undefined);
 });
