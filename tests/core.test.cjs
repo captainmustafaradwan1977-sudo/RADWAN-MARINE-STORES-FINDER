@@ -379,3 +379,34 @@ test('service worker cache version is advanced for the current app release', () 
   assert.match(serviceWorker, /const CACHE='radwan-marine-v25';/);
   assert.match(serviceWorker, /const CACHE_PREFIX='radwan-marine-';/);
 });
+
+function loadCatalogueExportRows() {
+  const start = html.indexOf('function catalogueExportRows(');
+  const end = html.indexOf('\nfunction catalogueImportRequiresConfirmation', start);
+  assert.notEqual(start, -1, 'Missing catalogue export helper');
+  assert.notEqual(end, -1, 'Missing catalogue export helper boundary');
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.exportRows = catalogueExportRows;', sandbox);
+  return sandbox.exportRows;
+}
+
+test('catalogue export preserves source, page, unit and verification metadata', () => {
+  const exportRows = loadCatalogueExportRows();
+  const rows = JSON.parse(JSON.stringify(exportRows([{
+    code: '123456',
+    context: 'Main pump, seawater',
+    source: 'IMPA Edition 5.pdf',
+    pages: '701-702',
+    unit: 'PCS',
+    verificationStatus: 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'
+  }])));
+  assert.deepEqual(rows[0], ['impa_code', 'context', 'source_file', 'printed_page', 'unit', 'verification_status']);
+  assert.deepEqual(rows[1], ['123456', 'Main pump, seawater', 'IMPA Edition 5.pdf', '701-702', 'PCS', 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE']);
+});
+
+test('empty catalogue export contains headers only and does not invent records', () => {
+  const exportRows = loadCatalogueExportRows();
+  const rows = JSON.parse(JSON.stringify(exportRows([])));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0][0], 'impa_code');
+});
