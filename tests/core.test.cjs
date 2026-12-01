@@ -498,3 +498,69 @@ test('requisition archive export includes header, every item line and full chang
   assert.equal(event.id, 'event-1');
   assert.equal(event.snapshot.header.vessel, 'MV Example');
 });
+
+
+function loadCatalogueImporter(options = {}) {
+  const start = html.indexOf('async function importCatalogueFile(');
+  const end = html.indexOf("\n$('#file').addEventListener", start);
+  assert.notEqual(start, -1, 'Missing catalogue importer');
+  assert.notEqual(end, -1, 'Missing catalogue importer boundary');
+  const elements = new Map();
+  for (const selector of ['#dataStatus', '#status', '#q', '#results']) {
+    elements.set(selector, { textContent: '', value: '', innerHTML: '' });
+  }
+  let putCalls = 0;
+  let written = null;
+  const sandbox = {
+    $: selector => elements.get(selector),
+    parseCSV,
+    normalizeCatalogueRows: loadCatalogueNormalizer(),
+    catalogueImportRequiresConfirmation: count => Number(count) > 0,
+    dbGet: async () => options.stored,
+    dbPut: async (key, value) => {
+      putCalls++;
+      if (options.putError) throw options.putError;
+      written = { key, value: JSON.parse(JSON.stringify(value)) };
+    },
+    window: { confirm: () => options.confirm !== false },
+    items: []
+  };
+  vm.runInNewContext(html.slice(start, end) +
+    '\nglobalThis.runImport = importCatalogueFile; globalThis.currentItems = () => items;', sandbox);
+  return { run: sandbox.runImport, items: sandbox.currentItems, elements, putCalls: () => putCalls, written: () => written };
+}
+
+test('catalogue importer commits the normalized catalogue only after the IndexedDB write succeeds', async () => {
+  const importer = loadCatalogueImporter({ stored: [] });
+  await importer.run({ text: async () => 'impa_code,context,source_file,pdf_page\\n123456,Main pump,Book.pdf,12' });
+  assert.equal(importer.putCalls(), 1);
+  assert.equal(importer.written().key, 'impa-candidates');
+  assert.equal(importer.written().value[0].code, '123456');
+  assert.equal(importer.items()[0].context, 'Main pump');
+  assert.match(importer.elements.get('#dataStatus').textContent, /Imported 1 entries/);
+});
+
+test('catalogue importer cancellation leaves the stored catalogue untouched', async () => {
+  const existing = [{ code: '654321', context: 'Existing valve', verificationStatus: 'UNVERIFIED_CANDIDATE' }];
+  const importer = loadCatalogueImporter({ stored: existing, confirm: false });
+  await importer.run({ text: async () => 'impa_code,context\\n123456,New pump' });
+  assert.equal(importer.putCalls(), 0);
+  assert.equal(importer.items()[0].code, '654321');
+  assert.match(importer.elements.get('#dataStatus').textContent, /Import cancelled/);
+});
+
+test('catalogue importer reports an IndexedDB write failure without adopting uncommitted entries', async () => {
+  const existing = [{ code: '654321', context: 'Existing valve', verificationStatus: 'UNVERIFIED_CANDIDATE' }];
+  const importer = loadCatalogueImporter({ stored: existing, putError: new Error('QuotaExceededError') });
+  await importer.run({ text: async () => 'impa_code,context\\n123456,New pump' });
+  assert.equal(importer.putCalls(), 1);
+  assert.equal(importer.items()[0].code, '654321');
+  assert.match(importer.elements.get('#dataStatus').textContent, /Import failed: QuotaExceededError/);
+});
+
+test('catalogue importer rejects a CSV with no valid entries before writing', async () => {
+  const importer = loadCatalogueImporter({ stored: [] });
+  await importer.run({ text: async () => 'impa_code,context\\n12A456,Invalid code' });
+  assert.equal(importer.putCalls(), 0);
+  assert.match(importer.elements.get('#dataStatus').textContent, /No valid six-digit IMPA entries/);
+});
