@@ -58,3 +58,15 @@ The initial catalogue-import test attempt failed because the test fixtures encod
 - The first CI attempt for the three new persistence tests (run 46613587864, commit 21862a5e8b1c0fb5a2610a2d4dc45fe88bf0bf21) failed only in the new test harness: the isolated VM sandbox did not define the requisitionSnapshot helper. The 45 preceding tests passed.
 - Added the missing test-only helper in commit 849be5261d4d6c0f00fe0bfa87546af3fa980d97. No application behavior change was made in this correction.
 - For the corrected commit, both Pages and Android workflows passed their regression-test step. At the time this note was written, Android Gradle build and Pages deployment were still running; final success and APK upload must be checked separately.
+
+## Rollback-safe archive restore and Android artifact verified — 2026-12-01
+- Final source HEAD before this checkpoint: 0c9f887fa0cec88cdbda421ba19ee5fd6279a095.
+- Archive restore now stages a deep-copied requisition collection with the current form/header and basket applied to the active requisition, then writes the staged collection once. The live in-memory collection is swapped only after storage confirms success. If storage fails, the existing collection remains unchanged. Existing history is retained and an update event is recorded only when the active requisition differs.
+- Added regression coverage for staged import leaving live state unchanged before commit, rollback behavior after simulated write failure, and full inline application JavaScript syntax. Current test file contains 51 test cases.
+- Verified Android workflow run 46614976243 completed successfully for HEAD 0c9f887fa0cec88cdbda421ba19ee5fd6279a095. All workflow steps passed: regression tests, Capacitor sync, Gradle assembleDebug, APK upload.
+- Verified GitHub Pages deployment run 46614976289 completed successfully for the same HEAD.
+- Android artifact: ID 15470520725, RADWAN-MARINE-STORES-FINDER-Android-APK, ZIP size 3,767,828 bytes, ZIP SHA-256 b88130339849358ed4aef92178b936d2605e439d22c975f082b9bdfdb2995d5d, expiry 2027-03-01T09:17:26Z. Artifact contains one app-debug.apk (4,128,726 bytes). Extracted APK ZIP inspection confirms AndroidManifest.xml, six DEX files, and packaged assets/public/index.html, manifest.webmanifest, sw.js, and icon.
+- Capacitor config declares application ID com.radwan.marinestoresfinder, app name RADWAN MARINE STORES FINDER. This was read from source config; the binary manifest package ID has not yet been independently decoded in this environment.
+- Extracted APK SHA-256: 9ad1c6f8be8fdc7f902e7dcdcbed61c74b72272dd568f26e0f1853760ba1ceb2.
+- No physical Android device installation/runtime test has been performed. Artifact is a debug APK, not a signed release build. Keep the previous successful APK as rollback until the user tests this one on-device.
+- The latest test suite also checks complete inline JavaScript syntax, which caught and prevented a malformed helper line break from shipping.
