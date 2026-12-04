@@ -16,7 +16,23 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function parseCSV(t){if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);let rows=[],row=[],value='',quoted=false,closed=false;for(let i=0;i<t.length;i++){const ch=t[i];if(quoted){if(ch==='"'&&t[i+1]==='"'){value+='"';i++}else if(ch==='"'){quoted=false;closed=true}else value+=ch;continue}if(closed&&ch!==','&&ch!=='\r'&&ch!=='\n'&&ch!==' '&&ch!=='\t')throw new Error('Invalid character after a quoted CSV field.');if(ch==='"'){if(value.length)throw new Error('Unexpected quote inside an unquoted CSV field.');quoted=true;closed=false}else if(ch===','){row.push(value);value='';closed=false}else if(ch==='\n'){row.push(value);rows.push(row);row=[];value='';closed=false}else if(ch==='\r'){if(t[i+1]==='\n')continue;row.push(value);rows.push(row);row=[];value='';closed=false}else{value+=ch}}if(quoted)throw new Error('CSV has an unclosed quoted field.');if(value.length||row.length){row.push(value);rows.push(row)}if(!rows.length)return [];const headers=rows.shift().map((x,i)=>i===0?x.replace(/^\uFEFF/,'').trim():x.trim());if(headers.some(x=>!x))throw new Error('CSV contains an empty column name.');if(new Set(headers).size!==headers.length)throw new Error('CSV contains duplicate column names.');return rows.filter(r=>r.some(v=>v!=='')).map((r,i)=>{if(r.length>headers.length)throw new Error('CSV row '+(i+2)+' has more fields than the header.');return Object.fromEntries(headers.map((k,j)=>[k,r[j]??'']))})}
 function setTab(id){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-$('#language').onclick=()=>{arabic=!arabic;document.documentElement.lang=arabic?'ar':'en';document.querySelectorAll('[data-en]').forEach(e=>{let label=e.dataset[arabic?'ar':'en'];let count=e.querySelector('#count');if(count){let first=[...e.childNodes].find(n=>n.nodeType===3);if(first)first.textContent=label+' ';else e.insertBefore(document.createTextNode(label+' '),count)}else e.textContent=label});$('#language').textContent=arabic?'English':'عربي'};
+function setLocalizedText(element,label){
+  const textNode=[...element.childNodes].find(node=>node.nodeType===3);
+  if(textNode){textNode.textContent=label+' ';return}
+  element.insertBefore(document.createTextNode(label+' '),element.firstChild);
+}
+function applyLanguage(useArabic){
+  arabic=Boolean(useArabic);
+  const language=arabic?'ar':'en';
+  document.documentElement.lang=language;
+  document.documentElement.dir=arabic?'rtl':'ltr';
+  document.body.dir=arabic?'rtl':'ltr';
+  document.querySelectorAll('[data-en][data-ar]').forEach(element=>{
+    setLocalizedText(element,element.dataset[language]);
+  });
+  $('#language').textContent=arabic?'English':'عربي';
+}
+$('#language').onclick=()=>applyLanguage(!arabic);
 function save(){const legacy=writeStoredJSON('radwan-basket',basket),collection=persistActiveRequisition();$('#count').textContent=basket.length;renderBasket();if(!legacy||!collection)$('#status').textContent='Browser storage unavailable: requisition changes remain only in memory until storage is restored.';return legacy&&collection}
 function saveHeader(){const legacy=writeStoredJSON('radwan-header',readCurrentHeader()),collection=persistActiveRequisition();if(!legacy||!collection)$('#status').textContent='Browser storage unavailable: header changes may not persist.';return legacy&&collection}
 ['vessel','port','dept','reqno'].forEach(id=>$('#'+id).addEventListener('input',saveHeader));
