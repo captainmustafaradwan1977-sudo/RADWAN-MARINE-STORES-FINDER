@@ -761,7 +761,7 @@ test('print stylesheet formats the requisition for A4 and exposes print-only hea
 });
 
 test('service worker uses the cached app shell when offline navigation fails', () => {
-  assert.match(serviceWorker, /if\\(request\\.mode==='navigate'\\) return \\(await caches\\.match\\('\.\\/index\\.html'\\)\\)\\|\\|Response\\.error\\(\\)/);
+  assert.ok(serviceWorker.includes("if(request.mode==='navigate') return (await caches.match('./index.html'))||Response.error()"));
   assert.match(serviceWorker, /cache\\.addAll\\(ASSETS\\)/);
   assert.match(serviceWorker, /self\\.clients\\.claim\\(\\)/);
 });
