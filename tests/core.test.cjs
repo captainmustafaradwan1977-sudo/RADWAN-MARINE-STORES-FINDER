@@ -358,6 +358,18 @@ test('catalogue search includes source page references', () => {
   assert.equal(h.match({ code: '123456', context: 'Search light', source: 'IMPA Edition 5', pages: '37-12' }, '37-12'), true);
 });
 
+test('verified catalogue claims are detected case-insensitively for an import warning', () => {
+  const start = html.indexOf('function catalogueHasVerifiedClaims(');
+  const end = html.indexOf('\\nasync function importCatalogueFile(', start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\\nglobalThis.hasClaims = catalogueHasVerifiedClaims;', sandbox);
+  assert.equal(sandbox.hasClaims([{verification_status:'VISUALLY_VERIFIED'}]), true);
+  assert.equal(sandbox.hasClaims([{verification_status:'unverified_candidate'}]), false);
+  assert.equal(sandbox.hasClaims([{verification_status:''}]), false);
+});
+
 function loadCatalogueImportPolicy() {
   const start = html.indexOf('function catalogueImportRequiresConfirmation(');
   const end = html.indexOf('\nasync function importCatalogueFile(', start);
@@ -516,6 +528,7 @@ function loadCatalogueImporter(options = {}) {
     parseCSV,
     normalizeCatalogueRows: loadCatalogueNormalizer(),
     catalogueImportRequiresConfirmation: count => Number(count) > 0,
+    catalogueHasVerifiedClaims: rows => (rows||[]).some(row => ['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED'].includes(String(row.verification_status||'').trim().toUpperCase())),
     dbGet: async () => options.stored,
     dbPut: async (key, value) => {
       putCalls++;
@@ -538,6 +551,21 @@ test('catalogue importer commits the normalized catalogue only after the Indexed
   assert.equal(importer.written().value[0].code, '123456');
   assert.equal(importer.items()[0].context, 'Main pump');
   assert.match(importer.elements.get('#dataStatus').textContent, /Imported 1 entries/);
+});
+
+test('catalogue importer asks for visual-verification attestation before accepting verified labels', async () => {
+  const importer = loadCatalogueImporter({ stored: [], confirm: false });
+  await importer.run({ text: async () => 'impa_code,context,verification_status\\n123456,Main pump,VISUALLY_VERIFIED' });
+  assert.equal(importer.putCalls(), 0);
+  assert.match(importer.elements.get('#dataStatus').textContent, /verified rows were not attested/i);
+});
+
+test('catalogue importer accepts explicitly attested verified rows and reports their status', async () => {
+  const importer = loadCatalogueImporter({ stored: [], confirm: true });
+  await importer.run({ text: async () => 'impa_code,context,verification_status\\n123456,Main pump,VISUALLY_VERIFIED' });
+  assert.equal(importer.putCalls(), 1);
+  assert.equal(importer.items()[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.match(importer.elements.get('#dataStatus').textContent, /1 visually checked/);
 });
 
 test('catalogue importer cancellation leaves the stored catalogue untouched', async () => {
