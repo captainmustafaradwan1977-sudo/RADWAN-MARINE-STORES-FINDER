@@ -289,18 +289,24 @@ test('catalogue import preserves distinct descriptions sharing the same IMPA cod
   assert.equal(new Set(result.entries.map(x => x.code)).size, 1);
 });
 
-test('catalogue import merges exact duplicate entries without losing provenance or verification', () => {
+test('catalogue import merges exact duplicates but only preserves visual verification when every source row is verified', () => {
   const normalize = loadCatalogueNormalizer();
-  const result = normalize([
-    { impa_code: '123456', context: '  Ball valve DN50 ', source_file: 'A.pdf', pdf_page: '10' },
-    { impa_code: '123456', context: 'ball valve dn50', source_file: 'B.pdf', pdf_page: '11', verification_status: 'VISUALLY_VERIFIED', unit: 'PCS' }
+  const mixed = normalize([
+    { impa_code: '123456', context: '  Ball valve DN50 ', source_file: 'A.pdf', pdf_page: '10', verification_status: 'VISUALLY_VERIFIED' },
+    { impa_code: '123456', context: 'ball valve dn50', source_file: 'B.pdf', pdf_page: '11', unit: 'PCS' }
   ]);
-  assert.equal(result.entries.length, 1);
-  assert.equal(result.entries[0].context, 'Ball valve DN50');
-  assert.equal(result.entries[0].source, 'A.pdf | B.pdf');
-  assert.equal(result.entries[0].pages, '10 | 11');
-  assert.equal(result.entries[0].unit, 'PCS');
-  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(mixed.entries.length, 1);
+  assert.equal(mixed.entries[0].context, 'Ball valve DN50');
+  assert.equal(mixed.entries[0].source, 'A.pdf | B.pdf');
+  assert.equal(mixed.entries[0].pages, '10 | 11');
+  assert.equal(mixed.entries[0].unit, 'PCS');
+  assert.equal(mixed.entries[0].verificationStatus, 'UNVERIFIED_CANDIDATE');
+
+  const allVerified = normalize([
+    { impa_code: '654321', context: '  Gate valve DN50 ', source_file: 'A.pdf', verification_status: 'VISUALLY_VERIFIED' },
+    { impa_code: '654321', context: 'gate valve dn50', source_file: 'B.pdf', verification_status: 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE' }
+  ]);
+  assert.equal(allVerified.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
 });
 
 test('catalogue import skips malformed codes and blank descriptions', () => {
