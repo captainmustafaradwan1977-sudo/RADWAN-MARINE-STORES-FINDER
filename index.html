@@ -131,6 +131,7 @@ function serializeCatalogueExport(entries){
   return '\uFEFF'+catalogueExportRows(entries).map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
 function catalogueImportRequiresConfirmation(existingCount){return Number(existingCount)>0}
+function catalogueHasVerifiedClaims(rows){return (rows||[]).some(row=>['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED'].includes(String(row.verification_status||'').trim().toUpperCase()))}
 async function importCatalogueFile(file){
   const status=$('#dataStatus');if(!file){status.textContent='Choose a CSV file first.';return}
   status.textContent='Reading catalogue…';
@@ -141,6 +142,7 @@ async function importCatalogueFile(file){
     if(!keys.includes('impa_code')||(!keys.includes('context')&&!keys.includes('item_name')))throw new Error('Required columns: impa_code and context or item_name.');
     const normalized=normalizeCatalogueRows(rows);
     if(!normalized.entries.length)throw new Error('No valid six-digit IMPA entries with descriptions were found.');
+    if(catalogueHasVerifiedClaims(rows)&&!window.confirm('VERIFICATION WARNING: This CSV claims that some rows were visually checked. Continue only if EVERY row carrying a verified status was individually compared with the original IMPA source page, including the exact code, description, specification and unit. OCR or extracted text alone is NOT visual verification. Continue importing these verified labels?')){status.textContent='Import cancelled. The catalogue was not changed because verified rows were not attested.';return}
     const stored=await dbGet('impa-candidates');
     if(Array.isArray(stored))items=stored.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
     if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Replace it with '+normalized.entries.length.toLocaleString()+' imported entries? Use Export catalogue CSV to back up your current catalogue before replacing it.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
