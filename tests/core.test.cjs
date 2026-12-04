@@ -751,17 +751,18 @@ test('requisition print action copies all header fields and opens the browser pr
 });
 
 test('print stylesheet formats the requisition for A4 and exposes print-only header metadata', () => {
-  assert.match(html, /@media print\\{@page\\{size:A4/);
-  assert.match(html, /\\.print-only\\{display:block!important\\}/);
-  assert.match(html, /\\.hero,\\.tabs,\\.no-print,\\.footer\\{display:none!important\\}/);
+  assert.ok(html.includes('@media print{@page{size:A4'));
+  assert.ok(html.includes('.print-only{display:block!important}'));
+  assert.ok(html.includes('.hero,.tabs,.no-print,.footer{display:none!important}'));
   for (const id of ['printVessel', 'printPort', 'printDept', 'printReqNo', 'printDate']) {
-    assert.match(html, new RegExp('id="' + id + '"'));
+    assert.ok(html.includes('id="' + id + '"'));
   }
-  assert.match(html, /id="print"[^>]*>Print \/ Save PDF/);
+  assert.ok(html.includes('id="print"'));
+  assert.ok(html.includes('Print / Save PDF'));
 });
 
 test('service worker uses the cached app shell when offline navigation fails', () => {
   assert.ok(serviceWorker.includes("if(request.mode==='navigate') return (await caches.match('./index.html'))||Response.error()"));
-  assert.match(serviceWorker, /cache\\.addAll\\(ASSETS\\)/);
-  assert.match(serviceWorker, /self\\.clients\\.claim\\(\\)/);
+  assert.ok(serviceWorker.includes('cache.addAll(ASSETS)'));
+  assert.ok(serviceWorker.includes('self.clients.claim()'));
 });
