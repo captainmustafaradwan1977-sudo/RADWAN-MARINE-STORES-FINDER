@@ -715,3 +715,53 @@ test('application inline JavaScript parses as a complete script', () => {
   assert.ok(scriptEnd > scriptStart, 'Missing inline application script closing tag');
   assert.doesNotThrow(() => new vm.Script(html.slice(scriptStart + 8, scriptEnd)), 'Application JavaScript must be syntactically valid');
 });
+
+
+test('requisition print action copies all header fields and opens the browser print dialog', () => {
+  const start = html.indexOf("$('#print').onclick=");
+  const end = html.indexOf("\n$('#csv').onclick=", start);
+  assert.notEqual(start, -1, 'Missing requisition print action');
+  assert.notEqual(end, -1, 'Missing requisition print action boundary');
+  const values = {
+    '#print': {},
+    '#vessel': { value: 'MV RADWAN' },
+    '#port': { value: 'Sohar' },
+    '#dept': { value: 'Deck' },
+    '#reqno': { value: 'REQ-2026-12' },
+    '#printVessel': { textContent: '' },
+    '#printPort': { textContent: '' },
+    '#printDept': { textContent: '' },
+    '#printReqNo': { textContent: '' },
+    '#printDate': { textContent: '' }
+  };
+  let printCalls = 0;
+  const sandbox = {
+    $: selector => values[selector],
+    window: { print: () => { printCalls++; } },
+    Date
+  };
+  vm.runInNewContext(html.slice(start, end), sandbox);
+  values['#print'].onclick();
+  assert.equal(values['#printVessel'].textContent, 'MV RADWAN');
+  assert.equal(values['#printPort'].textContent, 'Sohar');
+  assert.equal(values['#printDept'].textContent, 'Deck');
+  assert.equal(values['#printReqNo'].textContent, 'REQ-2026-12');
+  assert.notEqual(values['#printDate'].textContent, '');
+  assert.equal(printCalls, 1);
+});
+
+test('print stylesheet formats the requisition for A4 and exposes print-only header metadata', () => {
+  assert.match(html, /@media print\\{@page\\{size:A4/);
+  assert.match(html, /\\.print-only\\{display:block!important\\}/);
+  assert.match(html, /\\.hero,\\.tabs,\\.no-print,\\.footer\\{display:none!important\\}/);
+  for (const id of ['printVessel', 'printPort', 'printDept', 'printReqNo', 'printDate']) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  assert.match(html, /id="print"[^>]*>Print \/ Save PDF/);
+});
+
+test('service worker uses the cached app shell when offline navigation fails', () => {
+  assert.match(serviceWorker, /if\\(request\\.mode==='navigate'\\) return \\(await caches\\.match\\('\.\\/index\\.html'\\)\\)\\|\\|Response\\.error\\(\\)/);
+  assert.match(serviceWorker, /cache\\.addAll\\(ASSETS\\)/);
+  assert.match(serviceWorker, /self\\.clients\\.claim\\(\\)/);
+});
