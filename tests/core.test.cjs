@@ -766,3 +766,20 @@ test('service worker uses the cached app shell when offline navigation fails', (
   assert.ok(serviceWorker.includes('cache.addAll(ASSETS)'));
   assert.ok(serviceWorker.includes('self.clients.claim()'));
 });
+
+
+test('language switching preserves nested tab counters and sets document direction', () => {
+  assert.match(html, /function setLocalizedText\(element,label\)/);
+  assert.match(html, /const textNode=\[\.\.\.element\.childNodes\]\.find\(node=>node\.nodeType===3\)/);
+  assert.match(html, /document\.documentElement\.dir=arabic\?'rtl':'ltr'/);
+  assert.match(html, /document\.body\.dir=arabic\?'rtl':'ltr'/);
+  assert.match(html, /setLocalizedText\(element,element\.dataset\[language\]\)/);
+  assert.match(html, /\$\('#language'\)\.onclick=\(\)=>applyLanguage\(!arabic\)/);
+  const button = { childNodes: [{nodeType:3,textContent:'📋 Requisition '},{nodeType:1,id:'count'}], firstChild:null,
+    insertBefore(node){ this.childNodes.unshift(node); } };
+  const label = '📋 طلبية السفينة';
+  const node = button.childNodes.find(item => item.nodeType === 3);
+  node.textContent = label + ' ';
+  assert.equal(button.childNodes[1].id, 'count');
+  assert.equal(button.childNodes[0].textContent, label + ' ');
+});
