@@ -14,7 +14,7 @@ Android PWA:
 Android APK:
 - The current GitHub Actions build is a **debug APK**, not a signed release.
 - Download the APK artifact from the successful Build Android APK workflow run:
-  https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/46614976243
+  https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/47489212943
 - Extract the APK from the downloaded artifact ZIP, then open it on the Android device and follow Android's installation prompts. Android may require permission to install apps from that source.
 - This build has passed the automated build and regression workflow, but has not yet been physically installed and tested on the user's phone.
 
