@@ -14,7 +14,7 @@ Android PWA:
 Android APK:
 - The current GitHub Actions build is a **debug APK**, not a signed release.
 - Download the APK artifact from the successful Build Android APK workflow run:
-  https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/47489212943
+  https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/47632741126
 - Extract the APK from the downloaded artifact ZIP, then open it on the Android device and follow Android's installation prompts. Android may require permission to install apps from that source.
 - This build has passed the automated build and regression workflow, but has not yet been physically installed and tested on the user's phone.
 
@@ -32,8 +32,8 @@ iPhone:
 4. Do not clear browser/site storage after import unless you have an exported backup.
 
 Important:
-- The supplied file contains 24,312 OCR/text-derived candidate records.
-- All 24,312 rows are explicitly labelled `UNVERIFIED_CANDIDATE`.
+- The private extraction CSV contains 24,312 OCR/text-derived candidate records. A separate 1,757-row visually verified sample CSV is also present in the user's Library, covering earlier pipe-fitting pages; it is not the full IMPA catalogue and is not bundled in the public app.
+- All 24,312 extraction rows are explicitly labelled `UNVERIFIED_CANDIDATE`; do not relabel them as verified.
 - These are not a verified or authoritative IMPA catalogue. Check the original IMPA page before ordering.
 - Import the file separately on each phone/browser. The catalogue is not synchronized between devices and is not embedded in the public APK/PWA.
 - The app asks for confirmation before replacing an existing catalogue. Export a catalogue backup first if you have made changes.
@@ -65,9 +65,9 @@ PDF generation uses the device/browser print-to-PDF flow; it is not a server-gen
 
 ## Current verification status | حالة التحقق الحالية
 
-- Automated regression tests: 51 passed in the latest verified workflow.
-- Android debug APK build: successful.
-- GitHub Pages deployment: successful.
+- Automated regression tests: 60 test cases are present and the latest verified workflow completed successfully.
+- Android debug APK build: successful on commit `ba3f0a15c6e198ee4ea47395c2730c878b0ba4e7`; artifact ID `15980024868` (5,645,854 bytes; expires 2027-03-06T09:22:10Z at time of build).
+- GitHub Pages deployment: successful on the same application source commit.
 - APK archive inspected; embedded Capacitor app ID: `com.radwan.marinestoresfinder`.
 - Physical Android installation/runtime and offline device tests: not yet completed.
 - Signed Android release APK and native iOS IPA: not yet available.
