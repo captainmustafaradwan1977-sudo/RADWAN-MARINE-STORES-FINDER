@@ -24,7 +24,14 @@ async function main() {
       .png()
       .toFile(path.join(outputDir, target.name));
   }
-  console.log('Generated PWA/iOS icons:', targets.map(x => x.name).join(', '));
+
+  const nativeDir = path.resolve('assets');
+  await fs.mkdir(nativeDir, { recursive: true });
+  await sharp(Buffer.from(source)).resize(1024, 1024, { fit: 'contain' }).png()
+    .toFile(path.join(nativeDir, 'icon-only.png'));
+  await sharp(Buffer.from(source)).resize(2732, 2732, { fit: 'contain', background: '#082b4c' }).png()
+    .toFile(path.join(nativeDir, 'splash.png'));
+  console.log('Generated web and native icon source assets.');
 }
 
 main().catch(error => {
