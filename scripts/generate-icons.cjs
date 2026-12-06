@@ -7,14 +7,15 @@ const sharp = require('sharp');
 async function main() {
   const outputDir = path.resolve(process.argv[2] || 'www');
   const source = await fs.readFile(path.resolve('icon.svg'), 'utf8');
-  const fullBleed = source.replace('rx="104"', 'rx="0"');
-  if (fullBleed === source) throw new Error('Could not prepare the full-bleed maskable icon.');
+  const background = source.replace('rx="104"', 'rx="0"');
+  if (background === source) throw new Error('Could not prepare the full-bleed icon background.');
+  const fullBleed = background.replace('<circle cx="256"', '<g transform="translate(46.08 46.08) scale(0.82)"><circle cx="256"').replace('</svg>', '</g></svg>');
 
   const targets = [
     { name: 'icon-192.png', size: 192, svg: source },
     { name: 'icon-512.png', size: 512, svg: source },
     { name: 'icon-maskable-512.png', size: 512, svg: fullBleed },
-    { name: 'apple-touch-icon.png', size: 180, svg: source }
+    { name: 'apple-touch-icon.png', size: 180, svg: background }
   ];
 
   await fs.mkdir(outputDir, { recursive: true });
