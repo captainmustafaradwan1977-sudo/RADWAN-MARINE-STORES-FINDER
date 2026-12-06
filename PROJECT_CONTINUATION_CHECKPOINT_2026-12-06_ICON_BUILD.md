@@ -37,3 +37,10 @@
   - Android debug build run 47632139174: https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/47632139174
 - At checkpoint time, Pages was waiting and APK build was queued; neither new run is yet confirmed successful.
 - Previous debug APK run 47631581562 succeeded; do not confuse its artifact with a build from this newer service-worker commit.
+
+## Cache-version regression test correction — 2026-12-06
+- The v29 service-worker update correctly triggered workflows, but both workflows failed at the existing core regression test because it still asserted the old v28 cache constant.
+- Corrected `tests/core.test.cjs` to expect `radwan-marine-v29`.
+- Test correction commit: ba3f0a15c6e198ee4ea47395c2730c878b0ba4e7.
+- New Pages deployment run 47632741160 and Android build run 47632741126 were queued for the corrected commit; their outcomes were not yet confirmed at checkpoint time.
+- The previous v29-only commit did not deploy and must not be treated as live.
