@@ -26,17 +26,17 @@ iPhone:
 
 ## 2. Import the private catalogue | استيراد كتالوج IMPA الخاص
 
-1. Save the supplied file `RADWAN_IMPA_CANDIDATES_UNVERIFIED.csv` to the phone.
+1. Save the verified sample file `RADWAN_IMPA_VERIFIED_IMPORT_163.csv` to the phone. Use the download link supplied in the ChatGPT project conversation.
 2. Open RADWAN and select the **Catalogue** tab.
 3. Choose the CSV file and wait for the import confirmation.
 4. Do not clear browser/site storage after import unless you have an exported backup.
 
 Important:
-- The private extraction CSV contains 24,312 OCR/text-derived candidate records. A separate visually verified CSV was inspected directly: it contains 163 rows (163 unique codes), all marked `VISUALLY_VERIFIED`, from `IMPA Edition 5-1001-1050.pdf`, catalogue pages 1012–1016 (printed pages 73-2 to 73-6). It is a small pipe-fitting sample, not the full IMPA catalogue, and is not bundled in the public app.
-- All 24,312 extraction rows are explicitly labelled `UNVERIFIED_CANDIDATE`; do not relabel them as verified.
+- The supplied `RADWAN_IMPA_VERIFIED_IMPORT_163.csv` contains 163 rows (163 unique codes), all individually visually verified against `IMPA Edition 5-1001-1050.pdf`, catalogue pages 1012–1016 (printed pages 73-2 to 73-6). Item size and finish are retained in the description field, and unit/source/page/status are separate columns. It is a limited pipe-fitting sample, not the full IMPA catalogue, and is not bundled in the public app.
+- A separate 24,312-row extraction dataset consists of OCR/text-derived candidates labelled `UNVERIFIED_CANDIDATE`; do not import or relabel it as verified for normal ordering.
 - These are not a verified or authoritative IMPA catalogue. Check the original IMPA page before ordering.
 - Import the file separately on each phone/browser. The catalogue is not synchronized between devices and is not embedded in the public APK/PWA.
-- The app asks for confirmation before replacing an existing catalogue. Export a catalogue backup first if you have made changes.
+- The app import currently replaces the catalogue stored on that device. Export a catalogue backup first if it already contains entries you need to keep. Import the 163-row sample only if you intend to use it as the device's current catalogue.
 
 ## 3. Search and create a requisition | البحث وإنشاء طلبية
 
