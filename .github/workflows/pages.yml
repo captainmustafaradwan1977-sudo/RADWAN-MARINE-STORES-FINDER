@@ -9,6 +9,7 @@ on:
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
+      - 'scripts/generate-icons.cjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -33,6 +34,8 @@ jobs:
           node-version: 22
       - name: Run core regression tests
         run: npm test
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
       - name: Prepare web assets
         run: npm run build
       - name: Configure Pages
