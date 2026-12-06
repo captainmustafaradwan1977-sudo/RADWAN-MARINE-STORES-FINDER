@@ -32,7 +32,7 @@ iPhone:
 4. Do not clear browser/site storage after import unless you have an exported backup.
 
 Important:
-- The private extraction CSV contains 24,312 OCR/text-derived candidate records. A separate 1,757-row visually verified sample CSV is also present in the user's Library, covering earlier pipe-fitting pages; it is not the full IMPA catalogue and is not bundled in the public app.
+- The private extraction CSV contains 24,312 OCR/text-derived candidate records. A separate visually verified CSV was inspected directly: it contains 163 rows (163 unique codes), all marked `VISUALLY_VERIFIED`, from `IMPA Edition 5-1001-1050.pdf`, catalogue pages 1012–1016 (printed pages 73-2 to 73-6). It is a small pipe-fitting sample, not the full IMPA catalogue, and is not bundled in the public app.
 - All 24,312 extraction rows are explicitly labelled `UNVERIFIED_CANDIDATE`; do not relabel them as verified.
 - These are not a verified or authoritative IMPA catalogue. Check the original IMPA page before ordering.
 - Import the file separately on each phone/browser. The catalogue is not synchronized between devices and is not embedded in the public APK/PWA.
