@@ -394,7 +394,7 @@ test('catalogue import requires confirmation before replacing an existing catalo
 });
 
 test('service worker cache version is advanced for the current app release', () => {
-  assert.match(serviceWorker, /const CACHE='radwan-marine-v29';/);
+  assert.match(serviceWorker, /const CACHE='radwan-marine-v30';/);
   assert.match(serviceWorker, /const CACHE_PREFIX='radwan-marine-';/);
 });
 
@@ -832,4 +832,15 @@ test('offline shell precaches the generated raster icons', () => {
   for (const name of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']) {
     assert.ok(serviceWorker.includes('./' + name), 'Missing offline icon cache entry: ' + name);
   }
+});
+
+
+test('built-in catalogue contains 222 unique source-checked IMPA entries', () => {
+  const catalogue = JSON.parse(fs.readFileSync('builtin-catalogue-222.json', 'utf8'));
+  assert.equal(catalogue.length, 222);
+  assert.equal(new Set(catalogue.map(item => item.impa_code)).size, 222);
+  assert.ok(catalogue.every(item => /^\\d{6}$/.test(item.impa_code)));
+  assert.ok(catalogue.every(item => item.context && item.source_file && item.verification_status));
+  assert.match(html, /fetch\\('\.\\/builtin-catalogue-222\\.json'/);
+  assert.match(serviceWorker, /'\.\/builtin-catalogue-222\.json'/);
 });
