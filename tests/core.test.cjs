@@ -394,7 +394,7 @@ test('catalogue import requires confirmation before replacing an existing catalo
 });
 
 test('service worker cache version is advanced for the current app release', () => {
-  assert.match(serviceWorker, /const CACHE='radwan-marine-v27';/);
+  assert.match(serviceWorker, /const CACHE='radwan-marine-v28';/);
   assert.match(serviceWorker, /const CACHE_PREFIX='radwan-marine-';/);
 });
 
@@ -816,4 +816,20 @@ test('language switching preserves nested tab counters and sets document directi
   node.textContent = label + ' ';
   assert.equal(button.childNodes[1].id, 'count');
   assert.equal(button.childNodes[0].textContent, label + ' ');
+});
+
+test('PWA manifest and HTML expose standard raster and Apple touch icons', () => {
+  const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+  for (const name of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) {
+    assert.ok(manifest.icons.some(icon => icon.src === './' + name && icon.type === 'image/png'));
+  }
+  assert.ok(manifest.icons.some(icon => icon.purpose === 'maskable'));
+  assert.match(html, /rel="apple-touch-icon" href="apple-touch-icon\.png"/);
+  assert.match(html, /rel="icon" type="image\/png" sizes="192x192" href="icon-192\.png"/);
+});
+
+test('offline shell precaches the generated raster icons', () => {
+  for (const name of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']) {
+    assert.ok(serviceWorker.includes('./' + name), 'Missing offline icon cache entry: ' + name);
+  }
 });
