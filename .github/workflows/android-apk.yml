@@ -21,6 +21,7 @@ on:
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
+      - 'scripts/generate-icons.cjs'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
