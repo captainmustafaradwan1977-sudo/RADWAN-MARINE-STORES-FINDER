@@ -44,3 +44,13 @@
 - Test correction commit: ba3f0a15c6e198ee4ea47395c2730c878b0ba4e7.
 - New Pages deployment run 47632741160 and Android build run 47632741126 were queued for the corrected commit; their outcomes were not yet confirmed at checkpoint time.
 - The previous v29-only commit did not deploy and must not be treated as live.
+
+## Verified 163-row private starter import prepared — 2026-12-06
+- Source file in user Library: `RADWAN_IMPA_VISUALLY_VERIFIED_PIPE_SAMPLE.csv`.
+- Source audit confirmed 163 rows, 163 unique six-digit IMPA codes, no duplicate codes, all statuses `VISUALLY_VERIFIED`, and non-empty item names.
+- Prepared a device-import-ready CSV snapshot in the conversation output: `RADWAN_IMPA_VERIFIED_IMPORT_163.csv` (163 rows). Schema uses `impa_code, context, source_file, catalogue_page, printed_page, unit, verification_status`.
+- The `context` field combines item name + size + finish, because the current app importer stores the description/context field and otherwise would discard separate size and finish columns.
+- All source records and page metadata are retained. The file remains private; it was not committed to the public repository and was not imported into any user's device.
+- The dataset is only a small verified pipe-fitting sample from IMPA Edition 5-1001-1050, catalogue pages 1012–1016 / printed pages 73-2 to 73-6. It is not a complete IMPA catalogue.
+- Current app importer accepts `impa_code` plus `context` or `item_name`, and recognizes `VISUALLY_VERIFIED`; it displays visually checked status after import.
+- During import, app prompts user to attest verified rows were individually checked against the original source; the user must confirm this prompt.
