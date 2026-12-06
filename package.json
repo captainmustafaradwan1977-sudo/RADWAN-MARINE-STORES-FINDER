@@ -4,7 +4,7 @@
   "private": true,
   "description": "RADWAN Marine Stores Finder",
   "scripts": {
-    "build": "mkdir -p www && cp index.html manifest.webmanifest sw.js icon.svg www/ && node scripts/generate-icons.cjs www",
+    "build": "mkdir -p www && cp index.html builtin-catalogue-222.json manifest.webmanifest sw.js icon.svg www/ && node scripts/generate-icons.cjs www",
     "test": "node --test tests/*.test.cjs"
   },
   "devDependencies": {
