@@ -39,3 +39,16 @@
 3. Continue row-level verification only where original page images are available; prioritize the gaps before already completed batches.
 4. Import only after validation into the user's local app; verify search, requisition save/restore, CSV export and Print/Save PDF.
 5. Re-run current-HEAD tests/build only when app source/config changes. Use existing PWA deployment for iPhone; no native iOS IPA is established.
+
+
+## Follow-up audit — 2026-12-06 05:58 UTC
+- Verified current `main` HEAD is `78315fdf695e1ca01974a3650f9017174f63a113` (the continuation checkpoint commit). This supersedes the older observed HEAD recorded above.
+- Latest successful Android build found in Actions is run #133, run ID `47489212943`, on older source commit `aade51a8321e826c9cf8e2c260a910cb99ebea5c`; its only job and all steps completed successfully, including `npm test`, Capacitor sync, debug APK build, and artifact upload.
+- Artifact `RADWAN-MARINE-STORES-FINDER-Android-APK` exists, size 3,768,515 bytes, not expired at audit time, expiry 2027-03-05. It is a debug APK artifact, not a signed production release.
+- Latest successful Pages deployment found is run #137, run ID `47489212852`, also on older commit `aade51a8321e826c9cf8e2c260a910cb99ebea5c`. It does not certify the checkpoint HEAD unless a deployment is run for that HEAD.
+- The Android workflow builds only `assembleDebug` and uploads the debug APK. No release-signing workflow was found at the checked path `.github/workflows/android-release.yml`. A signing helper and unit tests exist, but that is not an implemented/released signed APK pipeline.
+- PWA manifest currently declares only `icon.svg` (sizes any, image/svg+xml). No dedicated PNG icon or apple-touch-icon was found in the inspected manifest. This is a compatibility improvement to plan, not a verified cause of any prior icon display issue.
+- Capacitor config exists for Android. iPhone support currently relies on the published PWA / Safari Add to Home Screen; no native iOS IPA or Xcode build pipeline is established.
+- The repository README documents private CSV import into on-device IndexedDB, offline shell caching, requisition CSV export and Print/Save PDF. Private IMPA data remains intentionally absent from the public repo.
+- The recent 1051–1100 OCR locator work remains uncreated as downloadable CSV after repeated analysis-tool failures. Keep the 2,671/19 counts as prior analysis notes only; no file creation, import, or visual row-level verification occurred.
+- No application source code or production catalogue was changed in this audit. Next engineering work: add and test raster PWA/iOS icons; implement a properly protected signed-release workflow only after keystore secrets are configured; deploy and build from current main HEAD; then test installation and offline/search/requisition/PDF workflows on actual Android and iPhone devices.
