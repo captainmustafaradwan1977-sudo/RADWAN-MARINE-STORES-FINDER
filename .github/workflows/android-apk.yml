@@ -9,6 +9,7 @@ on:
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
+      - 'scripts/generate-icons.cjs'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
@@ -48,6 +49,8 @@ jobs:
           packages: platform-tools
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
       - name: Prepare web assets
@@ -56,6 +59,8 @@ jobs:
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
+      - name: Generate native launcher and splash assets
+        run: npx capacitor-assets generate --android
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
