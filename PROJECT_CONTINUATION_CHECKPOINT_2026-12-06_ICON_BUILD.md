@@ -28,3 +28,12 @@
 - SHA-256: 8a7dd088a7cbd572d451315aef1552b7ecf9c032c2a7f8062ac1e271cce62c7d.
 - This is a DEBUG APK artifact, not a signed release APK. Artifact download is through GitHub Actions and may require GitHub sign-in.
 - No Pages deployment was triggered for commit 422b96fa because the commit only changed the Android workflow and checkpoint docs; latest successful Pages deployment visible at audit time was run 47620356236 on commit f4c0c7dfdeca9bb7e267305a2643a54064793169.
+
+## Offline cache refresh change — 2026-12-06
+- Updated `sw.js` cache key from `radwan-marine-v28` to `radwan-marine-v29` so existing installations fetch the newly generated PNG icons and current web assets on activation.
+- Commit: f7969858a6a51a1e0a8bc3ba3d12dbd29ba7f3ec.
+- GitHub Actions automatically queued:
+  - Pages deployment run 47632139217: https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/47632139217
+  - Android debug build run 47632139174: https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/47632139174
+- At checkpoint time, Pages was waiting and APK build was queued; neither new run is yet confirmed successful.
+- Previous debug APK run 47631581562 succeeded; do not confuse its artifact with a build from this newer service-worker commit.
