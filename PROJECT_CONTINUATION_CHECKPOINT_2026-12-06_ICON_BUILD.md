@@ -20,3 +20,11 @@
 - This is still the debug APK workflow. The separate signed release workflow requires configured GitHub Actions signing secrets and a manual dispatch.
 - Do not add OCR-only IMPA candidates to the public repository or production catalogue. No catalogue data was imported in this change.
 - No earlier completed IMPA page review was repeated.
+
+## Follow-up result — Android APK run completed
+- Run 47631581562 completed with conclusion SUCCESS on commit 422b96fa6d8ba0484a4f78b364b8b1872062f64c.
+- All steps passed, including regression tests, web asset preparation, Capacitor project creation/sync, native launcher and splash generation, debug APK build, and artifact upload.
+- Artifact: RADWAN-MARINE-STORES-FINDER-Android-APK; 5,645,851 bytes; artifact ID 15980286491; not expired at verification; expires 2027-03-06T09:09:17Z.
+- SHA-256: 8a7dd088a7cbd572d451315aef1552b7ecf9c032c2a7f8062ac1e271cce62c7d.
+- This is a DEBUG APK artifact, not a signed release APK. Artifact download is through GitHub Actions and may require GitHub sign-in.
+- No Pages deployment was triggered for commit 422b96fa because the commit only changed the Android workflow and checkpoint docs; latest successful Pages deployment visible at audit time was run 47620356236 on commit f4c0c7dfdeca9bb7e267305a2643a54064793169.
