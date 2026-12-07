@@ -839,7 +839,7 @@ test('built-in catalogue contains 222 unique source-checked IMPA entries', () =>
   const catalogue = JSON.parse(fs.readFileSync('builtin-catalogue-222.json', 'utf8'));
   assert.equal(catalogue.length, 222);
   assert.equal(new Set(catalogue.map(item => item.impa_code)).size, 222);
-  assert.ok(catalogue.every(item => /^\\d{6}$/.test(item.impa_code)));
+  assert.ok(catalogue.every(item => /^[0-9]{6}$/.test(item.impa_code)));
   assert.ok(catalogue.every(item => item.context && item.source_file && item.verification_status));
   assert.ok(html.includes("fetch('./builtin-catalogue-222.json'"));
   assert.ok(serviceWorker.includes("'./builtin-catalogue-222.json'"));
