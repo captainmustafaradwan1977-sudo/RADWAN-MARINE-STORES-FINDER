@@ -118,7 +118,7 @@ function normalizeCatalogueRows(rows){
     if(source&&!prior.source.split(' | ').includes(source))prior.source=prior.source?prior.source+' | '+source:source;
     if(pages&&!prior.pages.split(' | ').includes(pages))prior.pages=prior.pages?prior.pages+' | '+pages:pages;
     if(unit&&!prior.unit.split(' | ').includes(unit))prior.unit=prior.unit?prior.unit+' | '+unit:unit;
-    if(!verified)prior.verificationStatus='UNVERIFIED_CANDIDATE';
+    if(verified)prior.verificationStatus='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE';
   }
   return {entries:[...grouped.values()],invalid};
 }
