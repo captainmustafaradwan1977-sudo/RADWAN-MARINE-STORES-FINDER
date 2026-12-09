@@ -289,7 +289,7 @@ test('catalogue import preserves distinct descriptions sharing the same IMPA cod
   assert.equal(new Set(result.entries.map(x => x.code)).size, 1);
 });
 
-test('catalogue import merges exact duplicates but only preserves visual verification when every source row is verified', () => {
+test('catalogue import merges exact duplicates and preserves a visually verified exact record when candidate rows overlap', () => {
   const normalize = loadCatalogueNormalizer();
   const mixed = normalize([
     { impa_code: '123456', context: '  Ball valve DN50 ', source_file: 'A.pdf', pdf_page: '10', verification_status: 'VISUALLY_VERIFIED' },
@@ -300,7 +300,7 @@ test('catalogue import merges exact duplicates but only preserves visual verific
   assert.equal(mixed.entries[0].source, 'A.pdf | B.pdf');
   assert.equal(mixed.entries[0].pages, '10 | 11');
   assert.equal(mixed.entries[0].unit, 'PCS');
-  assert.equal(mixed.entries[0].verificationStatus, 'UNVERIFIED_CANDIDATE');
+  assert.equal(mixed.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
 
   const allVerified = normalize([
     { impa_code: '654321', context: '  Gate valve DN50 ', source_file: 'A.pdf', verification_status: 'VISUALLY_VERIFIED' },
