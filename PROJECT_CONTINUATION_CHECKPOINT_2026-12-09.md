@@ -11,9 +11,12 @@
 
 ## Catalogue scope — important
 - The public app currently auto-loads `builtin-catalogue-222.json`: exactly 222 unique visually checked entries. This is a starter sample only, not the complete IMPA Edition 5 catalogue.
-- The private visually verified source `RADWAN_IMPA_VISUALLY_VERIFIED_PIPE_SAMPLE.csv` exists in Library. Earlier checkpoints report 1,757 unique visually verified records through printed folio 73-39 in `IMPA Edition 5-1001-1050.pdf`. Do not assume that all 1,757 are embedded in the app or that the 222 built-in entries equal the entire verified source. Reconcile the current private file before creating a larger import bundle.
-- A separate 163-row device-import CSV snapshot was prepared on 2026-12-06 from a verified pipe-fitting sample (pages 73-2 to 73-6); it was not imported into a user's device. This is not a complete catalogue.
-- The Edition 5 master text/page inventory covers 1,476 pages. OCR extraction files contain candidate numeric hits, not confirmed products. Candidate counts (24,312; 31,963 occurrences; other historic totals) describe different extraction sets and must not be added together or called item counts.
+- Re-opened the current Library version (version 2) of `RADWAN_IMPA_VISUALLY_VERIFIED_PIPE_SAMPLE.csv` on 2026-12-09. It contains **163 rows / 163 unique codes**, all marked `VISUALLY_VERIFIED`, sourced from `IMPA Edition 5-1001-1050.pdf`, printed folios 73-2, 73-5 and 73-6. This is the exact file currently retrievable; older 1,757-row checkpoint notes do not match this current Library file and must not be treated as its present row count. The older 1,757 figure remains an un-reconciled historical checkpoint.
+- `RADWAN_IMPA_PRIVATE_CATALOGUE_IMPORT.csv` currently contains 24,312 unique six-digit code candidates with context from 107 source PDF files. All are OCR/text-derived and unverified; they are not 24,312 confirmed IMPA products.
+- `RADWAN_IMPA_COMPLETE_IMPORT.csv` contains 31,963 code-hit occurrences and 25,197 distinct codes; this is a separate occurrence-level extraction and must not be added to the 24,312 count.
+- A new private import file was generated on 2026-12-09: `RADWAN_PRIVATE_CATALOGUE_IMPORT_2026-12-09.csv`. It has 24,475 rows: 24,312 explicitly `UNVERIFIED_CANDIDATE` rows plus 163 `VISUALLY_VERIFIED` rows; 24,440 unique codes; 35 codes occur in both status groups with distinct contexts retained. There are zero duplicate exact code/context pairs. It preserves source file and page metadata. It was generated locally and has not yet been imported into a phone or embedded in the public app.
+- The 222 built-in entries remain separately bundled in the app. The new private CSV is based on the currently retrievable 24,312 + 163 sources and has not yet been reconciled against every built-in row; import replaces the device catalogue, so do not tell the user to import it until the 222 built-in-only records are reconciled or the app import flow is changed to merge safely.
+- The Edition 5 master text/page inventory covers 1,476 pages. OCR extraction files contain candidate numeric hits, not confirmed products. Never promote OCR-only hits, index references, conversion values, dimensions, spare-part numbers or uncertain OCR to visually verified products.
 - Never promote OCR-only hits, index references, conversion values, dimensions, spare-part numbers or uncertain OCR to visually verified products.
 
 ## IMPA 1051–1100 source progress
@@ -32,10 +35,10 @@
 - The app currently imports a private CSV to expand the starter data. It does not yet ship with the complete IMPA catalogue.
 
 ## Next actions — resume without repeating completed work
-1. Retrieve the exact current private verified CSV from Library and validate its row count, unique codes, status values, source/page coverage and overlaps with the 222 built-in rows and 163-row snapshot.
+1. Reconcile the 222 bundled rows against the 24,475-row private import file and recover the historically reported 1,757-row version if it still exists; do not overwrite or silently discard the 222.
 2. Recover the 354-row 1051–1100 staging batches and reconcile duplicates/variants. Do not silently mark all as verified without source-row evidence.
-3. Build a private, device-importable catalogue bundle with explicit statuses and complete provenance. Keep licensed data out of public GitHub.
-4. Improve app search to expose both structured verified items and page-text/OCR discovery results without conflating them.
+3. Change catalogue import from replace-only to a safe merge/upsert with explicit preview, preserving built-in and verified rows while keeping candidate status.
+4. Improve app search to expose structured verified items and page-text/OCR discovery results without conflating them.
 5. Re-run regression tests and build/deploy after runtime code changes. Test actual import, search, offline launch, requisition save/restore, CSV and PDF on devices before claiming acceptance.
 6. Do not issue a final APK/QR as a complete catalogue release until the private dataset is integrated and validated.
 
