@@ -549,14 +549,27 @@ function loadCatalogueImporter(options = {}) {
   return { run: sandbox.runImport, items: sandbox.currentItems, elements, putCalls: () => putCalls, written: () => written };
 }
 
-test('catalogue importer commits the normalized catalogue only after the IndexedDB write succeeds', async () => {
+test('catalogue importer merges new rows with the existing catalogue only after the IndexedDB write succeeds', async () => {
   const importer = loadCatalogueImporter({ stored: [] });
   await importer.run({ text: async () => 'impa_code,context,source_file,pdf_page\n123456,Main pump,Book.pdf,12' });
   assert.equal(importer.putCalls(), 1);
   assert.equal(importer.written().key, 'impa-candidates');
   assert.equal(importer.written().value[0].code, '123456');
   assert.equal(importer.items()[0].context, 'Main pump');
-  assert.match(importer.elements.get('#dataStatus').textContent, /Imported 1 entries/);
+  assert.match(importer.elements.get('#dataStatus').textContent, /Merged 1 imported rows/);
+});
+
+
+test('catalogue importer preserves existing entries and merges exact code-description duplicates', async () => {
+  const existing = [{code:'654321',context:'Existing valve',source:'Old.pdf',pages:'10',unit:'PCS',verificationStatus:'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'}];
+  const importer = loadCatalogueImporter({ stored: existing });
+  await importer.run({ text: async () => 'impa_code,context,source_file,pdf_page,verification_status\\n123456,New pump,New.pdf,20,UNVERIFIED_CANDIDATE\\n654321,Existing valve,New.pdf,11,UNVERIFIED_CANDIDATE' });
+  assert.equal(importer.putCalls(), 1);
+  assert.equal(importer.items().length, 2);
+  const retained = importer.items().find(x => x.code === '654321');
+  assert.equal(retained.verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(retained.pages, '10 | 11');
+  assert.ok(importer.items().some(x => x.code === '123456'));
 });
 
 test('catalogue importer asks for visual-verification attestation before accepting verified labels', async () => {
