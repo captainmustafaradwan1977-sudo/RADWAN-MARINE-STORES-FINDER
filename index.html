@@ -145,11 +145,14 @@ async function importCatalogueFile(file){
     if(catalogueHasVerifiedClaims(rows)&&!window.confirm('VERIFICATION WARNING: This CSV claims that some rows were visually checked. Continue only if EVERY row carrying a verified status was individually compared with the original IMPA source page, including the exact code, description, specification and unit. OCR or extracted text alone is NOT visual verification. Continue importing these verified labels?')){status.textContent='Import cancelled. The catalogue was not changed because verified rows were not attested.';return}
     const stored=await dbGet('impa-candidates');
     if(Array.isArray(stored))items=stored.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
-    if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Replace it with '+normalized.entries.length.toLocaleString()+' imported entries? Use Export catalogue CSV to back up your current catalogue before replacing it.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
-    await dbPut('impa-candidates',normalized.entries);items=normalized.entries;
+    const importedCount=normalized.entries.length;
+    const existingRows=items.map(x=>({impa_code:x.code,context:x.context,source_file:x.source,pdf_page:x.pages,unit:x.unit,verification_status:x.verificationStatus}));
+    const merged=normalizeCatalogueRows([...existingRows,...rows]);
+    if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Merge '+importedCount.toLocaleString()+' imported entries into it? Exact code-and-description duplicates will be combined; different descriptions/specifications will be kept. Export a backup first if needed.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
+    await dbPut('impa-candidates',merged.entries);items=merged.entries;
     const verifiedCount=items.filter(x=>x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE').length;
     const uniqueCodes=new Set(items.map(x=>x.code)).size;
-    status.textContent='Imported '+items.length.toLocaleString()+' entries · '+uniqueCodes.toLocaleString()+' unique codes · '+verifiedCount.toLocaleString()+' visually checked · '+(items.length-verifiedCount).toLocaleString()+' unverified · '+normalized.invalid.toLocaleString()+' invalid/blank rows skipped.';
+    status.textContent='Merged '+importedCount.toLocaleString()+' imported rows into '+items.length.toLocaleString()+' catalogue entries · '+uniqueCodes.toLocaleString()+' unique codes · '+verifiedCount.toLocaleString()+' visually checked · '+(items.length-verifiedCount).toLocaleString()+' unverified · '+normalized.invalid.toLocaleString()+' invalid/blank rows skipped.';
     $('#status').textContent='Catalogue saved on this device.';
     $('#q').value='';$('#results').innerHTML='';
   }catch(e){status.textContent='Import failed: '+e.message}
