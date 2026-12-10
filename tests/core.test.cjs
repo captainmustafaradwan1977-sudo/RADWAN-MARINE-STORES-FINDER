@@ -62,6 +62,14 @@ test('basket normalization filters invalid entries and repairs quantities', () =
   ]);
 });
 
+test('catalogue search paginates results instead of silently dropping matches after the first 80', () => {
+  const source = fs.readFileSync('index.html', 'utf8');
+  assert.match(source, /searchMatches=items\\.filter\\(x=>catalogueSearchMatch\\(x,q\\)\\)/);
+  assert.match(source, /searchMatches\\.slice\\(searchOffset,searchOffset\\+80\\)/);
+  assert.match(source, /if\\(searchOffset<searchMatches\\.length\\)/);
+  assert.match(source, /Show next /);
+});
+
 test('application keeps catalogue and requisition archive workflows wired', () => {
   for (const id of [
     'archiveSearch', 'archiveExport', 'archiveImport', 'archiveFile',
