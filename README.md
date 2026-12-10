@@ -5,7 +5,7 @@ Bilingual marine stores finder for shipboard procurement.
 ## Features
 - Search by IMPA code or words in catalogue item descriptions.
 - A built-in starter catalogue of 222 source-checked entries is loaded automatically on first launch and cached locally for offline use.
-- Import an authorized private IMPA Edition 5 CSV to expand/replace the starter catalogue on that device.
+- Import an authorized private IMPA Edition 5 CSV to merge additional entries into the catalogue stored on that device.
 - Search results distinguish visually checked records from unverified OCR/text candidates.
 - Build ship requisitions with vessel, port, department, requisition number, quantities and units.
 - Save requisitions locally, export CSV, and print / save as PDF.
@@ -23,7 +23,7 @@ Supported private CSV schema:
 
 The full text/OCR extraction across the 1,476-page Edition 5 inventory is a discovery source, not a trusted item database. Six-digit matches can be index references, part numbers, dimensions, conversion values or OCR errors. Never promote OCR-only candidates to visually verified records. Check exact code, item description, size/specification, unit and source-page provenance before ordering.
 
-Import replaces the catalogue already stored on that device after a confirmation prompt. Export a catalogue CSV backup first if you need to preserve local additions. Browser storage is device-specific; clearing site data removes the imported catalogue.
+Import merges with the catalogue already stored on that device after a confirmation prompt. Exact code-and-description duplicates are combined; different descriptions/specifications are retained as separate entries. Export a catalogue CSV backup first if you need a portable copy of local data. Browser storage is device-specific; clearing site data removes the imported catalogue.
 
 ## Deployment and status
 GitHub Pages deploys the application shell from the `main` branch using GitHub Actions. A successful deployment confirms that the web app shell is published; it does not certify complete catalogue coverage or every search result.
