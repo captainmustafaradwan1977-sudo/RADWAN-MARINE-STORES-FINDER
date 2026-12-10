@@ -571,7 +571,7 @@ test('catalogue importer merges new rows with the existing catalogue only after 
 test('catalogue importer preserves existing entries and merges exact code-description duplicates', async () => {
   const existing = [{code:'654321',context:'Existing valve',source:'Old.pdf',pages:'10',unit:'PCS',verificationStatus:'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'}];
   const importer = loadCatalogueImporter({ stored: existing });
-  await importer.run({ text: async () => 'impa_code,context,source_file,pdf_page,verification_status\\n123456,New pump,New.pdf,20,UNVERIFIED_CANDIDATE\\n654321,Existing valve,New.pdf,11,UNVERIFIED_CANDIDATE' });
+  await importer.run({ text: async () => 'impa_code,context,source_file,pdf_page,verification_status\\n123456,New pump,New.pdf,20,UNVERIFIED_CANDIDATE\n654321,Existing valve,New.pdf,11,UNVERIFIED_CANDIDATE' });
   assert.equal(importer.putCalls(), 1);
   assert.equal(importer.items().length, 2);
   const retained = importer.items().find(x => x.code === '654321');
