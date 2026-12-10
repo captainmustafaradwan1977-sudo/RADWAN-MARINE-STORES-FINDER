@@ -95,10 +95,19 @@ function catalogueSearchMatch(item,query){
   const haystack=normalizeSearchText([item.code,item.context,item.source,item.pages].join(' '));
   return q.split(' ').filter(Boolean).every(token=>haystack.includes(token));
 }
-function search(){let q=normalizeSearchText($('#q').value),out=$('#results');out.innerHTML='';if(!q)return;if(!items.length){out.innerHTML='<p class="muted">Import the catalogue CSV first.</p>';return}
-let found=items.filter(x=>catalogueSearchMatch(x,q));found.sort((a,b)=>{let ae=normalizeSearchText(a.code)===q?0:1,be=normalizeSearchText(b.code)===q?0:1;if(ae!==be)return ae-be;let av=a.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'?0:1,bv=b.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'?0:1;return av-bv||a.code.localeCompare(b.code)});found=found.slice(0,80);
-if(!found.length){out.innerHTML='<p class="muted">No matches. Try another code or keyword.</p>';return}let summary=document.createElement('p');summary.className='muted';summary.textContent='Showing '+found.length+' matches (maximum 80).';out.append(summary);
-found.forEach(x=>{let d=document.createElement('div');d.className='result';let verified=x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE';d.innerHTML='<strong>'+(verified?'IMPA ':'Candidate code ')+esc(x.code)+'</strong><span class="status-chip '+(verified?'verified':'')+'">'+(verified?(arabic?'تم التحقق بصرياً':'Visually checked'):(arabic?'مرشح غير مؤكد — راجع الدليل':'Unverified candidate — check source'))+'</span> <span class="muted">· '+esc(x.pages)+'</span><p>'+esc(x.context.slice(0,420))+'</p><p class="muted">'+esc(x.source)+'</p><button class="btn small" data-add>Add to requisition / أضف للطلبية</button>';d.querySelector('[data-add]').onclick=()=>{if(!verified&&!window.confirm(arabic?'هذا كود مرشح غير مؤكد ولم يتم التحقق منه بصرياً. هل تريد إضافته للطلبية على مسؤوليتك؟':'This is an unverified candidate, not visually confirmed against the source page. Add it to the requisition anyway?'))return;addItem(x.code,x.context.slice(0,110))};out.append(d)})}
+let searchMatches=[],searchOffset=0;
+function renderSearchPage(){
+  const out=$('#results'),page=searchMatches.slice(searchOffset,searchOffset+80);
+  if(!page.length)return;
+  if(searchOffset===0){const summary=document.createElement('p');summary.className='muted';summary.textContent='Found '+searchMatches.length.toLocaleString()+' matches. Showing '+Math.min(80,searchMatches.length).toLocaleString()+' initially.';out.append(summary)}
+  page.forEach(x=>{let d=document.createElement('div');d.className='result';let verified=x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE';d.innerHTML='<strong>'+(verified?'IMPA ':'Candidate code ')+esc(x.code)+'</strong><span class="status-chip '+(verified?'verified':'')+'">'+(verified?(arabic?'تم التحقق بصرياً':'Visually checked'):(arabic?'مرشح غير مؤكد — راجع الدليل':'Unverified candidate — check source'))+'</span> <span class="muted">· '+esc(x.pages)+'</span><p>'+esc(x.context.slice(0,420))+'</p><p class="muted">'+esc(x.source)+'</p><button class="btn small" data-add>Add to requisition / أضف للطلبية</button>';d.querySelector('[data-add]').onclick=()=>{if(!verified&&!window.confirm(arabic?'هذا كود مرشح غير مؤكد ولم يتم التحقق منه بصرياً. هل تريد إضافته للطلبية على مسؤوليتك؟':'This is an unverified candidate, not visually confirmed against the source page. Add it to the requisition anyway?'))return;addItem(x.code,x.context.slice(0,110))};out.append(d)});
+  searchOffset+=page.length;
+  if(searchOffset<searchMatches.length){const more=document.createElement('button');more.className='btn small';more.textContent=(arabic?'عرض المزيد ':'Show next ')+Math.min(80,searchMatches.length-searchOffset).toLocaleString();more.onclick=()=>{more.remove();renderSearchPage()};out.append(more)}
+}
+function search(){let q=normalizeSearchText($('#q').value),out=$('#results');out.innerHTML='';searchMatches=[];searchOffset=0;if(!q)return;if(!items.length){out.innerHTML='<p class="muted">Import the catalogue CSV first.</p>';return}
+searchMatches=items.filter(x=>catalogueSearchMatch(x,q));searchMatches.sort((a,b)=>{let ae=normalizeSearchText(a.code)===q?0:1,be=normalizeSearchText(b.code)===q?0:1;if(ae!==be)return ae-be;let av=a.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'?0:1,bv=b.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'?0:1;return av-bv||a.code.localeCompare(b.code)});
+if(!searchMatches.length){out.innerHTML='<p class="muted">No matches. Try another code or keyword.</p>';return}renderSearchPage()}
+
 $('#go').onclick=search;$('#q').onkeydown=e=>{if(e.key==='Enter')search()};
 
 function normalizeCatalogueRows(rows){
