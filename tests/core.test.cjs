@@ -324,6 +324,16 @@ test('catalogue import asks for attestation when row-level verified staging reco
   assert.equal(helper([{ verification_status: 'VISUALLY_VERIFIED_ROW' }]), true);
   assert.equal(helper([{ verification_status: 'UNVERIFIED_CANDIDATE' }]), false);
 });
+test('catalogue import keeps verification notes out of searchable product descriptions', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '123462', item_name: 'Marine valve', verification_note: 'Visually checked against source page', verification_status: 'VISUALLY_VERIFIED' }
+  ]);
+  assert.equal(result.entries.length, 1);
+  assert.equal(result.entries[0].context, 'Marine valve');
+  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+});
+
 test('catalogue import preserves every extra specification column in searchable context', () => {
   const normalize = loadCatalogueNormalizer();
   const result = normalize([
