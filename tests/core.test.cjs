@@ -64,11 +64,11 @@ test('basket normalization filters invalid entries and repairs quantities', () =
 
 function loadCatalogueNormalizerForTests() {
   const start = html.indexOf('function normalizeCatalogueRows(');
-  const end = html.indexOf('\\nfunction catalogueExportRows(', start);
+  const end = html.indexOf('\nfunction catalogueExportRows(', start);
   assert.notEqual(start, -1, 'Missing catalogue normalizer');
   assert.notEqual(end, -1, 'Missing catalogue normalizer boundary');
   const sandbox = {};
-  vm.runInNewContext(html.slice(start, end) + '\\nglobalThis.normalize = normalizeCatalogueRows;', sandbox);
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.normalize = normalizeCatalogueRows;', sandbox);
   return sandbox.normalize;
 }
 
