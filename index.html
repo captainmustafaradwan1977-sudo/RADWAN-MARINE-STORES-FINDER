@@ -115,7 +115,7 @@ function normalizeCatalogueRows(rows){
   for(const row of rows){
     const code=String(row.impa_code||'').trim();
     const baseContext=String(row.context||row.item_name||row.description||'').trim();
-    const reserved=new Set(['impa_code','context','item_name','description','source_file','printed_page','catalogue_page_estimate','catalogue_page','pdf_page','unit','verification_status']);
+    const reserved=new Set(['impa_code','context','item_name','description','source_file','printed_page','catalogue_page_estimate','catalogue_page','pdf_page','unit','verification_status','verification_note']);
     const details=Object.entries(row).filter(([field,value])=>!reserved.has(String(field).trim().toLowerCase())&&String(value??'').trim()).map(([field,value])=>{
       const label=String(field).trim().replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
       return label+': '+String(value).trim();
