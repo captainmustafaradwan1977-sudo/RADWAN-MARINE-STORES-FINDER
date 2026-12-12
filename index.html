@@ -114,10 +114,16 @@ function normalizeCatalogueRows(rows){
   const grouped=new Map();let invalid=0;
   for(const row of rows){
     const code=String(row.impa_code||'').trim();
-    const context=String(row.context||row.item_name||'').trim();
-    if(!/^\d{6}$/.test(code)||!context){invalid++;continue}
+    const baseContext=String(row.context||row.item_name||row.description||'').trim();
+    const reserved=new Set(['impa_code','context','item_name','description','source_file','printed_page','catalogue_page_estimate','catalogue_page','pdf_page','unit','verification_status']);
+    const details=Object.entries(row).filter(([field,value])=>!reserved.has(String(field).trim().toLowerCase())&&String(value??'').trim()).map(([field,value])=>{
+      const label=String(field).trim().replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+      return label+': '+String(value).trim();
+    });
+    const context=[baseContext,...details].filter(Boolean).join(' · ');
+    if(!/^\d{6}$/.test(code)||!baseContext){invalid++;continue}
     const rawStatus=String(row.verification_status||'').trim().toUpperCase();
-    const verified=['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED'].includes(rawStatus);
+    const verified=['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED','VISUALLY_VERIFIED_ROW'].includes(rawStatus);
     const source=String(row.source_file||'').trim();
     const pages=String(row.printed_page||row.catalogue_page_estimate||row.catalogue_page||row.pdf_page||'').trim();
     const unit=String(row.unit||'').trim();
