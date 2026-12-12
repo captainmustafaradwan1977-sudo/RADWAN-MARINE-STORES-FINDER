@@ -317,6 +317,15 @@ test('catalogue import merges exact duplicates and preserves a visually verified
   assert.equal(allVerified.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
 });
 
+test('catalogue import asks for attestation when row-level verified staging records are present', () => {
+  const start = html.indexOf('function catalogueHasVerifiedClaims(');
+  const end = html.indexOf('\nfunction importCatalogueFile', start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  const helper = vm.runInNewContext(html.slice(start, end) + '; catalogueHasVerifiedClaims;', {});
+  assert.equal(helper([{ verification_status: 'VISUALLY_VERIFIED_ROW' }]), true);
+  assert.equal(helper([{ verification_status: 'UNVERIFIED_CANDIDATE' }]), false);
+});
 test('catalogue import preserves every extra specification column in searchable context', () => {
   const normalize = loadCatalogueNormalizer();
   const result = normalize([
