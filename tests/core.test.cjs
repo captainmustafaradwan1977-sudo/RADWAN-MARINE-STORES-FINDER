@@ -62,6 +62,52 @@ test('basket normalization filters invalid entries and repairs quantities', () =
   ]);
 });
 
+function loadCatalogueNormalizerForTests() {
+  const start = html.indexOf('function normalizeCatalogueRows(');
+  const end = html.indexOf('\\nfunction catalogueExportRows(', start);
+  assert.notEqual(start, -1, 'Missing catalogue normalizer');
+  assert.notEqual(end, -1, 'Missing catalogue normalizer boundary');
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\\nglobalThis.normalize = normalizeCatalogueRows;', sandbox);
+  return sandbox.normalize;
+}
+
+test('catalogue merge keeps different specifications even when code and source page match', () => {
+  const normalize = loadCatalogueNormalizerForTests();
+  const existing = [
+    { impa_code: '730301', context: 'Tee, malleable cast iron — 1/8; Galvanized', source_file: 'IMPA Edition 5-1001-1050.pdf', pdf_page: '73-2', verification_status: 'VISUALLY_VERIFIED' }
+  ];
+  const incoming = [
+    { impa_code: '730301', context: 'Tee, malleable cast iron — 1/4; Galvanized', source_file: 'IMPA Edition 5-1001-1050.pdf', printed_page: '73-2', verification_status: 'UNVERIFIED_CANDIDATE' }
+  ];
+  const merged = normalize([...existing, ...incoming]);
+  assert.equal(merged.entries.length, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(merged.entries.map(row => row.context))), [
+    'Tee, malleable cast iron — 1/8; Galvanized',
+    'Tee, malleable cast iron — 1/4; Galvanized'
+  ]);
+  assert.equal(merged.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(merged.entries[1].verificationStatus, 'UNVERIFIED_CANDIDATE');
+});
+
+test('catalogue merge combines exact description duplicates and preserves verified provenance', () => {
+  const normalize = loadCatalogueNormalizerForTests();
+  const merged = normalize([
+    { impa_code: '123456', context: 'Ball valve DN50', source_file: 'A.pdf', pdf_page: '10', verification_status: 'VISUALLY_VERIFIED' },
+    { impa_code: '123456', context: ' ball valve dn50 ', source_file: 'B.pdf', pdf_page: '11', unit: 'PCS', verification_status: 'UNVERIFIED_CANDIDATE' }
+  ]);
+  assert.equal(merged.entries.length, 1);
+  assert.equal(merged.entries[0].source, 'A.pdf | B.pdf');
+  assert.equal(merged.entries[0].pages, '10 | 11');
+  assert.equal(merged.entries[0].unit, 'PCS');
+  assert.equal(merged.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+});
+
+test('catalogue import merges the full incoming rows without dropping source-page variants', () => {
+  assert.ok(html.includes('const merged=normalizeCatalogueRows([...existingRows,...rows]);'));
+  assert.ok(!html.includes('filterRowsAlreadyVerifiedOnSameSourcePage'));
+});
+
 test('catalogue search paginates results instead of silently dropping matches after the first 80', () => {
   const source = fs.readFileSync('index.html', 'utf8');
   assert.ok(source.includes('searchMatches=items.filter(x=>catalogueSearchMatch(x,q))'));
