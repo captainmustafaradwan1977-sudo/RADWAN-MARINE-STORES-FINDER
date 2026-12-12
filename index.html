@@ -146,7 +146,7 @@ function serializeCatalogueExport(entries){
   return '\uFEFF'+catalogueExportRows(entries).map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
 function catalogueImportRequiresConfirmation(existingCount){return Number(existingCount)>0}
-function catalogueHasVerifiedClaims(rows){return (rows||[]).some(row=>['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED'].includes(String(row.verification_status||'').trim().toUpperCase()))}
+function catalogueHasVerifiedClaims(rows){return (rows||[]).some(row=>['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED','VISUALLY_VERIFIED_ROW'].includes(String(row.verification_status||'').trim().toUpperCase()))}
 async function importCatalogueFile(file){
   const status=$('#dataStatus');if(!file){status.textContent='Choose a CSV file first.';return}
   status.textContent='Reading catalogue…';
