@@ -319,7 +319,7 @@ test('catalogue import merges exact duplicates and preserves a visually verified
 
 test('catalogue import asks for attestation when row-level verified staging records are present', () => {
   const start = html.indexOf('function catalogueHasVerifiedClaims(');
-  const end = html.indexOf('\nfunction importCatalogueFile', start);
+  const end = html.indexOf('\nasync function importCatalogueFile', start);
   assert.notEqual(start, -1);
   assert.notEqual(end, -1);
   const helper = vm.runInNewContext(html.slice(start, end) + '; catalogueHasVerifiedClaims;', {});
