@@ -147,24 +147,6 @@ function serializeCatalogueExport(entries){
 }
 function catalogueImportRequiresConfirmation(existingCount){return Number(existingCount)>0}
 function catalogueHasVerifiedClaims(rows){return (rows||[]).some(row=>['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED','VISUALLY_VERIFIED_ROW'].includes(String(row.verification_status||'').trim().toUpperCase()))}
-function filterRowsAlreadyVerifiedOnSameSourcePage(existingRows,incomingRows){
-  const verifiedPages=new Set();
-  const splitValues=value=>String(value||'').split(' | ').map(x=>x.trim()).filter(Boolean);
-  for(const row of existingRows||[]){
-    const status=String(row.verification_status||'').trim().toUpperCase();
-    if(!['VISUALLY_CHECKED_AGAINST_SOURCE_PAGE','VISUALLY_VERIFIED','VISUALLY_VERIFIED_ROW'].includes(status))continue;
-    const code=String(row.impa_code||'').trim();
-    for(const source of splitValues(row.source_file))for(const page of splitValues(row.printed_page||row.catalogue_page_estimate||row.catalogue_page||row.pdf_page)){
-      verifiedPages.add(code+'\u0000'+source+'\u0000'+page);
-    }
-  }
-  return (incomingRows||[]).filter(row=>{
-    const code=String(row.impa_code||'').trim();
-    const source=String(row.source_file||'').trim();
-    const page=String(row.printed_page||row.catalogue_page_estimate||row.catalogue_page||row.pdf_page||'').trim();
-    return !verifiedPages.has(code+'\u0000'+source+'\u0000'+page);
-  });
-}
 async function importCatalogueFile(file){
   const status=$('#dataStatus');if(!file){status.textContent='Choose a CSV file first.';return}
   status.textContent='Reading catalogue…';
@@ -180,8 +162,7 @@ async function importCatalogueFile(file){
     if(Array.isArray(stored))items=stored.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
     const importedCount=normalized.entries.length;
     const existingRows=items.map(x=>({impa_code:x.code,context:x.context,source_file:x.source,pdf_page:x.pages,unit:x.unit,verification_status:x.verificationStatus}));
-    const mergeRows=filterRowsAlreadyVerifiedOnSameSourcePage(existingRows,rows);
-    const merged=normalizeCatalogueRows([...existingRows,...mergeRows]);
+    const merged=normalizeCatalogueRows([...existingRows,...rows]);
     if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Merge '+importedCount.toLocaleString()+' imported entries into it? Exact code-and-description duplicates will be combined; different descriptions/specifications will be kept. Export a backup first if needed.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
     await dbPut('impa-candidates',merged.entries);items=merged.entries;
     const verifiedCount=items.filter(x=>x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE').length;
