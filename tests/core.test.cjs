@@ -317,6 +317,34 @@ test('catalogue import merges exact duplicates and preserves a visually verified
   assert.equal(allVerified.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
 });
 
+test('catalogue import preserves every extra specification column in searchable context', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '123459', item_name: 'Tee, malleable cast iron', size: '1/8', finish: 'Galvanized', material: 'Cast iron', pressure_class: '10 bar', unit: 'Pc.' }
+  ]);
+  assert.equal(result.entries.length, 1);
+  assert.equal(result.entries[0].context, 'Tee, malleable cast iron · Size: 1/8 · Finish: Galvanized · Material: Cast iron · Pressure Class: 10 bar');
+  assert.equal(result.entries[0].unit, 'Pc.');
+});
+
+test('catalogue import preserves variants with same code and different specification columns', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '123460', item_name: 'Tee, malleable cast iron', size: '1/8', finish: 'Galvanized' },
+    { impa_code: '123460', item_name: 'Tee, malleable cast iron', size: '1/4', finish: 'Black' }
+  ]);
+  assert.equal(result.entries.length, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.entries.map(x => x.context))), [
+    'Tee, malleable cast iron · Size: 1/8 · Finish: Galvanized',
+    'Tee, malleable cast iron · Size: 1/4 · Finish: Black'
+  ]);
+});
+
+test('catalogue import recognizes row-level visual verification status', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([{ impa_code: '123461', item_name: 'Marine valve', verification_status: 'VISUALLY_VERIFIED_ROW' }]);
+  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+});
 test('catalogue import skips malformed codes and blank descriptions', () => {
   const normalize = loadCatalogueNormalizer();
   const result = normalize([
