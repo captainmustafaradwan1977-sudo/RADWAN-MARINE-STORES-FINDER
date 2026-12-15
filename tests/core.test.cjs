@@ -80,7 +80,7 @@ test('catalogue parser and normalizer handle a 24,534-row offline import without
     const page = String(1 + Math.floor(i / 50));
     lines.push([code, 'Marine stores test item ' + code, 'IMPA Edition 5 test.pdf', page, page, 'PCS', 'UNVERIFIED_CANDIDATE'].join(','));
   }
-  const parsed = parseCSV(lines.join('\\n'));
+  const parsed = parseCSV(lines.join('\n'));
   assert.equal(parsed.length, count);
   const normalize = loadCatalogueNormalizerForTests();
   const result = normalize(parsed);
