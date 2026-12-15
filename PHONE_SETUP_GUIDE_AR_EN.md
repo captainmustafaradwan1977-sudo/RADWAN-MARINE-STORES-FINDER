@@ -65,7 +65,7 @@ PDF generation uses the device/browser print-to-PDF flow; it is not a server-gen
 
 ## Current verification status | حالة التحقق الحالية
 
-- Automated regression tests: 72 test cases across core application and release-signing helpers; latest verified workflow completed successfully.
+- Automated regression tests: 73 test cases are defined across core application and release-signing helpers. The latest stress-test commit is awaiting CI completion.
 - Android debug APK build: successful on commit `5616572eedba39c0c526ecdc88bb4bf4d7b432e5`; workflow run `48964778692`; artifact ID `16612676854` (5,853,082 bytes).
 - GitHub Pages deployment: successful on the same application source commit; workflow run `48964778705`.
 - APK archive inspected; embedded Capacitor app ID: `com.radwan.marinestoresfinder`.
