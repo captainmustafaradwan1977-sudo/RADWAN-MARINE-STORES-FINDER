@@ -72,6 +72,26 @@ function loadCatalogueNormalizerForTests() {
   return sandbox.normalize;
 }
 
+test('catalogue parser and normalizer handle a 24,534-row offline import without losing metadata', () => {
+  const count = 24534;
+  const lines = ['impa_code,context,source_file,catalogue_page_estimate,pdf_page,unit,verification_status'];
+  for (let i = 0; i < count; i++) {
+    const code = String(100000 + i);
+    const page = String(1 + Math.floor(i / 50));
+    lines.push([code, 'Marine stores test item ' + code, 'IMPA Edition 5 test.pdf', page, page, 'PCS', 'UNVERIFIED_CANDIDATE'].join(','));
+  }
+  const parsed = parseCSV(lines.join('\\n'));
+  assert.equal(parsed.length, count);
+  const normalize = loadCatalogueNormalizerForTests();
+  const result = normalize(parsed);
+  assert.equal(result.entries.length, count);
+  assert.equal(result.invalidCount, 0);
+  assert.equal(result.entries[0].code, '100000');
+  assert.equal(result.entries[count - 1].code, String(100000 + count - 1));
+  assert.equal(result.entries[0].source, 'IMPA Edition 5 test.pdf');
+  assert.equal(result.entries[0].verificationStatus, 'UNVERIFIED_CANDIDATE');
+});
+
 test('catalogue merge keeps different specifications even when code and source page match', () => {
   const normalize = loadCatalogueNormalizerForTests();
   const existing = [
