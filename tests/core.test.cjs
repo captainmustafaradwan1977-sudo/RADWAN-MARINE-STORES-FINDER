@@ -85,7 +85,7 @@ test('catalogue parser and normalizer handle a 24,534-row offline import without
   const normalize = loadCatalogueNormalizerForTests();
   const result = normalize(parsed);
   assert.equal(result.entries.length, count);
-  assert.equal(result.invalidCount, 0);
+  assert.equal(result.invalid, 0);
   assert.equal(result.entries[0].code, '100000');
   assert.equal(result.entries[count - 1].code, String(100000 + count - 1));
   assert.equal(result.entries[0].source, 'IMPA Edition 5 test.pdf');
