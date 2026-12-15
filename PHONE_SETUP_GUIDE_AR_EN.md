@@ -14,7 +14,7 @@ Android PWA:
 Android APK:
 - The current GitHub Actions build is a **debug APK**, not a signed release.
 - Download the APK artifact from the successful Build Android APK workflow run:
-  https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/47632741126
+  https://github.com/captainmustafaradwan1977-sudo/RADWAN-MARINE-STORES-FINDER/actions/runs/48964778692
 - Extract the APK from the downloaded artifact ZIP, then open it on the Android device and follow Android's installation prompts. Android may require permission to install apps from that source.
 - This build has passed the automated build and regression workflow, but has not yet been physically installed and tested on the user's phone.
 
@@ -36,7 +36,7 @@ Important:
 - A separate 24,312-row extraction dataset consists of OCR/text-derived candidates labelled `UNVERIFIED_CANDIDATE`; do not import or relabel it as verified for normal ordering.
 - These are not a verified or authoritative IMPA catalogue. Check the original IMPA page before ordering.
 - Import the file separately on each phone/browser. The catalogue is not synchronized between devices and is not embedded in the public APK/PWA.
-- The app import currently replaces the catalogue stored on that device. Export a catalogue backup first if it already contains entries you need to keep. Import the 163-row sample only if you intend to use it as the device's current catalogue.
+- The app import merges the imported CSV into the catalogue already stored on that device after confirmation. Exact code-and-description duplicates are combined; different descriptions/specifications are retained as separate entries. Export a catalogue CSV backup first as a precaution. The import is stored only in that browser/device and does not sync to another phone.
 
 ## 3. Search and create a requisition | البحث وإنشاء طلبية
 
@@ -65,9 +65,9 @@ PDF generation uses the device/browser print-to-PDF flow; it is not a server-gen
 
 ## Current verification status | حالة التحقق الحالية
 
-- Automated regression tests: 60 test cases are present and the latest verified workflow completed successfully.
-- Android debug APK build: successful on commit `ba3f0a15c6e198ee4ea47395c2730c878b0ba4e7`; artifact ID `15980024868` (5,645,854 bytes; expires 2027-03-06T09:22:10Z at time of build).
-- GitHub Pages deployment: successful on the same application source commit.
+- Automated regression tests: 76 test cases across core application and release-signing helpers; latest verified workflow completed successfully.
+- Android debug APK build: successful on commit `5616572eedba39c0c526ecdc88bb4bf4d7b432e5`; workflow run `48964778692`; artifact ID `16612676854` (5,853,082 bytes).
+- GitHub Pages deployment: successful on the same application source commit; workflow run `48964778705`.
 - APK archive inspected; embedded Capacitor app ID: `com.radwan.marinestoresfinder`.
 - Physical Android installation/runtime and offline device tests: not yet completed.
 - Signed Android release APK and native iOS IPA: not yet available.
