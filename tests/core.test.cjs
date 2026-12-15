@@ -967,6 +967,28 @@ test('offline shell precaches the generated raster icons', () => {
 });
 
 
+test('offline service-worker precache references only existing local app-shell assets', () => {
+  const match = serviceWorker.match(/const ASSETS=\[([^\]]+)\]/);
+  assert.ok(match, 'Missing offline app-shell asset list');
+  const assets = [...match[1].matchAll(/'([^']+)'/g)].map(entry => entry[1]);
+  assert.ok(assets.includes('./index.html'));
+  assert.ok(assets.includes('./builtin-catalogue-222.json'));
+  assert.ok(assets.includes('./manifest.webmanifest'));
+  assert.equal(new Set(assets).size, assets.length, 'Offline asset list contains duplicates');
+  for (const asset of assets) {
+    const localPath = asset === './' ? 'index.html' : asset.replace(/^\.\//, '');
+    assert.ok(fs.existsSync(localPath), 'Precached offline asset is missing: ' + asset);
+  }
+});
+
+test('service worker cache version and activation cleanup use the same application prefix', () => {
+  const cache = serviceWorker.match(/const CACHE='([^']+)'/);
+  const prefix = serviceWorker.match(/const CACHE_PREFIX='([^']+)'/);
+  assert.ok(cache && prefix);
+  assert.ok(cache[1].startsWith(prefix[1]));
+  assert.ok(serviceWorker.includes("key.startsWith(CACHE_PREFIX)&&key!==CACHE"));
+});
+
 test('built-in catalogue contains 222 unique source-checked IMPA entries', () => {
   const catalogue = JSON.parse(fs.readFileSync('builtin-catalogue-222.json', 'utf8'));
   assert.equal(catalogue.length, 222);
