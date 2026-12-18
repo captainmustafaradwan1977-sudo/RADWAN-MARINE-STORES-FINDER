@@ -65,7 +65,7 @@ test('basket normalization filters invalid entries and repairs quantities', () =
 });
 
 function loadCatalogueNormalizerForTests() {
-  const start = html.indexOf('function normalizeCatalogueRows(');
+  const start = html.indexOf('function catalogueVerificationStatus(');
   const end = html.indexOf('\nfunction catalogueExportRows(', start);
   assert.notEqual(start, -1, 'Missing catalogue normalizer');
   assert.notEqual(end, -1, 'Missing catalogue normalizer boundary');
@@ -445,14 +445,15 @@ test('catalogue import preserves distinct visually verified and source-page-chec
     'UNVERIFIED_CANDIDATE'
   ]);
 });
-test('catalogue verification helper treats both verified labels as verified without conflating them', () => {
+test('catalogue verification helper preserves three separate provenance labels', () => {
   const start = html.indexOf('function catalogueVerificationStatus(');
   const end = html.indexOf('\nfunction normalizeCatalogueRows(', start);
   const sandbox = {};
-  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.isVerified = isCatalogueEntryVerified;', sandbox);
-  assert.equal(sandbox.isVerified('VISUALLY_VERIFIED'), true);
-  assert.equal(sandbox.isVerified('VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'), true);
-  assert.equal(sandbox.isVerified('UNVERIFIED_CANDIDATE'), false);
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.status = catalogueVerificationStatus;', sandbox);
+  assert.equal(sandbox.status('VISUALLY_VERIFIED'), 'VISUALLY_VERIFIED');
+  assert.equal(sandbox.status('VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'), 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(sandbox.status('VISUALLY_VERIFIED_ROW'), 'VISUALLY_VERIFIED');
+  assert.equal(sandbox.status('UNVERIFIED_CANDIDATE'), 'UNVERIFIED_CANDIDATE');
 });
 test('catalogue import skips malformed codes and blank descriptions', () => {
   const normalize = loadCatalogueNormalizer();
