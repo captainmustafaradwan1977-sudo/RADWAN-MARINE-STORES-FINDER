@@ -540,7 +540,7 @@ test('catalogue import requires confirmation before replacing an existing catalo
 });
 
 test('service worker cache version is advanced for the current app release', () => {
-  assert.match(serviceWorker, /const CACHE='radwan-marine-v31';/);
+  assert.match(serviceWorker, /const CACHE='radwan-marine-v32';/);
   assert.match(serviceWorker, /const CACHE_PREFIX='radwan-marine-';/);
 });
 
