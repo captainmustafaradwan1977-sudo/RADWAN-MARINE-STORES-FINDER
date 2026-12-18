@@ -376,13 +376,13 @@ test('catalogue import merges exact duplicates and preserves a visually verified
   assert.equal(mixed.entries[0].source, 'A.pdf | B.pdf');
   assert.equal(mixed.entries[0].pages, '10 | 11');
   assert.equal(mixed.entries[0].unit, 'PCS');
-  assert.equal(mixed.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(mixed.entries[0].verificationStatus, 'VISUALLY_VERIFIED');
 
   const allVerified = normalize([
     { impa_code: '654321', context: '  Gate valve DN50 ', source_file: 'A.pdf', verification_status: 'VISUALLY_VERIFIED' },
     { impa_code: '654321', context: 'gate valve dn50', source_file: 'B.pdf', verification_status: 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE' }
   ]);
-  assert.equal(allVerified.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(allVerified.entries[0].verificationStatus, 'VISUALLY_VERIFIED');
 });
 
 test('catalogue import asks for attestation when row-level verified staging records are present', () => {
@@ -399,7 +399,7 @@ test('catalogue import keeps verification notes out of searchable product descri
   ]);
   assert.equal(result.entries.length, 1);
   assert.equal(result.entries[0].context, 'Marine valve');
-  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_VERIFIED');
 });
 
 test('catalogue import preserves every extra specification column in searchable context', () => {
@@ -428,7 +428,31 @@ test('catalogue import preserves variants with same code and different specifica
 test('catalogue import recognizes row-level visual verification status', () => {
   const normalize = loadCatalogueNormalizer();
   const result = normalize([{ impa_code: '123461', item_name: 'Marine valve', verification_status: 'VISUALLY_VERIFIED_ROW' }]);
-  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(result.entries[0].verificationStatus, 'VISUALLY_VERIFIED');
+});
+test('catalogue import preserves distinct visually verified and source-page-checked statuses', () => {
+  const normalize = loadCatalogueNormalizer();
+  const result = normalize([
+    { impa_code: '123470', item_name: 'Visually verified item', verification_status: 'VISUALLY_VERIFIED' },
+    { impa_code: '123471', item_name: 'Source page checked item', verification_status: 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE' },
+    { impa_code: '123472', item_name: 'Legacy verified row', verification_status: 'VISUALLY_VERIFIED_ROW' },
+    { impa_code: '123473', item_name: 'OCR candidate', verification_status: 'UNVERIFIED_CANDIDATE' }
+  ]);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.entries.map(x => x.verificationStatus))), [
+    'VISUALLY_VERIFIED',
+    'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE',
+    'VISUALLY_VERIFIED',
+    'UNVERIFIED_CANDIDATE'
+  ]);
+});
+test('catalogue verification helper treats both verified labels as verified without conflating them', () => {
+  const start = html.indexOf('function catalogueVerificationStatus(');
+  const end = html.indexOf('\nfunction normalizeCatalogueRows(', start);
+  const sandbox = {};
+  vm.runInNewContext(html.slice(start, end) + '\nglobalThis.isVerified = isCatalogueEntryVerified;', sandbox);
+  assert.equal(sandbox.isVerified('VISUALLY_VERIFIED'), true);
+  assert.equal(sandbox.isVerified('VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'), true);
+  assert.equal(sandbox.isVerified('UNVERIFIED_CANDIDATE'), false);
 });
 test('catalogue import skips malformed codes and blank descriptions', () => {
   const normalize = loadCatalogueNormalizer();
@@ -449,7 +473,7 @@ test('catalogue verification status is not promoted by a different description w
     { impa_code: '123456', context: 'Unverified alternate item' }
   ]);
   assert.equal(result.entries.length, 2);
-  assert.equal(result.entries.find(x => x.context === 'Verified exact item').verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(result.entries.find(x => x.context === 'Verified exact item').verificationStatus, 'VISUALLY_VERIFIED');
   assert.equal(result.entries.find(x => x.context === 'Unverified alternate item').verificationStatus, 'UNVERIFIED_CANDIDATE');
 });
 
@@ -515,7 +539,7 @@ test('catalogue import requires confirmation before replacing an existing catalo
 });
 
 test('service worker cache version is advanced for the current app release', () => {
-  assert.match(serviceWorker, /const CACHE='radwan-marine-v30';/);
+  assert.match(serviceWorker, /const CACHE='radwan-marine-v31';/);
   assert.match(serviceWorker, /const CACHE_PREFIX='radwan-marine-';/);
 });
 
