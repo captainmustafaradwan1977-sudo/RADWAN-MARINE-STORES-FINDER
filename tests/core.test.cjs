@@ -122,7 +122,7 @@ test('catalogue merge combines exact description duplicates and preserves verifi
   assert.equal(merged.entries[0].source, 'A.pdf | B.pdf');
   assert.equal(merged.entries[0].pages, '10 | 11');
   assert.equal(merged.entries[0].unit, 'PCS');
-  assert.equal(merged.entries[0].verificationStatus, 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE');
+  assert.equal(merged.entries[0].verificationStatus, 'VISUALLY_VERIFIED');
 });
 
 test('catalogue import merges the full incoming rows without dropping source-page variants', () => {
