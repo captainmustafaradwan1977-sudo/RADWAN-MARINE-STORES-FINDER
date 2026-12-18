@@ -128,7 +128,8 @@ function normalizeCatalogueRows(rows){
     });
     const context=[baseContext,...details].filter(Boolean).join(' · ');
     if(!/^\d{6}$/.test(code)||!baseContext){invalid++;continue}
-    const rowStatus=catalogueVerificationStatus(row.verification_status);
+    const rawStatus=String(row.verification_status||'').trim().toUpperCase();
+    const rowStatus=rawStatus==='VISUALLY_VERIFIED'||rawStatus==='VISUALLY_VERIFIED_ROW'?'VISUALLY_VERIFIED':rawStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'?'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE':'UNVERIFIED_CANDIDATE';
     const source=String(row.source_file||'').trim();
     const pages=String(row.printed_page||row.catalogue_page_estimate||row.catalogue_page||row.pdf_page||'').trim();
     const unit=String(row.unit||'').trim();
