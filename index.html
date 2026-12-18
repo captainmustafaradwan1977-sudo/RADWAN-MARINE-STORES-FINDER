@@ -100,12 +100,12 @@ function renderSearchPage(){
   const out=$('#results'),page=searchMatches.slice(searchOffset,searchOffset+80);
   if(!page.length)return;
   if(searchOffset===0){const summary=document.createElement('p');summary.className='muted';summary.textContent='Found '+searchMatches.length.toLocaleString()+' matches. Showing '+Math.min(80,searchMatches.length).toLocaleString()+' initially.';out.append(summary)}
-  page.forEach(x=>{let d=document.createElement('div');d.className='result';let verified=isCatalogueEntryVerified(x.verificationStatus);let statusLabel=x.verificationStatus==='VISUALLY_VERIFIED'?(arabic?'موثق بصرياً':'Visually verified'):x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'?(arabic?'تمت مراجعته مقابل صفحة المصدر':'Checked against source page'):(arabic?'مرشح غير مؤكد — راجع الدليل':'Unverified candidate — check source');d.innerHTML='<strong>'+(verified?'IMPA ':'Candidate code ')+esc(x.code)+'</strong><span class="status-chip '+(verified?'verified':'')+'">'+statusLabel+'</span> <span class="muted">· '+esc(x.pages)+'</span><p>'+esc(x.context.slice(0,420))+'</p><p class="muted">'+esc(x.source)+'</p><button class="btn small" data-add>Add to requisition / أضف للطلبية</button>';d.querySelector('[data-add]').onclick=()=>{if(!verified&&!window.confirm(arabic?'هذا كود مرشح غير مؤكد ولم يتم التحقق منه بصرياً. هل تريد إضافته للطلبية على مسؤوليتك؟':'This is an unverified candidate, not visually confirmed against the source page. Add it to the requisition anyway?'))return;addItem(x.code,x.context.slice(0,110))};out.append(d)});
+  page.forEach(x=>{let d=document.createElement('div');d.className='result';let verified=['VISUALLY_VERIFIED','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(x.verificationStatus);let statusLabel=x.verificationStatus==='VISUALLY_VERIFIED'?(arabic?'موثق بصرياً':'Visually verified'):x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'?(arabic?'تمت مراجعته مقابل صفحة المصدر':'Checked against source page'):(arabic?'مرشح غير مؤكد — راجع الدليل':'Unverified candidate — check source');d.innerHTML='<strong>'+(verified?'IMPA ':'Candidate code ')+esc(x.code)+'</strong><span class="status-chip '+(verified?'verified':'')+'">'+statusLabel+'</span> <span class="muted">· '+esc(x.pages)+'</span><p>'+esc(x.context.slice(0,420))+'</p><p class="muted">'+esc(x.source)+'</p><button class="btn small" data-add>Add to requisition / أضف للطلبية</button>';d.querySelector('[data-add]').onclick=()=>{if(!verified&&!window.confirm(arabic?'هذا كود مرشح غير مؤكد ولم يتم التحقق منه بصرياً. هل تريد إضافته للطلبية على مسؤوليتك؟':'This is an unverified candidate, not visually confirmed against the source page. Add it to the requisition anyway?'))return;addItem(x.code,x.context.slice(0,110))};out.append(d)});
   searchOffset+=page.length;
   if(searchOffset<searchMatches.length){const more=document.createElement('button');more.className='btn small';more.textContent=(arabic?'عرض المزيد ':'Show next ')+Math.min(80,searchMatches.length-searchOffset).toLocaleString();more.onclick=()=>{more.remove();renderSearchPage()};out.append(more)}
 }
 function search(){let q=normalizeSearchText($('#q').value),out=$('#results');out.innerHTML='';searchMatches=[];searchOffset=0;if(!q)return;if(!items.length){out.innerHTML='<p class="muted">Import the catalogue CSV first.</p>';return}
-searchMatches=items.filter(x=>catalogueSearchMatch(x,q));searchMatches.sort((a,b)=>{let ae=normalizeSearchText(a.code)===q?0:1,be=normalizeSearchText(b.code)===q?0:1;if(ae!==be)return ae-be;let av=isCatalogueEntryVerified(a.verificationStatus)?0:1,bv=isCatalogueEntryVerified(b.verificationStatus)?0:1;return av-bv||a.code.localeCompare(b.code)});
+searchMatches=items.filter(x=>catalogueSearchMatch(x,q));searchMatches.sort((a,b)=>{let ae=normalizeSearchText(a.code)===q?0:1,be=normalizeSearchText(b.code)===q?0:1;if(ae!==be)return ae-be;let av=['VISUALLY_VERIFIED','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(a.verificationStatus)?0:1,bv=['VISUALLY_VERIFIED','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(b.verificationStatus)?0:1;return av-bv||a.code.localeCompare(b.code)});
 if(!searchMatches.length){out.innerHTML='<p class="muted">No matches. Try another code or keyword.</p>';return}renderSearchPage()}
 
 $('#go').onclick=search;$('#q').onkeydown=e=>{if(e.key==='Enter')search()};
@@ -116,7 +116,6 @@ function catalogueVerificationStatus(rawStatus){
   if(status==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE')return 'VISUALLY_CHECKED_AGAINST_SOURCE_PAGE';
   return 'UNVERIFIED_CANDIDATE';
 }
-function isCatalogueEntryVerified(status){return ['VISUALLY_VERIFIED','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(String(status||'').trim().toUpperCase())}
 function normalizeCatalogueRows(rows){
   const grouped=new Map();let invalid=0;
   for(const row of rows){
@@ -152,7 +151,7 @@ function serializeCatalogueExport(entries){
   return '\uFEFF'+catalogueExportRows(entries).map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
 function catalogueImportRequiresConfirmation(existingCount){return Number(existingCount)>0}
-function catalogueHasVerifiedClaims(rows){return (rows||[]).some(row=>isCatalogueEntryVerified(catalogueVerificationStatus(row.verification_status)))}
+function catalogueHasVerifiedClaims(rows){return (rows||[]).some(row=>['VISUALLY_VERIFIED','VISUALLY_VERIFIED_ROW','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(String(row.verification_status||'').trim().toUpperCase()))}
 async function importCatalogueFile(file){
   const status=$('#dataStatus');if(!file){status.textContent='Choose a CSV file first.';return}
   status.textContent='Reading catalogue…';
@@ -171,7 +170,7 @@ async function importCatalogueFile(file){
     const merged=normalizeCatalogueRows([...existingRows,...rows]);
     if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Merge '+importedCount.toLocaleString()+' imported entries into it? Exact code-and-description duplicates will be combined; different descriptions/specifications will be kept. Export a backup first if needed.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
     await dbPut('impa-candidates',merged.entries);items=merged.entries;
-    const verifiedCount=items.filter(x=>isCatalogueEntryVerified(x.verificationStatus)).length;
+    const verifiedCount=items.filter(x=>['VISUALLY_VERIFIED','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(x.verificationStatus)).length;
     const visuallyVerifiedCount=items.filter(x=>x.verificationStatus==='VISUALLY_VERIFIED').length;
     const sourceCheckedCount=items.filter(x=>x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE').length;
     const uniqueCodes=new Set(items.map(x=>x.code)).size;
