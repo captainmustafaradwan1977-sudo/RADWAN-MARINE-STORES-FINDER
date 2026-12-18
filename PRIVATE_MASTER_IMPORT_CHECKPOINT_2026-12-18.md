@@ -38,3 +38,15 @@
 3. Reconcile candidate-vs-verified overlaps by source page, exact description/specification and unit; do not verify based on code alone.
 4. Recover the historical 1,757-row cumulative source if possible and compare; current 59-row sample is not its replacement.
 5. Do not publish private IMPA catalogue data to public GitHub. Production signing remains separate and requires owner-controlled keystore/secrets.
+
+
+## Additional private-file QA completed after creation
+- Re-opened the exact generated CSV and audited all 24,534 rows.
+- All IMPA codes are six digits; invalid code count: 0.
+- Missing source filename count: 0.
+- Missing catalogue page estimate count: 0.
+- Missing both `context` and fallback `item_name` count: 0. The 163 verified pipe rows intentionally use `item_name` plus size/finish rather than a long context paragraph; the app importer correctly uses `context || item_name` and appends extra specification columns.
+- Source filenames span 107 source labels in this assembled CSV.
+- 60 codes have multiple distinct descriptions/specifications. Retain them separately; do not collapse on code alone.
+- The importer detects the 222 verified-labeled rows and presents an explicit visual-attestation confirmation. The user should accept only after confirming the 163 + 59 records have actually been visually checked against source pages, as recorded in their provenance. OCR candidates remain unverified.
+- Actual on-device import and persistence/offline checks are still pending; don't claim completion until user confirms or supplies device results.
