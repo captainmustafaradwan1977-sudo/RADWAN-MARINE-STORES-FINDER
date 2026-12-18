@@ -50,3 +50,19 @@
 - 60 codes have multiple distinct descriptions/specifications. Retain them separately; do not collapse on code alone.
 - The importer detects the 222 verified-labeled rows and presents an explicit visual-attestation confirmation. The user should accept only after confirming the 163 + 59 records have actually been visually checked against source pages, as recorded in their provenance. OCR candidates remain unverified.
 - Actual on-device import and persistence/offline checks are still pending; don't claim completion until user confirms or supplies device results.
+
+
+## Verification provenance code change — 2026-12-18
+- App normalizer now preserves three distinct labels:
+  - `VISUALLY_VERIFIED` remains exactly `VISUALLY_VERIFIED`.
+  - `VISUALLY_CHECKED_AGAINST_SOURCE_PAGE` remains exactly that value.
+  - `VISUALLY_VERIFIED_ROW` is normalized to `VISUALLY_VERIFIED` for legacy compatibility.
+  - `UNVERIFIED_CANDIDATE` remains unverified.
+- Exact duplicate merge retains the strongest verified provenance (VISUALLY_VERIFIED over source-page-checked over unverified), and different descriptions/specifications remain separate.
+- Search result chips now show distinct bilingual labels for the two verified states; unverified candidates remain clearly marked.
+- Export/import schema already includes the verification status field, so these labels round-trip without schema changes.
+- Service-worker cache advanced to `radwan-marine-v31`.
+- Regression tests expanded from 76 to 78, including provenance distinction.
+- App code commit: `e92a65dc...` with follow-up self-contained normalizer fix `cdcb664a...`.
+- Tests corrected after CI review; latest test commit `1ae33e22180e87653636f1f18b99d425189b4a91`.
+- Earlier workflow attempts exposed only regression-test expectation/harness issues, not a data-file failure. Latest Android and Pages CI for commit `1ae33e2...` are queued/running; do not call successful until terminal green result is confirmed.
