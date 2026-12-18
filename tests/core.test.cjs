@@ -730,7 +730,7 @@ test('catalogue importer accepts explicitly attested verified rows and reports t
   await importer.run({ text: async () => 'impa_code,context,verification_status\n123456,Main pump,VISUALLY_VERIFIED' });
   assert.equal(importer.putCalls(), 1);
   assert.equal(importer.items()[0].verificationStatus, 'VISUALLY_VERIFIED');
-  assert.match(importer.elements.get('#dataStatus').textContent, /1 visually checked/);
+  assert.match(importer.elements.get('#dataStatus').textContent, /1 visually verified/);
 });
 
 test('catalogue importer cancellation leaves the stored catalogue untouched', async () => {
