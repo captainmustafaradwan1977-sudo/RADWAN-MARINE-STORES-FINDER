@@ -994,6 +994,17 @@ test('service worker cache version and activation cleanup use the same applicati
   assert.ok(serviceWorker.includes("key.startsWith(CACHE_PREFIX)&&key!==CACHE"));
 });
 
+test('catalogue import instructions accurately describe merge behavior and device-local storage', () => {
+  const start = html.indexOf('<section id="data"');
+  const end = html.indexOf('</section>', start) + 10;
+  const dataSection = html.slice(start, end);
+  assert.match(dataSection, /merges it with the catalogue already stored on this device/);
+  assert.match(dataSection, /different descriptions and specifications are retained/);
+  assert.match(dataSection, /do not sync to other phones/);
+  assert.match(dataSection, /تتم إضافة محتوياته إلى قاعدة البيانات الموجودة على هذا الجهاز دون حذف الأصناف السابقة/);
+  assert.doesNotMatch(dataSection, /import a newer CSV to replace them/i);
+});
+
 test('built-in catalogue contains 222 unique source-checked IMPA entries', () => {
   const catalogue = JSON.parse(fs.readFileSync('builtin-catalogue-222.json', 'utf8'));
   assert.equal(catalogue.length, 222);
