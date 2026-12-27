@@ -4,7 +4,7 @@
   "private": true,
   "description": "RADWAN Marine Stores Finder",
   "scripts": {
-    "build": "mkdir -p www && cp index.html builtin-catalogue-222.json manifest.webmanifest sw.js icon.svg www/ && if [ -f private-data/builtin-catalogue-candidates-24312.json ]; then node scripts/verify-private-catalogue.cjs private-data/builtin-catalogue-candidates-24312.json && cp private-data/builtin-catalogue-candidates-24312.json www/builtin-catalogue-candidates-24312.json; fi && node scripts/generate-icons.cjs www",
+    "build": "test -s private-data/builtin-catalogue-candidates-24312.json && node scripts/verify-private-catalogue.cjs private-data/builtin-catalogue-candidates-24312.json && mkdir -p www && cp index.html builtin-catalogue-222.json private-data/builtin-catalogue-candidates-24312.json manifest.webmanifest sw.js icon.svg www/ && cp private-data/builtin-catalogue-candidates-24312.json www/builtin-catalogue-candidates-24312.json && node scripts/generate-icons.cjs www",
     "test": "node --test tests/*.test.cjs"
   },
   "devDependencies": {
