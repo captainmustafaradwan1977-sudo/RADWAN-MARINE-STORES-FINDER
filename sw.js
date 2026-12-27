@@ -1,9 +1,10 @@
-const CACHE='radwan-marine-v32';
+const CACHE='radwan-marine-v33';
 const CACHE_PREFIX='radwan-marine-';
 const ASSETS=['./','./index.html','./builtin-catalogue-222.json','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const OPTIONAL_ASSETS=['./builtin-catalogue-candidates-24312.json'];
 
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS).then(()=>Promise.all(OPTIONAL_ASSETS.map(asset=>cache.add(asset).catch(()=>null))))).then(()=>self.skipWaiting()));
 });
 
 self.addEventListener('activate',event=>{
