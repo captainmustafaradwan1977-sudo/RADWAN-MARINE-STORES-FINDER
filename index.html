@@ -211,33 +211,6 @@ $('#restoreFile').addEventListener('change',async e=>{const file=e.target.files?
       $('#status').textContent='Catalogue restored from local storage.';
       return;
     }
-    let fullBundleLoaded=false;
-    try{
-      const candidateResponse=await fetch('./builtin-catalogue-candidates-24312.json',{cache:'no-store'});
-      if(candidateResponse.ok){
-        const candidateRows=await candidateResponse.json();
-        if(!Array.isArray(candidateRows)||candidateRows.length!==24312)throw new Error('Private candidate bundle row count is invalid.');
-        if(candidateRows.some(row=>String(row.verification_status||'').toUpperCase()!=='UNVERIFIED_CANDIDATE'))throw new Error('Candidate bundle contains an invalid verification status.');
-        const verifiedResponse=await fetch('./builtin-catalogue-222.json',{cache:'no-store'});
-        if(!verifiedResponse.ok)throw new Error('Built-in verified catalogue could not be loaded.');
-        const verifiedRows=await verifiedResponse.json();
-        if(!Array.isArray(verifiedRows)||verifiedRows.length!==222)throw new Error('Built-in verified catalogue row count is invalid.');
-        const existingRows=Array.isArray(saved)?saved.map(x=>({impa_code:x.code,context:x.context,source_file:x.source,printed_page:x.pages,unit:x.unit,verification_status:x.verificationStatus||'UNVERIFIED_CANDIDATE'})):[];
-        const normalized=normalizeCatalogueRows([...existingRows,...candidateRows,...verifiedRows]);
-        const uniqueCodes=new Set(normalized.entries.map(x=>x.code)).size;
-        if(normalized.invalid!==0||normalized.entries.length<24534||uniqueCodes<24474)throw new Error('Combined catalogue integrity check failed.');
-        await dbPut('impa-candidates',normalized.entries);
-        items=normalized.entries;
-        const verifiedCount=items.filter(x=>['VISUALLY_VERIFIED','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(x.verificationStatus)).length;
-        const candidateCount=items.filter(x=>x.verificationStatus==='UNVERIFIED_CANDIDATE').length;
-        $('#dataStatus').textContent='Full offline catalogue ready: '+items.length.toLocaleString()+' records · '+verifiedCount.toLocaleString()+' source-checked · '+candidateCount.toLocaleString()+' OCR candidates not verified.';
-        $('#status').textContent='Full catalogue bundled in this installation. Unverified OCR candidates are clearly distinguished.';
-        fullBundleLoaded=true;
-      }
-    }catch(bundleError){
-      console.warn('Full private catalogue bundle unavailable; preserving existing local data and using the built-in catalogue if needed.',bundleError);
-    }
-    if(fullBundleLoaded)return;
     if(Array.isArray(saved)&&saved.length){
       items=saved.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
       $('#dataStatus').textContent='Restored '+items.length.toLocaleString()+' catalogue entries from this device. Full bundled catalogue was not present; existing data was preserved.';
