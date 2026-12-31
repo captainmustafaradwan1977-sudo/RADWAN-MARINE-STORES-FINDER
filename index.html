@@ -171,11 +171,12 @@ async function importCatalogueFile(file){
     const merged=normalizeCatalogueRows([...existingRows,...rows]);
     if(catalogueImportRequiresConfirmation(items.length)&&!window.confirm('A catalogue with '+items.length.toLocaleString()+' entries is already loaded on this device. Merge '+importedCount.toLocaleString()+' imported entries into it? Exact code-and-description duplicates will be combined; different descriptions/specifications will be kept. Export a backup first if needed.')){status.textContent='Import cancelled. The existing catalogue was kept.';return}
     await dbPut('impa-candidates',merged.entries);items=merged.entries;
-    const verifiedCount=items.filter(x=>['VISUALLY_VERIFIED','VISUALLY_CHECKED_AGAINST_SOURCE_PAGE'].includes(x.verificationStatus)).length;
     const visuallyVerifiedCount=items.filter(x=>x.verificationStatus==='VISUALLY_VERIFIED').length;
     const sourceCheckedCount=items.filter(x=>x.verificationStatus==='VISUALLY_CHECKED_AGAINST_SOURCE_PAGE').length;
+    const verifiedCount=visuallyVerifiedCount+sourceCheckedCount;
+    const unverifiedCount=items.length-verifiedCount;
     const uniqueCodes=new Set(items.map(x=>x.code)).size;
-    status.textContent='Merged '+importedCount.toLocaleString()+' imported rows into '+items.length.toLocaleString()+' catalogue entries · '+uniqueCodes.toLocaleString()+' unique codes · '+verifiedCount.toLocaleString()+' visually verified · '+visuallyVerifiedCount.toLocaleString()+' source-page checked · '+sourceCheckedCount.toLocaleString()+' unverified · '+normalized.invalid.toLocaleString()+' invalid/blank rows skipped.';
+    status.textContent='Merged '+importedCount.toLocaleString()+' imported rows into '+items.length.toLocaleString()+' catalogue entries · '+uniqueCodes.toLocaleString()+' unique codes · '+verifiedCount.toLocaleString()+' checked entries ('+visuallyVerifiedCount.toLocaleString()+' visually verified, '+sourceCheckedCount.toLocaleString()+' checked against source pages) · '+unverifiedCount.toLocaleString()+' unverified candidates · '+normalized.invalid.toLocaleString()+' invalid/blank rows skipped.';
     $('#status').textContent='Catalogue saved on this device.';
     $('#q').value='';$('#results').innerHTML='';
   }catch(e){status.textContent='Import failed: '+e.message}
@@ -202,5 +203,33 @@ $('#backup').onclick=()=>{let rows=[['Record Type','Vessel','Port','Department',
 $('#restore').onclick=()=>$('#restoreFile').click();
 $('#restoreFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;const status=$('#dataStatus');status.textContent='Validating requisition backup…';try{const rows=parseCSV(await file.text());if(!rows.length)throw new Error('Backup file is empty.');const required=['Record Type','Vessel','Port','Department','Requisition No.','IMPA Code','Description','Quantity','Unit'];if(required.some(k=>!Object.prototype.hasOwnProperty.call(rows[0],k)))throw new Error('This is not a RADWAN requisition backup file.');const headers=rows.filter(x=>x['Record Type']==='HEADER');if(headers.length!==1)throw new Error('Backup must contain exactly one HEADER record.');const h=headers[0];const restored=[];for(const r of rows){if(r['Record Type']==='HEADER')continue;if(r['Record Type']!=='ITEM')throw new Error('Unknown record type in backup.');const code=String(r['IMPA Code']||'').trim(),qty=Number(r['Quantity']);if(!/^\d{6}$/.test(code))throw new Error('Invalid IMPA code in backup: '+code);if(!Number.isSafeInteger(qty)||qty<1)throw new Error('Invalid quantity for IMPA '+code);restored.push({code,name:String(r['Description']||''),qty,unit:String(r['Unit']||'PCS')})}if(!confirm('Restore '+restored.length+' item(s) and replace the current requisition?'))return;basket=restored;$('#vessel').value=String(h.Vessel||'');$('#port').value=String(h.Port||'');$('#dept').value=String(h.Department||'');$('#reqno').value=String(h['Requisition No.']||'');const headerSaved=saveHeader(),basketSaved=save();status.textContent=headerSaved&&basketSaved?'Restored '+restored.length+' requisition item(s) successfully.':'Restored in memory only; browser storage is unavailable, so this requisition may not persist.';setTab('req')}catch(err){status.textContent='Restore failed: '+err.message}finally{e.target.value=''}});
 
-(async()=>{try{let saved=await dbGet('impa-candidates');if(saved?.length){items=saved.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));$('#dataStatus').textContent='Restored '+items.length.toLocaleString()+' catalogue entries from this device.';$('#status').textContent='Catalogue restored from local storage.';return}const response=await fetch('./builtin-catalogue-222.json',{cache:'no-store'});if(!response.ok)throw new Error('Built-in catalogue could not be loaded.');const rows=await response.json();const normalized=normalizeCatalogueRows(rows);if(normalized.entries.length!==222||new Set(normalized.entries.map(x=>x.code)).size!==222)throw new Error('Built-in catalogue integrity check failed.');await dbPut('impa-candidates',normalized.entries);items=normalized.entries;$('#dataStatus').textContent='Built-in catalogue ready: 222 entries · 222 unique codes · all source-checked. / تم تجهيز 222 صنفاً داخل التطبيق.';$('#status').textContent='Built-in catalogue installed locally. Search works offline.'}catch(e){$('#dataStatus').textContent='Local catalogue unavailable: '+e.message;$('#status').textContent='Could not load built-in catalogue; you may import a CSV manually.'}})();let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install').classList.remove('hidden')});$('#install').onclick=async()=>{if(!installPrompt){alert('On iPhone: Share → Add to Home Screen. On Android: browser menu → Install app / Add to Home screen.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#install').classList.add('hidden')};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));save();
+(async()=>{
+  try{
+    let saved=await dbGet('impa-candidates');
+    if(Array.isArray(saved)&&saved.length>=24534){
+      items=saved.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
+      $('#dataStatus').textContent='Restored '+items.length.toLocaleString()+' catalogue entries from this device.';
+      $('#status').textContent='Catalogue restored from local storage.';
+      return;
+    }
+    if(Array.isArray(saved)&&saved.length){
+      items=saved.map(x=>({...x,verificationStatus:x.verificationStatus||'UNVERIFIED_CANDIDATE'}));
+      $('#dataStatus').textContent='Restored '+items.length.toLocaleString()+' catalogue entries from this device. Full bundled catalogue was not present; existing data was preserved.';
+      $('#status').textContent='Existing local catalogue restored.';
+      return;
+    }
+    const response=await fetch('./builtin-catalogue-222.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Built-in catalogue could not be loaded.');
+    const rows=await response.json();
+    const normalized=normalizeCatalogueRows(rows);
+    if(normalized.entries.length!==222||new Set(normalized.entries.map(x=>x.code)).size!==222)throw new Error('Built-in catalogue integrity check failed.');
+    await dbPut('impa-candidates',normalized.entries);
+    items=normalized.entries;
+    $('#dataStatus').textContent='Built-in catalogue ready: 222 entries · 222 unique codes · all source-checked. / تم تجهيز 222 صنفاً داخل التطبيق.';
+    $('#status').textContent='Built-in catalogue installed locally. Search works offline.';
+  }catch(e){
+    $('#dataStatus').textContent='Local catalogue unavailable: '+e.message;
+    $('#status').textContent='Could not load built-in catalogue; you may import a CSV manually.';
+  }
+})();let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install').classList.remove('hidden')});$('#install').onclick=async()=>{if(!installPrompt){alert('On iPhone: Share → Add to Home Screen. On Android: browser menu → Install app / Add to Home screen.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#install').classList.add('hidden')};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));save();
 </script></body></html>
